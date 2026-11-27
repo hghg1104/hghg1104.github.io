@@ -45,3 +45,61 @@ html[data-mode='dark'] {
 div.highlighter-rouge, figure.highlight { border-radius: 10px; }
 .content table th { background: rgba(50, 108, 229, .08); }
 .content blockquote { border-left-color: #{$k8s}; }
+
+/* ── 2차 꾸미기 ───────────────────────────── */
+
+/* 사이드바 프로필: 파란 고리 + 살짝 커지는 효과 */
+#sidebar #avatar {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px rgba(50, 108, 229, .55), 0 8px 24px rgba(50, 108, 229, .25);
+  transition: transform .2s ease;
+  &:hover { transform: scale(1.05) rotate(-6deg); }
+}
+#sidebar .site-title {
+  background: linear-gradient(90deg, #{$k8s}, #00a6a6);
+  -webkit-background-clip: text; background-clip: text; color: transparent !important;
+}
+html[data-mode='dark'] #sidebar .site-title { background-image: linear-gradient(90deg, #7aa7ff, #4fd1c5); }
+
+/* 첫 화면 위 소개 띠 */
+#post-list::before {
+  content: "쿠버네티스 · 엣지 · 실시간 스케줄링을 처음부터 배우며 남기는 기록";
+  display: block; margin: .5rem 0 1.5rem; padding: 1.4rem 1.6rem;
+  border-radius: 16px; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.6;
+  color: #fff; background: linear-gradient(120deg, #0f1b3d 0%, #1d4fb8 60%, #326ce5 100%);
+  box-shadow: 0 10px 30px rgba(29, 79, 184, .25);
+}
+
+/* 글 카드: 그림 모서리 · 제목 */
+#post-list .card .preview-img img { border-radius: 14px 0 0 14px; }
+#post-list .card .card-title { font-weight: 800; letter-spacing: -0.015em; }
+
+/* 본문 소제목: 왼쪽 파란 막대 */
+.content h2 {
+  border-bottom: none; padding: .1rem 0 .1rem .8rem;
+  border-left: 5px solid #{$k8s}; border-radius: 2px;
+}
+.content h3 { color: #{$k8s}; }
+html[data-mode='dark'] .content h3 { color: #7aa7ff; }
+
+/* 글 안 짧은 코드(`kubectl` 같은 것) */
+.content :not(pre) > code {
+  padding: .1rem .4rem; border-radius: 6px;
+  background: rgba(50, 108, 229, .1); color: #1d4fb8;
+}
+html[data-mode='dark'] .content :not(pre) > code { background: rgba(122, 167, 255, .15); color: #a9c6ff; }
+
+/* 코드 블록 머리(언어 이름 줄) */
+div.highlighter-rouge .code-header { background: rgba(50, 108, 229, .08); }
+
+/* 표: 줄마다 옅은 배경 */
+.content table tbody tr:nth-child(even) { background: rgba(50, 108, 229, .035); }
+
+/* 오른쪽 목차: 지금 읽는 곳 강조 */
+#toc-wrapper .toc-link.is-active-link,
+#toc-wrapper a.is-active-link { color: #{$k8s} !important; font-weight: 700; }
+
+/* 글 대표 그림 */
+.post .preview-img img, .post-preview img { border-radius: 16px; box-shadow: 0 12px 32px rgba(15, 27, 61, .18); }
+
+/* 태그 · 카테고리 알약 */
+.post-tag, a.post-tag { border-radius: 999px; }
