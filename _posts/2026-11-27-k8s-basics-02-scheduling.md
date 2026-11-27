@@ -5,8 +5,6 @@ categories: [쿠버네티스 기초]
 tags: [kubernetes, scheduler, requests, limits, nodeselector, affinity, taint, toleration]
 toc: true
 series: 쿠버네티스 기초
-series_next:
-  - "쿠버네티스 기초 3 — 여러 클러스터와 엣지 · 디바이스 노드"
 image:
   path: /assets/img/posts/k8s-basics-02-scheduling.svg
   alt: 스케줄러가 노드를 거르고, 점수를 매기고, 파드를 묶는 과정
