@@ -14,7 +14,7 @@ timezone: Asia/Seoul
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
 
-title: hghg1104 기술 노트 # the main title
+title: 파드 한 알 # the main title
 
 tagline: 쿠버네티스 · 엣지 · 실시간 스케줄링을 배우며 남기는 기록 # it will display as the subtitle
 
