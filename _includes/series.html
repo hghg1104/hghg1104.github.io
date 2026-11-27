@@ -1,0 +1,19 @@
+{%- comment -%} 시리즈 안내 상자: 글 front matter 의 series 값이 같은 글을 날짜 순으로 보여 줌. 사용: {% include series.html %} {%- endcomment -%}
+{%- assign s = page.series -%}
+{%- if s -%}
+{%- assign list = site.posts | where: "series", s | sort: "date" -%}
+<div class="series-box">
+  <div class="series-head"><i class="fas fa-layer-group"></i> 시리즈 · {{ s }} <span class="series-count">{{ list.size }}편</span></div>
+  <ol>
+  {%- for p in list -%}
+    <li{% if p.url == page.url %} class="current"{% endif %}>
+      {%- if p.url == page.url -%}<span>{{ p.title }}</span> <em>지금 읽는 글</em>
+      {%- else -%}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{%- endif -%}
+    </li>
+  {%- endfor -%}
+  {%- for t in page.series_next -%}
+    <li class="soon"><span>{{ t }}</span> <em>준비 중</em></li>
+  {%- endfor -%}
+  </ol>
+</div>
+{%- endif -%}

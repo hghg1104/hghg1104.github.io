@@ -4,6 +4,10 @@ date: 2026-11-27 15:00:00 +0900
 categories: [쿠버네티스 기초]
 tags: [kubernetes, k3s, container, pod, deployment, service, kubectl]
 toc: true
+series: 쿠버네티스 기초
+series_next:
+  - "쿠버네티스 기초 2 — 스케줄러는 파드를 어느 노드에 놓을까"
+  - "쿠버네티스 기초 3 — 여러 클러스터와 엣지 · 디바이스 노드"
 image:
   path: /assets/img/posts/k8s-basics-01.svg
   alt: 클러스터 · 노드 · 파드 구조
@@ -165,7 +169,4 @@ sudo k3s kubectl delete -f web.yaml
 - **파드 IP 로 불렀더니 다음 날 안 돼요** → 파드가 새로 생기면 IP 가 바뀐다. 서비스 이름으로 부른다.
 - **`kubectl apply` 와 `create` 차이** → `create` 는 처음 만들 때만, `apply` 는 "이 파일 내용이 원하는 상태"라서 고친 뒤 다시 써도 된다. 보통 `apply` 를 쓴다.
 
-## 다음 편
-
-- 2편: 스케줄러는 파드를 **어느 노드에** 놓을지 어떻게 고르나(자원 요청, 라벨 · nodeSelector, taint · toleration)
-- 3편: 여러 클러스터를 한꺼번에 다루기(Karmada), 엣지 · 디바이스 노드(K3s · KubeEdge)
+{% include series.html %}
