@@ -1,6 +1,6 @@
 ---
 title: "쿠버네티스 기초 1 — 쿠버네티스가 뭐고, 왜 쓰나"
-date: 2026-11-27 18:00:00 +0900
+date: 2026-11-27 15:00:00 +0900
 categories: [쿠버네티스 기초]
 tags: [kubernetes, k3s, container, pod, deployment, service, kubectl]
 toc: true
