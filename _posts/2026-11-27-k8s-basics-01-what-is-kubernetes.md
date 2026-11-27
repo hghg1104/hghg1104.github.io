@@ -6,7 +6,6 @@ tags: [kubernetes, k3s, container, pod, deployment, service, kubectl]
 toc: true
 series: 쿠버네티스 기초
 series_next:
-  - "쿠버네티스 기초 2 — 스케줄러는 파드를 어느 노드에 놓을까"
   - "쿠버네티스 기초 3 — 여러 클러스터와 엣지 · 디바이스 노드"
 image:
   path: /assets/img/posts/k8s-basics-01.svg

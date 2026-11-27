@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="470" rx="20" fill="#f6f9ff"/>
+
+  <!-- 1 새 파드 -->
+  <rect x="28" y="150" width="150" height="110" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+  <rect x="68" y="170" width="70" height="40" rx="10" fill="#4fd1a5"/>
+  <text x="103" y="196" text-anchor="middle" font-size="16" font-weight="700" fill="#0f1b3d">파드</text>
+  <text x="103" y="236" text-anchor="middle" font-size="15" fill="#5b6b8c">노드 미정</text>
+  <text x="103" y="252" text-anchor="middle" font-size="13" fill="#5b6b8c">(Pending)</text>
+  <line x1="180" y1="205" x2="222" y2="205" stroke="#326ce5" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- 2 거르기 -->
+  <rect x="226" y="40" width="300" height="390" rx="16" fill="url(#cp)" filter="url(#sh)"/>
+  <text x="248" y="76" font-size="20" font-weight="800" fill="#fff">① 거르기 (Filter)</text>
+  <text x="248" y="100" font-size="14" fill="#dbe6ff">조건 하나라도 안 맞으면 탈락</text>
+  <g font-size="15">
+    <rect x="248" y="118" width="256" height="66" rx="10" fill="#fff" fill-opacity=".95"/>
+    <text x="262" y="142" font-weight="800" fill="#0f1b3d">노드 1</text>
+    <text x="262" y="166" fill="#d64545">✕ CPU 요청만큼 안 남음</text>
+    <rect x="248" y="196" width="256" height="66" rx="10" fill="#fff" fill-opacity=".95"/>
+    <text x="262" y="220" font-weight="800" fill="#0f1b3d">노드 2</text>
+    <text x="262" y="244" fill="#1f9d6b">○ 통과</text>
+    <rect x="248" y="274" width="256" height="66" rx="10" fill="#fff" fill-opacity=".95"/>
+    <text x="262" y="298" font-weight="800" fill="#0f1b3d">노드 3</text>
+    <text x="262" y="322" fill="#1f9d6b">○ 통과</text>
+    <rect x="248" y="352" width="256" height="66" rx="10" fill="#fff" fill-opacity=".95"/>
+    <text x="262" y="376" font-weight="800" fill="#0f1b3d">노드 4</text>
+    <text x="262" y="400" fill="#d64545">✕ taint 를 못 견딤</text>
+  </g>
+  <line x1="528" y1="260" x2="570" y2="260" stroke="#326ce5" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- 3 점수 -->
+  <rect x="574" y="120" width="190" height="230" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+  <text x="594" y="154" font-size="20" font-weight="800" fill="#0f1b3d">② 점수 (Score)</text>
+  <text x="594" y="178" font-size="14" fill="#5b6b8c">남은 노드에 점수</text>
+  <g font-size="15" fill="#0f1b3d">
+    <text x="594" y="220" font-weight="700">노드 2</text>
+    <rect x="660" y="206" width="56" height="18" rx="5" fill="#7aa7ff"/><text x="722" y="220">62</text>
+    <text x="594" y="262" font-weight="700">노드 3</text>
+  </g>
+  <rect x="660" y="248" width="84" height="18" rx="5" fill="#326ce5"/>
+  <text x="704" y="262" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">88</text>
+  <text x="594" y="320" font-size="13" fill="#5b6b8c">자원 여유 · 고루 퍼짐 · 선호 조건</text>
+  <line x1="766" y1="235" x2="808" y2="235" stroke="#326ce5" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- 4 묶기 -->
+  <rect x="812" y="160" width="124" height="150" rx="16" fill="#0f1b3d" filter="url(#sh)"/>
+  <text x="874" y="196" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">③ 묶기</text>
+  <text x="874" y="218" text-anchor="middle" font-size="13" fill="#9fc0ff">(Bind)</text>
+  <text x="874" y="254" text-anchor="middle" font-size="15" fill="#fff">노드 3 에</text>
+  <text x="874" y="276" text-anchor="middle" font-size="15" fill="#fff">파드 배정</text>
+</svg>
