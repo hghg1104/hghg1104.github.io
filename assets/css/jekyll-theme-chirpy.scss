@@ -62,7 +62,7 @@ html[data-mode='dark'] #sidebar .site-title { background-image: linear-gradient(
 
 /* 첫 화면 위 소개 띠 */
 #post-list::before {
-  content: "쿠버네티스 · 엣지 · 실시간 스케줄링을 처음부터 배우며 남기는 기록";
+  content: "쓴 기술 · 부딪힌 문제 · 찾은 해결, 현장에서 남기는 기술 기록";
   display: block; margin: .5rem 0 1.5rem; padding: 1.4rem 1.6rem;
   border-radius: 16px; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.6;
   color: #fff; background: linear-gradient(120deg, #0f1b3d 0%, #1d4fb8 60%, #326ce5 100%);

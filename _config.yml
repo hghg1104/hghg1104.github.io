@@ -16,10 +16,10 @@ timezone: Asia/Seoul
 
 title: 파드 한 알 # the main title
 
-tagline: 쿠버네티스 · 엣지 · 실시간 스케줄링을 배우며 남기는 기록 # it will display as the subtitle
+tagline: 쿠버네티스 · 엣지 · 실시간 스케줄링, 써 보고 부딪히고 풀어 낸 기록 # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  쿠버네티스 초보가 엣지 · 디바이스 실시간 스케줄링을 만들며 배운 것을 정리하는 블로그.
+  쿠버네티스 · 엣지 · 디바이스 실시간 스케줄링에 쓴 기술과, 적용하며 만난 문제와 해결 방법을 정리하는 블로그.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
