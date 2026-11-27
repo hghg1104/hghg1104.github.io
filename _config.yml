@@ -34,7 +34,7 @@ twitter:
 social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
-  name: 원희찬
+  name: HeechanWon@keti   # 맨 아래 저작권 표시에 쓰임(글쓴이는 _data/authors.yml 의 원희찬)
   email: # 공개 블로그라 비워 둠
   fediverse_handle: # fill in your fediverse handle. E.g. "@username@domain.com"
   links:
@@ -192,6 +192,7 @@ defaults:
       # DO NOT modify the following parameter unless you are confident enough
       # to update the code of all other post links in this project.
       permalink: /posts/:title/
+      author: heechan # 글쓴이 = _data/authors.yml
   - scope:
       path: _drafts
     values:
