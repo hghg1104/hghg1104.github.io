@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/>
+      <stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="128" fill="url(#g)"/>
+  <!-- 조타륜(쿠버네티스 느낌) -->
+  <g fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".95">
+    <circle cx="128" cy="128" r="58"/>
+    <circle cx="128" cy="128" r="18" fill="#ffffff"/>
+    <g>
+      <line x1="128" y1="128" x2="128" y2="46"/>
+      <line x1="128" y1="128" x2="192.1" y2="77.1"/>
+      <line x1="128" y1="128" x2="208" y2="146.2"/>
+      <line x1="128" y1="128" x2="163.6" y2="201.9"/>
+      <line x1="128" y1="128" x2="92.4" y2="201.9"/>
+      <line x1="128" y1="128" x2="48" y2="146.2"/>
+      <line x1="128" y1="128" x2="63.9" y2="77.1"/>
+    </g>
+  </g>
+</svg>

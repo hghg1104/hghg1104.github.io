@@ -1,0 +1,47 @@
+---
+---
+
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* ── 꾸미기 ───────────────────────────── */
+$k8s: #326ce5;
+
+html, body, h1, h2, h3, h4, h5, .post-title, #sidebar {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+.content { line-height: 1.85; letter-spacing: -0.005em; }
+.content h2 { padding-bottom: .3rem; border-bottom: 1px solid rgba(50, 108, 229, .25); }
+
+/* 강조색: 링크 · 사이드바 */
+html:not([data-mode]), html[data-mode='light'] {
+  --link-color: #{$k8s};
+  --link-underline-color: rgba(50, 108, 229, .35);
+  --sidebar-bg: linear-gradient(180deg, #f3f7ff 0%, #e8f0ff 100%);
+  --sidebar-active-color: #{$k8s};
+}
+html[data-mode='dark'] {
+  --link-color: #7aa7ff;
+  --sidebar-bg: linear-gradient(180deg, #121826 0%, #0d1320 100%);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode]) {
+    --link-color: #7aa7ff;
+    --sidebar-bg: linear-gradient(180deg, #121826 0%, #0d1320 100%);
+  }
+}
+#sidebar { background: var(--sidebar-bg); }
+#sidebar .site-title { font-weight: 800; letter-spacing: -0.02em; }
+#sidebar .site-subtitle { font-size: .82rem; line-height: 1.5; }
+
+/* 첫 화면 글 카드 */
+#post-list .card { border-radius: 14px; transition: transform .15s ease, box-shadow .15s ease; }
+#post-list .card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(50, 108, 229, .15); }
+
+/* 코드 블록 · 표 · 인용 */
+div.highlighter-rouge, figure.highlight { border-radius: 10px; }
+.content table th { background: rgba(50, 108, 229, .08); }
+.content blockquote { border-left-color: #{$k8s}; }

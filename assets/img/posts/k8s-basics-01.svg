@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f1b3d"/>
+      <stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <text x="80" y="150" fill="#9fc0ff" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="34" font-weight="600">쿠버네티스 기초 1</text>
+  <text x="80" y="230" fill="#ffffff" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="64" font-weight="800">쿠버네티스가 뭐고, 왜 쓰나</text>
+  <text x="80" y="290" fill="#c9d8ff" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="30">원하는 상태를 적어 두면, 알아서 맞춘다</text>
+  <!-- 클러스터 그림 -->
+  <g font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="24" fill="#ffffff">
+    <rect x="80" y="360" width="1040" height="210" rx="18" fill="none" stroke="#7aa7ff" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="104" y="398" fill="#9fc0ff">클러스터</text>
+    <rect x="110" y="420" width="240" height="120" rx="14" fill="#326ce5"/>
+    <text x="150" y="470">컨트롤 플레인</text>
+    <text x="150" y="505" font-size="20" fill="#dbe6ff">API · etcd · 스케줄러</text>
+    <g fill="#16306e" stroke="#7aa7ff" stroke-width="2">
+      <rect x="420" y="420" width="210" height="120" rx="14"/>
+      <rect x="660" y="420" width="210" height="120" rx="14"/>
+      <rect x="900" y="420" width="190" height="120" rx="14"/>
+    </g>
+    <text x="440" y="455">노드 1</text><text x="680" y="455">노드 2</text><text x="920" y="455">노드 3</text>
+    <g fill="#4fd1a5">
+      <rect x="440" y="475" width="74" height="44" rx="8"/><rect x="530" y="475" width="74" height="44" rx="8"/>
+      <rect x="680" y="475" width="74" height="44" rx="8"/>
+      <rect x="920" y="475" width="74" height="44" rx="8"/><rect x="1006" y="475" width="66" height="44" rx="8"/>
+    </g>
+    <g font-size="18" fill="#0f1b3d"><text x="456" y="504">파드</text><text x="546" y="504">파드</text><text x="696" y="504">파드</text><text x="936" y="504">파드</text><text x="1018" y="504">파드</text></g>
+    <line x1="350" y1="480" x2="420" y2="480" stroke="#7aa7ff" stroke-width="3"/>
+  </g>
+</svg>

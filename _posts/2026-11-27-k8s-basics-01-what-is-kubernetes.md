@@ -4,6 +4,9 @@ date: 2026-11-27 15:00:00 +0900
 categories: [쿠버네티스 기초]
 tags: [kubernetes, k3s, container, pod, deployment, service, kubectl]
 toc: true
+image:
+  path: /assets/img/posts/k8s-basics-01.svg
+  alt: 클러스터 · 노드 · 파드 구조
 ---
 
 쿠버네티스를 처음 만졌을 때 가장 헷갈렸던 건 **용어**였다. 클러스터, 노드, 파드, 디플로이먼트, 서비스…
