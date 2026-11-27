@@ -4,5 +4,10 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-> Add Markdown syntax content to file `_tabs/about.md`{: .filepath } and it will show up on this page.
-{: .prompt-tip }
+연구소에서 **소프트웨어 정의 인프라(SDI)** 과제의 스케줄링을 맡고 있습니다.
+
+- 하는 일: 여러 엣지 클러스터와 로봇 디바이스에 실시간 작업을 나눠 놓고, 마감을 지키게 하는 스케줄러 · 운영자(Operator) 개발
+- 다루는 것: Kubernetes, Karmada, K3s, KubeEdge, ROS 2, 라즈베리파이, 실시간 리눅스 스케줄링
+- 이 블로그: 쿠버네티스를 처음부터 배우면서 겪은 문제와 실험 결과를 쉬운 말로 남깁니다
+
+> 글에 나오는 수치는 연구실 시험 환경 기준이고, 서버 주소 · 계정 같은 내부 정보는 넣지 않습니다.
