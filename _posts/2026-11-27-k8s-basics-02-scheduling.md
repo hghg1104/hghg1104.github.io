@@ -1,7 +1,7 @@
 ---
 title: "쿠버네티스 기초 2 — 스케줄러는 파드를 어느 노드에 놓을까"
 date: 2026-11-27 16:30:00 +0900
-categories: [쿠버네티스 기초]
+categories: [쿠버네티스, 기초]
 tags: [kubernetes, scheduler, requests, limits, nodeselector, affinity, taint, toleration]
 toc: true
 series: 쿠버네티스 기초

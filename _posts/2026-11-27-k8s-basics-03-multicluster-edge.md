@@ -1,7 +1,7 @@
 ---
 title: "쿠버네티스 기초 3 — 여러 클러스터와 엣지 · 디바이스 노드"
 date: 2026-11-27 16:50:00 +0900
-categories: [쿠버네티스 기초]
+categories: [쿠버네티스, 기초]
 tags: [kubernetes, karmada, k3s, kubeedge, edge, multi-cluster, raspberry-pi]
 toc: true
 series: 쿠버네티스 기초

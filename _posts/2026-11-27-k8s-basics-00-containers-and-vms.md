@@ -1,7 +1,7 @@
 ---
 title: "쿠버네티스 기초 0 — 컨테이너와 VM, 쿠버네티스는 왜 나왔나"
 date: 2026-11-27 14:00:00 +0900
-categories: [쿠버네티스 기초]
+categories: [쿠버네티스, 기초]
 tags: [container, docker, vm, image, kubernetes]
 toc: true
 series: 쿠버네티스 기초

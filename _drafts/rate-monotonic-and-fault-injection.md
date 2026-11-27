@@ -1,7 +1,7 @@
 ---
 title: "마감 미준수 0 %, 믿어도 될까? — 주기 순 우선순위와 일부러 장애 주기"
 date: 2026-11-27 17:00:00 +0900
-categories: [실시간 스케줄링, 실험]
+categories: [리눅스 커널, 스케줄러]
 tags: [kubernetes, realtime, sched_fifo, rate-monotonic, raspberry-pi, ros2]
 toc: true
 ---
