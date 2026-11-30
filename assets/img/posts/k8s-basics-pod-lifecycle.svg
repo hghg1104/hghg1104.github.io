@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d64545"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="480" rx="20" fill="#f6f9ff"/>
+
+  <!-- 네 단계: x = 28, 262, 496, 730 / w = 202 -->
+  <rect x="28" y="40" width="202" height="130" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+  <rect x="262" y="40" width="202" height="130" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+  <rect x="496" y="40" width="202" height="130" rx="16" fill="url(#cp)" filter="url(#sh)"/>
+  <rect x="730" y="40" width="202" height="130" rx="16" fill="#0f1b3d" filter="url(#sh)"/>
+
+  <text x="129" y="78" text-anchor="middle" font-size="20" font-weight="800" fill="#0f1b3d">Pending</text>
+  <text x="129" y="106" text-anchor="middle" font-size="13" fill="#5b6b8c">노드 정하기 (7편)</text>
+  <text x="129" y="128" text-anchor="middle" font-size="13" fill="#5b6b8c">이미지 받기 · 볼륨 붙이기</text>
+  <text x="129" y="152" text-anchor="middle" font-size="12" fill="#d64545">ImagePullBackOff 는 여기</text>
+
+  <text x="363" y="78" text-anchor="middle" font-size="20" font-weight="800" fill="#0f1b3d">Init:0/N</text>
+  <text x="363" y="106" text-anchor="middle" font-size="13" fill="#5b6b8c">init 컨테이너를 차례로</text>
+  <text x="363" y="128" text-anchor="middle" font-size="13" fill="#5b6b8c">하나라도 안 끝나면 멈춤</text>
+  <text x="363" y="152" text-anchor="middle" font-size="12" fill="#326ce5">사이드카는 여기서 먼저 뜸</text>
+
+  <text x="597" y="78" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">Running</text>
+  <text x="597" y="106" text-anchor="middle" font-size="13" fill="#dbe6ff">kubelet 이 프로브로 검사</text>
+  <text x="597" y="128" text-anchor="middle" font-size="13" fill="#dbe6ff">READY 칸을 같이 본다</text>
+
+  <text x="831" y="78" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">Terminating</text>
+  <text x="831" y="106" text-anchor="middle" font-size="13" fill="#c9d8ff">preStop → SIGTERM</text>
+  <text x="831" y="128" text-anchor="middle" font-size="13" fill="#c9d8ff">30초 기다림 → SIGKILL</text>
+  <text x="831" y="152" text-anchor="middle" font-size="12" fill="#9fc0ff">SIGTERM 무시하면 늘 30초</text>
+
+  <g stroke="#326ce5" stroke-width="3">
+    <line x1="232" y1="105" x2="258" y2="105" marker-end="url(#arr)"/>
+    <line x1="466" y1="105" x2="492" y2="105" marker-end="url(#arr)"/>
+    <line x1="700" y1="105" x2="726" y2="105" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- 재시작 루프 -->
+  <path d="M560 172 C560 250, 520 262, 470 262" stroke="#d64545" stroke-width="2.5" fill="none" marker-end="url(#arrR)"/>
+  <path d="M385 236 C385 200, 515 214, 528 176" stroke="#d64545" stroke-width="2.5" fill="none" stroke-dasharray="6 5" marker-end="url(#arrR)"/>
+  <rect x="300" y="238" width="170" height="48" rx="10" fill="#fdeaea" stroke="#d64545" stroke-width="2"/>
+  <text x="385" y="260" text-anchor="middle" font-size="14" font-weight="800" fill="#d64545">컨테이너가 죽음</text>
+  <text x="385" y="278" text-anchor="middle" font-size="12" fill="#d64545">Error · OOMKilled</text>
+  <text x="28" y="320" font-size="15" font-weight="800" fill="#0f1b3d">죽으면 같은 파드 안에서 다시 띄운다 (restartPolicy: Always)</text>
+  <g font-size="14" fill="#0f1b3d">
+    <rect x="28" y="336" width="62" height="34" rx="8" fill="#fff" stroke="#c9d8ff" stroke-width="2"/><text x="59" y="358" text-anchor="middle">10초</text>
+    <text x="100" y="358" fill="#5b6b8c">→</text>
+    <rect x="118" y="336" width="62" height="34" rx="8" fill="#fff" stroke="#c9d8ff" stroke-width="2"/><text x="149" y="358" text-anchor="middle">20초</text>
+    <text x="190" y="358" fill="#5b6b8c">→</text>
+    <rect x="208" y="336" width="62" height="34" rx="8" fill="#fff" stroke="#c9d8ff" stroke-width="2"/><text x="239" y="358" text-anchor="middle">40초</text>
+    <text x="280" y="358" fill="#5b6b8c">→ … 최대 5분</text>
+  </g>
+  <text x="28" y="434" font-size="13" fill="#5b6b8c">기다리는 동안 STATUS = CrashLoopBackOff · 원인은 logs --previous 와 Last State 의 Exit Code</text>
+
+  <!-- 프로브 -->
+  <rect x="600" y="214" width="332" height="196" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+  <text x="620" y="246" font-size="17" font-weight="800" fill="#0f1b3d">프로브가 실패하면</text>
+  <rect x="620" y="262" width="292" height="62" rx="10" fill="#e7f8f1" stroke="#4fd1a5" stroke-width="2"/>
+  <text x="636" y="288" font-size="15" font-weight="800" fill="#0f1b3d">readiness</text>
+  <text x="636" y="310" font-size="13" fill="#0f1b3d">서비스에서 빼기만 함 (0/1 Running)</text>
+  <rect x="620" y="334" width="292" height="62" rx="10" fill="#fdeaea" stroke="#d64545" stroke-width="2"/>
+  <text x="636" y="360" font-size="15" font-weight="800" fill="#0f1b3d">liveness</text>
+  <text x="636" y="382" font-size="13" fill="#0f1b3d">컨테이너를 죽이고 다시 띄움</text>
+
+  <text x="28" y="460" font-size="13" fill="#5b6b8c">종료 코드: 137 = SIGKILL (메모리 초과 · 강제 종료) · 143 = SIGTERM</text>
+</svg>

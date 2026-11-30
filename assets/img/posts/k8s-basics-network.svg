@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="540" rx="20" fill="#f6f9ff"/>
+
+  <!-- 서비스 (장치 없는 주소) -->
+  <rect x="200" y="24" width="560" height="64" rx="14" fill="#fff" stroke="#326ce5" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="480" y="52" text-anchor="middle" font-size="18" font-weight="800" fill="#0f1b3d">서비스 web · ClusterIP 10.43.x.x:80</text>
+  <text x="480" y="76" text-anchor="middle" font-size="13" fill="#5b6b8c">장치가 없는 주소 · 각 노드의 iptables 가 파드 IP 로 바꿔 줌</text>
+
+  <!-- 노드 A / B -->
+  <rect x="28" y="116" width="420" height="300" rx="18" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+  <rect x="512" y="116" width="420" height="300" rx="18" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+  <text x="48" y="146" font-size="17" font-weight="800" fill="#0f1b3d">노드 1</text>
+  <text x="140" y="146" font-size="13" fill="#5b6b8c">파드 대역 10.42.0.0/24</text>
+  <text x="532" y="146" font-size="17" font-weight="800" fill="#0f1b3d">노드 2</text>
+  <text x="624" y="146" font-size="13" fill="#5b6b8c">파드 대역 10.42.1.0/24</text>
+
+  <!-- 파드들 -->
+  <g fill="#4fd1a5">
+    <rect x="52" y="164" width="116" height="62" rx="10"/>
+    <rect x="180" y="164" width="116" height="62" rx="10"/>
+    <rect x="308" y="164" width="116" height="62" rx="10"/>
+    <rect x="536" y="164" width="116" height="62" rx="10"/>
+    <rect x="664" y="164" width="116" height="62" rx="10"/>
+  </g>
+  <rect x="792" y="164" width="116" height="62" rx="10" fill="#dbe6ff" stroke="#326ce5" stroke-width="2"/>
+  <g font-size="15" font-weight="800" fill="#0f1b3d" text-anchor="middle">
+    <text x="110" y="190">client</text><text x="238" y="190">web</text><text x="366" y="190">db</text>
+    <text x="594" y="190">web</text><text x="722" y="190">web</text><text x="850" y="190">CoreDNS</text>
+  </g>
+  <g font-size="12" fill="#0f1b3d" text-anchor="middle">
+    <text x="110" y="212">10.42.0.11</text><text x="238" y="212">10.42.0.12</text><text x="366" y="212">10.42.0.13</text>
+    <text x="594" y="212">10.42.1.21</text><text x="722" y="212">10.42.1.22</text><text x="850" y="212">10.42.1.23</text>
+  </g>
+
+  <!-- 파드 → cni0 -->
+  <g stroke="#7aa7ff" stroke-width="2">
+    <line x1="110" y1="228" x2="110" y2="262"/><line x1="238" y1="228" x2="238" y2="262"/><line x1="366" y1="228" x2="366" y2="262"/>
+    <line x1="594" y1="228" x2="594" y2="262"/><line x1="722" y1="228" x2="722" y2="262"/><line x1="850" y1="228" x2="850" y2="262"/>
+  </g>
+  <rect x="52" y="262" width="372" height="34" rx="8" fill="#dbe6ff"/>
+  <rect x="536" y="262" width="372" height="34" rx="8" fill="#dbe6ff"/>
+  <text x="238" y="284" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4fb8">cni0 브리지 (같은 노드 파드끼리 바로)</text>
+  <text x="722" y="284" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4fb8">cni0 브리지</text>
+
+  <!-- iptables -->
+  <rect x="52" y="308" width="372" height="40" rx="8" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+  <text x="238" y="333" text-anchor="middle" font-size="13" fill="#0f1b3d">iptables (kube-proxy 가 씀): 서비스 IP → 파드 IP 하나</text>
+  <rect x="536" y="308" width="372" height="40" rx="8" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+  <text x="722" y="333" text-anchor="middle" font-size="13" fill="#0f1b3d">iptables (kube-proxy 가 씀)</text>
+
+  <!-- flannel -->
+  <rect x="52" y="360" width="372" height="40" rx="8" fill="#0f1b3d"/>
+  <text x="238" y="386" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">flannel.1 (VXLAN) · eth0</text>
+  <rect x="536" y="360" width="372" height="40" rx="8" fill="#0f1b3d"/>
+  <text x="722" y="386" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">flannel.1 (VXLAN) · eth0</text>
+  <path d="M426 380 H532" stroke="#326ce5" stroke-width="4" marker-end="url(#arr)"/>
+  <text x="480" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="#326ce5">감싸서 보냄</text>
+
+  <!-- 요청 흐름 설명 -->
+  <g font-size="14" fill="#0f1b3d">
+    <text x="28" y="446" font-weight="800">client 가 http://web 을 부르면</text>
+    <text x="28" y="472">① CoreDNS 에 web 을 물어 서비스 IP 를 받음  ② 패킷이 나가는 순간 iptables 가 목적지를 web 파드 하나로 바꿈</text>
+    <text x="28" y="498">③ 같은 노드면 cni0 로 바로, 다른 노드면 flannel 이 감싸서 보냄  ④ web 파드는 client 파드 IP 를 그대로 봄 (NAT 없음)</text>
+  </g>
+  <text x="932" y="526" text-anchor="end" font-size="11" fill="#9aa8c4">IP 는 K3s 기본 대역으로 든 예시</text>
+</svg>

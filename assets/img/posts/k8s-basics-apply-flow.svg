@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="520" rx="20" fill="#f6f9ff"/>
+
+  <!-- kubectl -->
+  <rect x="28" y="52" width="170" height="86" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+  <text x="113" y="88" text-anchor="middle" font-size="19" font-weight="800" fill="#0f1b3d">kubectl</text>
+  <text x="113" y="114" text-anchor="middle" font-size="13" fill="#5b6b8c">apply -f web.yaml</text>
+  <line x1="200" y1="95" x2="296" y2="95" stroke="#326ce5" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="248" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#326ce5">①</text>
+  <text x="248" y="118" text-anchor="middle" font-size="12" fill="#5b6b8c">POST</text>
+
+  <!-- API 서버 -->
+  <rect x="300" y="36" width="360" height="118" rx="16" fill="url(#cp)" filter="url(#sh)"/>
+  <text x="480" y="74" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">API 서버</text>
+  <text x="480" y="102" text-anchor="middle" font-size="14" fill="#dbe6ff">인증 → 권한 → 어드미션 → 저장</text>
+  <text x="480" y="128" text-anchor="middle" font-size="13" fill="#dbe6ff">바뀐 것을 지켜보는 쪽에 알림 (watch)</text>
+
+  <!-- etcd -->
+  <line x1="662" y1="95" x2="756" y2="95" stroke="#326ce5" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="709" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#326ce5">②</text>
+  <text x="709" y="118" text-anchor="middle" font-size="12" fill="#5b6b8c">저장</text>
+  <g fill="#0f1b3d">
+    <path d="M760 58 v74 a86 14 0 0 0 172 0 v-74"/>
+  </g>
+  <ellipse cx="846" cy="58" rx="86" ry="14" fill="#1d4fb8"/>
+  <text x="846" y="104" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">etcd</text>
+  <text x="846" y="128" text-anchor="middle" font-size="12" fill="#9fc0ff">K3s 1대는 SQLite</text>
+
+  <!-- 아래 세 구성요소 -->
+  <g>
+    <rect x="40" y="300" width="270" height="140" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+    <rect x="345" y="300" width="270" height="140" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+    <rect x="650" y="300" width="270" height="140" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+  </g>
+  <g font-size="19" font-weight="800" fill="#0f1b3d" text-anchor="middle">
+    <text x="175" y="336">컨트롤러 매니저</text>
+    <text x="480" y="336">스케줄러</text>
+    <text x="785" y="336">kubelet (노드마다)</text>
+  </g>
+  <g font-size="14" fill="#5b6b8c" text-anchor="middle">
+    <text x="175" y="366">디플로이먼트를 보고</text>
+    <text x="175" y="388">→ 레플리카셋을 만들고</text>
+    <text x="175" y="410">→ 파드 기록을 만듦</text>
+    <text x="480" y="366">노드가 빈 파드를 보고</text>
+    <text x="480" y="388">→ 노드를 골라</text>
+    <text x="480" y="410">→ nodeName 에 적음</text>
+    <text x="785" y="366">내 노드가 적힌 파드를 보고</text>
+    <text x="785" y="388">→ 이미지 받고 컨테이너 띄움</text>
+    <text x="785" y="410">→ status 에 결과 적음</text>
+  </g>
+
+  <!-- 위아래 화살표: 지켜보기(점선, 아래로) / 쓰기(실선, 위로) -->
+  <g stroke="#326ce5" stroke-width="2.5" fill="none">
+    <path d="M155 156 C155 220, 140 240, 140 296" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+    <path d="M210 296 C210 240, 330 210, 340 158" marker-end="url(#arr)"/>
+    <path d="M455 156 V296" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+    <path d="M505 296 V158" marker-end="url(#arr)"/>
+    <path d="M620 158 C640 210, 750 240, 750 296" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+    <path d="M820 296 C820 230, 700 200, 662 150" marker-end="url(#arr)"/>
+  </g>
+  <g font-size="16" font-weight="800" fill="#326ce5" text-anchor="middle">
+    <text x="262" y="236">③</text>
+    <text x="528" y="236">④</text>
+    <text x="776" y="236">⑤</text>
+  </g>
+
+  <!-- 범례 -->
+  <g font-size="13" fill="#5b6b8c">
+    <line x1="40" y1="478" x2="80" y2="478" stroke="#326ce5" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <text x="88" y="483">지켜보기 (watch)</text>
+    <line x1="220" y1="478" x2="260" y2="478" stroke="#326ce5" stroke-width="2.5"/>
+    <text x="268" y="483">API 서버에 쓰기</text>
+    <text x="920" y="483" text-anchor="end" font-weight="700" fill="#0f1b3d">서로 직접 부르지 않고, 모두 API 서버만 바라본다</text>
+  </g>
+</svg>

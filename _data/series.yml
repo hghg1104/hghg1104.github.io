@@ -9,7 +9,7 @@
   - {order: 3,  title: "쿠버네티스 기초 3 — 파드 자세히: 상태 · 재시작 · 프로브 · init 컨테이너"}
   - {order: 4,  title: "쿠버네티스 기초 4 — 디플로이먼트 · 스테이트풀셋 · 데몬셋 · 잡"}
   - {order: 5,  title: "쿠버네티스 기초 5 — 서비스 · 컨피그맵 · 시크릿 · 볼륨"}
-  - {order: 6,  title: "쿠버네티스 기초 6 — 네트워크: 파드 IP · kube-proxy · DNS · 인그레스"}
+  - {order: 6,  title: "쿠버네티스 기초 6 — 네트워크: 파드 IP · kube-proxy · DNS · 인그레스 · 네트워크 정책"}
   - {order: 7,  title: "쿠버네티스 기초 7 — 스케줄러는 파드를 어느 노드에 놓을까"}
   - {order: 8,  title: "쿠버네티스 기초 8 — 자원: requests · limits 를 넘으면 (QoS · OOMKilled)"}
   - {order: 9,  title: "쿠버네티스 기초 9 — 권한: kubeconfig · ServiceAccount · RBAC"}
