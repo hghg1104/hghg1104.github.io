@@ -1,0 +1,39 @@
+---
+layout: page
+# Chirpy 7.6 의 category.html 을 덮어씀.
+# 바뀐 점: 시리즈 글(series 가 있는 글)은 시리즈끼리 모아 series_order 순(0편 → 끝편)으로,
+# 시리즈가 아닌 글은 원래대로 최신 글 먼저. 시리즈 묶음 순서는 그 시리즈의 최신 글 기준.
+---
+
+{% include lang.html %}
+
+{% assign groups = page.posts | group_by: 'series' %}
+{% assign sorted_posts = '' | split: '' %}
+{% for g in groups %}
+  {% if g.name == '' %}
+    {% assign items = g.items %}
+  {% else %}
+    {% assign items = g.items | sort: 'series_order', 'last' %}
+  {% endif %}
+  {% for p in items %}
+    {% assign sorted_posts = sorted_posts | push: p %}
+  {% endfor %}
+{% endfor %}
+
+<div id="page-category">
+  <h1 class="ps-lg-2">
+    <i class="far fa-folder-open fa-fw text-muted"></i>
+    {{ page.title }}
+    <span class="lead text-muted ps-2">{{ page.posts | size }}</span>
+  </h1>
+
+  <ul class="content ps-0">
+    {% for post in sorted_posts %}
+      <li class="d-flex justify-content-between px-md-3">
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <span class="dash flex-grow-1"></span>
+        {% include datetime.html date=post.date class='text-muted small text-nowrap' lang=lang %}
+      </li>
+    {% endfor %}
+  </ul>
+</div>
