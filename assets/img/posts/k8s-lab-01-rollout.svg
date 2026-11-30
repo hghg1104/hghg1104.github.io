@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="480" rx="20" fill="#f6f9ff"/>
+
+  <text x="28" y="44" font-size="18" font-weight="800" fill="#0f1b3d">정상: maxSurge 1 · maxUnavailable 0</text>
+  <text x="932" y="44" text-anchor="end" font-size="13" fill="#5b6b8c">파드 수가 3 밑으로 안 내려감</text>
+
+  <!-- 단계 카드 4개: x = 28, 264, 500, 736 / w = 196 -->
+  <g>
+    <rect x="28" y="62" width="196" height="196" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+    <rect x="264" y="62" width="196" height="196" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+    <rect x="500" y="62" width="196" height="196" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+    <rect x="736" y="62" width="196" height="196" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+  </g>
+  <g font-size="14" font-weight="800" fill="#0f1b3d" text-anchor="middle">
+    <text x="126" y="92">시작</text>
+    <text x="362" y="92">① 새 판 1개 추가</text>
+    <text x="598" y="92">② 준비되면 옛 1개 내림</text>
+    <text x="834" y="92">③ 되풀이 → 끝</text>
+  </g>
+  <g stroke="#326ce5" stroke-width="3">
+    <line x1="226" y1="160" x2="260" y2="160" marker-end="url(#arr)"/>
+    <line x1="462" y1="160" x2="496" y2="160" marker-end="url(#arr)"/>
+    <line x1="698" y1="160" x2="732" y2="160" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- 옛 판 파드 = 파랑 연한, 새 판 = 초록 -->
+  <!-- 시작: 옛 3 -->
+  <g fill="#dbe6ff" stroke="#7aa7ff" stroke-width="2">
+    <rect x="48" y="110" width="156" height="34" rx="8"/><rect x="48" y="150" width="156" height="34" rx="8"/><rect x="48" y="190" width="156" height="34" rx="8"/>
+  </g>
+  <!-- ①: 옛 3 + 새 1(준비 중) -->
+  <g fill="#dbe6ff" stroke="#7aa7ff" stroke-width="2">
+    <rect x="284" y="110" width="156" height="30" rx="8"/><rect x="284" y="144" width="156" height="30" rx="8"/><rect x="284" y="178" width="156" height="30" rx="8"/>
+  </g>
+  <rect x="284" y="212" width="156" height="30" rx="8" fill="#e7f8f1" stroke="#4fd1a5" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- ②: 옛 2 + 새 1 -->
+  <g fill="#dbe6ff" stroke="#7aa7ff" stroke-width="2">
+    <rect x="520" y="110" width="156" height="34" rx="8"/><rect x="520" y="150" width="156" height="34" rx="8"/>
+  </g>
+  <rect x="520" y="190" width="156" height="34" rx="8" fill="#4fd1a5"/>
+  <!-- ③: 새 3 -->
+  <g fill="#4fd1a5">
+    <rect x="756" y="110" width="156" height="34" rx="8"/><rect x="756" y="150" width="156" height="34" rx="8"/><rect x="756" y="190" width="156" height="34" rx="8"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#1d4fb8" text-anchor="middle">
+    <text x="126" y="132">1.26</text><text x="126" y="172">1.26</text><text x="126" y="212">1.26</text>
+    <text x="362" y="130">1.26</text><text x="362" y="164">1.26</text><text x="362" y="198">1.26</text>
+    <text x="598" y="132">1.26</text><text x="598" y="172">1.26</text>
+  </g>
+  <g font-size="14" font-weight="700" fill="#0f1b3d" text-anchor="middle">
+    <text x="362" y="232">1.27 준비 중</text>
+    <text x="598" y="212">1.27</text>
+    <text x="834" y="132">1.27</text><text x="834" y="172">1.27</text><text x="834" y="212">1.27</text>
+  </g>
+  <g font-size="12" fill="#5b6b8c" text-anchor="middle">
+    <text x="126" y="246">3개</text><text x="362" y="252">4개 (하나 더)</text><text x="598" y="246">3개</text><text x="834" y="246">3개</text>
+  </g>
+
+  <!-- 아래: 잘못된 이미지 -->
+  <text x="28" y="306" font-size="18" font-weight="800" fill="#d64545">잘못된 태그: nginx:9.99-nope</text>
+  <rect x="28" y="322" width="432" height="134" rx="14" fill="#fff" stroke="#f0b4b4" stroke-width="2" filter="url(#sh)"/>
+  <g fill="#4fd1a5">
+    <rect x="48" y="342" width="124" height="34" rx="8"/><rect x="48" y="382" width="124" height="34" rx="8"/><rect x="48" y="422" width="124" height="24" rx="8"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#0f1b3d" text-anchor="middle">
+    <text x="110" y="364">1.27 일하는 중</text><text x="110" y="404">1.27 일하는 중</text><text x="110" y="439">1.27 일하는 중</text>
+  </g>
+  <rect x="192" y="342" width="248" height="44" rx="8" fill="#fdeaea" stroke="#d64545" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="316" y="370" text-anchor="middle" font-size="15" font-weight="800" fill="#d64545">9.99 ImagePullBackOff</text>
+  <text x="316" y="414" text-anchor="middle" font-size="13" fill="#5b6b8c">새 파드가 Ready 가 안 되니</text>
+  <text x="316" y="434" text-anchor="middle" font-size="13" fill="#5b6b8c">옛 파드를 하나도 안 내림</text>
+
+  <line x1="464" y1="389" x2="498" y2="389" stroke="#326ce5" stroke-width="3" marker-end="url(#arr)"/>
+  <rect x="500" y="322" width="432" height="134" rx="14" fill="#0f1b3d"/>
+  <text x="524" y="356" font-size="17" font-weight="800" fill="#fff">kubectl rollout undo deploy/web</text>
+  <text x="524" y="386" font-size="14" fill="#c9d8ff">· 업데이트는 멈추고 서비스는 안 끊김</text>
+  <text x="524" y="410" font-size="14" fill="#c9d8ff">· 알아서 되돌리지 않음 → 사람 · CI 가 undo</text>
+  <text x="524" y="434" font-size="14" fill="#c9d8ff">· 되돌리면 기록 번호가 새로 붙음 (2 → 4)</text>
+</svg>
