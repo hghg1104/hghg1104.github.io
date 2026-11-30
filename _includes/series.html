@@ -1,7 +1,7 @@
-{%- comment -%} 시리즈 안내 상자: 글 front matter 의 series 값이 같은 글을 날짜 순으로 보여 줌. 사용: {% include series.html %} {%- endcomment -%}
+{%- comment -%} 시리즈 안내 상자: 글 front matter 의 series 값이 같은 글을 series_order 순(없으면 맨 뒤)으로 보여 줌. 사용: {% include series.html %} {%- endcomment -%}
 {%- assign s = page.series -%}
 {%- if s -%}
-{%- assign list = site.posts | where: "series", s | sort: "date" -%}
+{%- assign list = site.posts | where: "series", s | sort: "date" | sort: "series_order", "last" -%}
 <div class="series-box">
   <div class="series-head"><i class="fas fa-layer-group"></i> 시리즈 · {{ s }} <span class="series-count">{{ list.size }}편</span></div>
   <ol>

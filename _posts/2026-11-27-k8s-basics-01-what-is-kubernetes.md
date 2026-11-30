@@ -5,6 +5,7 @@ categories: [쿠버네티스, 기초]
 tags: [kubernetes, k3s, container, pod, deployment, service, kubectl]
 toc: true
 series: 쿠버네티스 기초
+series_order: 1
 image:
   path: /assets/img/posts/k8s-basics-01.svg
   alt: 클러스터 · 노드 · 파드 구조
@@ -165,5 +166,7 @@ sudo k3s kubectl delete -f web.yaml
 - **파드를 지웠는데 다시 생겨요** → 디플로이먼트가 살려 낸 것이다. 정말 없애려면 디플로이먼트를 지운다.
 - **파드 IP 로 불렀더니 다음 날 안 돼요** → 파드가 새로 생기면 IP 가 바뀐다. 서비스 이름으로 부른다.
 - **`kubectl apply` 와 `create` 차이** → `create` 는 처음 만들 때만, `apply` 는 "이 파일 내용이 원하는 상태"라서 고친 뒤 다시 써도 된다. 보통 `apply` 를 쓴다.
+
+다음 2편에서는 디플로이먼트 말고도 파드를 만들어 주는 것들(스테이트풀셋 · 데몬셋 · 잡 · 크론잡)을 보고, 언제 무엇을 쓰는지 정리한다.
 
 {% include series.html %}

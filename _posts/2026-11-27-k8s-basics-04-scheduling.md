@@ -1,10 +1,11 @@
 ---
-title: "쿠버네티스 기초 2 — 스케줄러는 파드를 어느 노드에 놓을까"
+title: "쿠버네티스 기초 4 — 스케줄러는 파드를 어느 노드에 놓을까"
 date: 2026-11-27 16:30:00 +0900
 categories: [쿠버네티스, 기초]
 tags: [kubernetes, scheduler, requests, limits, nodeselector, affinity, taint, toleration]
 toc: true
 series: 쿠버네티스 기초
+series_order: 4
 image:
   path: /assets/img/posts/k8s-basics-02-scheduling.svg
   alt: 스케줄러가 노드를 거르고, 점수를 매기고, 파드를 묶는 과정
