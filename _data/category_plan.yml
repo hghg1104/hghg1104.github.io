@@ -1,6 +1,13 @@
 # 카테고리 계획 (글 머리 categories: [대분류, 소분류]). 글이 하나라도 있어야 카테고리 화면에 나옴
+# 시리즈(기초 · 실습)의 편 순서와 아직 안 쓴 편은 _data/series.yml 에 있음
 엣지 컴퓨팅:   [개념, KubeEdge, 디바이스 · 로봇, 네트워크]
 쿠버네티스:     [기초, 실습, 스케줄링, 멀티 클러스터, 운영 · 트러블슈팅, CKA]
 리눅스 커널:    [스케줄러, cgroup · namespace, 실시간(RT)]
 운영체제:       [프로세스 · 스레드, 메모리, 파일 · 입출력]
 개발 도구 · 환경: [컨테이너 이미지, Git · GitHub, 자동화 · 셸, ROS 2, 블로그]
+
+# 기초가 아니라 다른 소분류로 갈 쿠버네티스 주제 (쓸 거리 메모)
+# - 운영 · 트러블슈팅: 자동으로 늘리기(HPA · metrics-server), Helm · Kustomize, 노드 비우기(cordon · drain · PDB), 클러스터 업그레이드,
+#                     안 될 때 보는 순서(describe · logs · events · exec · debug)
+# - 멀티 클러스터: Karmada 부속 리소스 묶기(propagateDeps · ResourceInterpreterCustomization)
+# - CKA: 준비 시리즈

@@ -110,7 +110,7 @@ div.highlighter-rouge .code-header { background: rgba(50, 108, 229, .08); }
   border: 1px solid rgba(50, 108, 229, .25); background: rgba(50, 108, 229, .05);
   .series-head { font-weight: 800; color: #326ce5; margin-bottom: .6rem; }
   .series-count { margin-left: .4rem; font-size: .8rem; font-weight: 600; padding: .05rem .5rem; border-radius: 999px; background: rgba(50, 108, 229, .12); }
-  ol { margin: 0; padding-left: 1.3rem; }
+  ul { margin: 0; padding-left: 0; list-style: none; }
   li { margin: .25rem 0; }
   li.current span { font-weight: 800; }
   li em { margin-left: .4rem; font-size: .78rem; font-style: normal; color: #7a8aa8; }

@@ -1,13 +1,13 @@
 ---
-title: "쿠버네티스 기초 2 — 디플로이먼트 · 스테이트풀셋 · 데몬셋 · 잡, 언제 무엇을 쓰나"
+title: "쿠버네티스 기초 4 — 디플로이먼트 · 스테이트풀셋 · 데몬셋 · 잡, 언제 무엇을 쓰나"
 date: 2026-11-30 09:00:00 +0900
 categories: [쿠버네티스, 기초]
 tags: [kubernetes, deployment, replicaset, statefulset, daemonset, job, cronjob, workload]
 toc: true
 series: 쿠버네티스 기초
-series_order: 2
+series_order: 4
 image:
-  path: /assets/img/posts/k8s-basics-02-workloads.svg
+  path: /assets/img/posts/k8s-basics-workloads.svg
   alt: 디플로이먼트가 레플리카셋을 통해 파드를 만들고, 스테이트풀셋 · 데몬셋 · 잡 · 크론잡은 각자 다른 방식으로 파드를 만든다
 ---
 
@@ -26,7 +26,7 @@ image:
 
 다른 건 **"원하는 상태"를 무엇으로 적느냐**다. 개수인지, 노드마다 하나인지, 끝날 때까지인지에 따라 종류가 나뉜다.
 
-![왼쪽: 디플로이먼트가 판마다 레플리카셋을 하나씩 만들고, 새 레플리카셋이 파드 3개를 가진다. 옛 레플리카셋은 0개로 남는다. 오른쪽: 스테이트풀셋은 이름과 디스크가 고정된 파드, 데몬셋은 노드마다 하나, 잡은 끝까지 돌고 끝, 크론잡은 시간마다 잡을 만든다](/assets/img/posts/k8s-basics-02-workloads.svg){: w="960" h="540" }
+![왼쪽: 디플로이먼트가 판마다 레플리카셋을 하나씩 만들고, 새 레플리카셋이 파드 3개를 가진다. 옛 레플리카셋은 0개로 남는다. 오른쪽: 스테이트풀셋은 이름과 디스크가 고정된 파드, 데몬셋은 노드마다 하나, 잡은 끝까지 돌고 끝, 크론잡은 시간마다 잡을 만든다](/assets/img/posts/k8s-basics-workloads.svg){: w="960" h="540" }
 _파드를 만들어 주는 다섯 가지. 무엇을 "원하는 상태"로 적느냐가 다르다_
 
 > 누가 이 파드를 만들었는지는 파드의 `ownerReferences` 에 적혀 있다. `kubectl get pod <이름> -o jsonpath='{.metadata.ownerReferences[0].kind}'` 로 보면 `ReplicaSet`, `StatefulSet`, `Job` 같은 값이 나온다. 지운 파드가 다시 생기면 여기부터 본다.
@@ -85,7 +85,7 @@ spec:
 > "준비됐다"는 기준은 **readinessProbe** 다. 프로브가 없으면 컨테이너가 시작만 하면 준비된 것으로 본다. 그러면 아직 요청을 못 받는 새 파드로 넘어가 버린다. 롤링 업데이트를 믿으려면 readinessProbe 를 꼭 둔다.
 {: .prompt-warning }
 
-롤링 업데이트 · 롤백을 실제로 해 본 과정은 [실습 1편]({% post_url 2026-11-30-k8s-lab-01-rollout-and-jobs %})에 따로 적었다.
+롤링 업데이트 · 롤백을 실제로 해 본 과정은 [실습 1편]({% post_url 2026-11-30-k8s-lab-rollout-and-jobs %})에 따로 적었다.
 
 ## 3. 스테이트풀셋 (StatefulSet): 이름과 디스크가 정해진 파드
 
@@ -168,7 +168,7 @@ kubectl run dns --rm -i --restart=Never --image=busybox:1.36 -- \
 개수를 적지 않는다. 대신 **"조건에 맞는 노드마다 하나"** 가 원하는 상태다. 노드가 새로 붙으면 그 노드에도 알아서 하나 뜨고, 노드가 빠지면 같이 사라진다.
 
 - 쓰는 곳: 로그 모으기(Fluent Bit), 노드 상태 재기(node-exporter), 네트워크 플러그인(CNI), kube-proxy
-- `kubectl scale` 이 안 된다. 개수를 바꾸고 싶으면 `nodeSelector` · affinity 로 **들어갈 노드를 좁힌다**(4편)
+- `kubectl scale` 이 안 된다. 개수를 바꾸고 싶으면 `nodeSelector` · affinity 로 **들어갈 노드를 좁힌다**(7편)
 
 ```yaml
 apiVersion: apps/v1
@@ -194,7 +194,7 @@ kubectl get ds agent
 # agent   1         1         1       1            1           <none>      ← 노드가 1대라 1개
 ```
 
-> 데몬셋인데 몇몇 노드에만 안 뜬다면 거의 **taint** 때문이다. 컨트롤 플레인 노드나 엣지 장치 노드에는 taint 가 걸린 경우가 많아서, 거기까지 띄우려면 데몬셋에 toleration 을 넣어야 한다(4편).
+> 데몬셋인데 몇몇 노드에만 안 뜬다면 거의 **taint** 때문이다. 컨트롤 플레인 노드나 엣지 장치 노드에는 taint 가 걸린 경우가 많아서, 거기까지 띄우려면 데몬셋에 toleration 을 넣어야 한다(7편).
 {: .prompt-tip }
 
 ## 5. 잡 (Job): 끝까지 돌고 끝나는 작업
@@ -282,6 +282,6 @@ spec:
 - **잡이 성공했는데 파드가 `Completed` 로 계속 남아요** → `ttlSecondsAfterFinished` 를 주거나, 잡을 지우면 파드도 같이 지워진다.
 - **크론잡이 정각에 안 돌아요** → `timeZone` 을 안 적었으면 UTC 기준일 수 있다. 한국 시간 9시면 UTC 0시다.
 
-다음 3편에서는 파드 **바깥에** 두는 것들을 본다. 파드를 부를 고정 주소(서비스), 설정(컨피그맵 · 시크릿), 파드가 죽어도 남아야 하는 데이터(볼륨 · PVC)다.
+다음 5편에서는 파드 **바깥에** 두는 것들을 본다. 파드를 부를 고정 주소(서비스), 설정(컨피그맵 · 시크릿), 파드가 죽어도 남아야 하는 데이터(볼륨 · PVC)다.
 
 {% include series.html %}

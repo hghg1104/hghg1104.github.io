@@ -1,13 +1,13 @@
 ---
-title: "쿠버네티스 기초 4 — 스케줄러는 파드를 어느 노드에 놓을까"
+title: "쿠버네티스 기초 7 — 스케줄러는 파드를 어느 노드에 놓을까"
 date: 2026-11-27 16:30:00 +0900
 categories: [쿠버네티스, 기초]
 tags: [kubernetes, scheduler, requests, limits, nodeselector, affinity, taint, toleration]
 toc: true
 series: 쿠버네티스 기초
-series_order: 4
+series_order: 7
 image:
-  path: /assets/img/posts/k8s-basics-02-scheduling.svg
+  path: /assets/img/posts/k8s-basics-scheduling.svg
   alt: 스케줄러가 노드를 거르고, 점수를 매기고, 파드를 묶는 과정
 ---
 
@@ -23,7 +23,7 @@ image:
 
 ## 2. 고르는 순서: 거르기 → 점수 → 묶기
 
-![스케줄링 3단계: 새 파드가 들어오면 ① 조건이 안 맞는 노드를 거르고 ② 남은 노드에 점수를 매겨 ③ 가장 높은 노드에 묶는다](/assets/img/posts/k8s-basics-02-scheduling.svg){: w="960" h="470" }
+![스케줄링 3단계: 새 파드가 들어오면 ① 조건이 안 맞는 노드를 거르고 ② 남은 노드에 점수를 매겨 ③ 가장 높은 노드에 묶는다](/assets/img/posts/k8s-basics-scheduling.svg){: w="960" h="470" }
 _조건 하나라도 안 맞으면 탈락, 남은 노드 중 점수가 가장 높은 곳으로_
 
 | 단계 | 하는 일 | 예 |
@@ -185,6 +185,6 @@ kubectl delete pod guest
 - 스케줄러는 **requests** 를 보고, limits 는 실행 중에 노드가 지킨다
 - 파드가 노드를 고를 때는 nodeSelector · nodeAffinity, 노드가 파드를 거를 때는 taint, 그걸 통과하게 해 주는 게 toleration
 
-다음 편에서는 클러스터가 여러 개일 때(Karmada), 그리고 로봇처럼 멀리 떨어진 작은 장치를 노드로 붙일 때(K3s · KubeEdge) 스케줄링이 어떻게 달라지는지 본다.
+다음 8편에서는 파드가 노드에 올라간 **뒤**, requests · limits 를 넘으면 실제로 무슨 일이 생기는지(QoS · OOMKilled · CPU 스로틀링) 본다.
 
 {% include series.html %}

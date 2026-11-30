@@ -1,19 +1,38 @@
-{%- comment -%} 시리즈 안내 상자: 글 front matter 의 series 값이 같은 글을 series_order 순(없으면 맨 뒤)으로 보여 줌. 사용: {% include series.html %} {%- endcomment -%}
+{%- comment -%}
+시리즈 안내 상자. 사용: 글 머리 series: <이름> + series_order: <숫자>, 글 끝 {% include series.html %}
+순서 · 아직 안 쓴 편은 _data/series.yml 의 계획표를 따른다. 계획표가 없는 시리즈는 series_order 순으로 있는 글만 보여 준다.
+{%- endcomment -%}
 {%- assign s = page.series -%}
 {%- if s -%}
-{%- assign list = site.posts | where: "series", s | sort: "date" | sort: "series_order", "last" -%}
+{%- assign posts = site.posts | where: "series", s -%}
+{%- assign plan = site.data.series[s] -%}
 <div class="series-box">
-  <div class="series-head"><i class="fas fa-layer-group"></i> 시리즈 · {{ s }} <span class="series-count">{{ list.size }}편</span></div>
-  <ol>
-  {%- for p in list -%}
-    <li{% if p.url == page.url %} class="current"{% endif %}>
-      {%- if p.url == page.url -%}<span>{{ p.title }}</span> <em>지금 읽는 글</em>
-      {%- else -%}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{%- endif -%}
-    </li>
-  {%- endfor -%}
-  {%- for t in page.series_next -%}
-    <li class="soon"><span>{{ t }}</span> <em>준비 중</em></li>
-  {%- endfor -%}
-  </ol>
+  <div class="series-head"><i class="fas fa-layer-group"></i> 시리즈 · {{ s }}
+    {%- if plan %} <span class="series-count">{{ posts.size }} / {{ plan.size }}편</span>
+    {%- else %} <span class="series-count">{{ posts.size }}편</span>{%- endif -%}
+  </div>
+  <ul>
+  {%- if plan -%}
+    {%- for item in plan -%}
+      {%- assign p = posts | where: "series_order", item.order | first -%}
+      {%- if p == nil -%}
+    <li class="soon"><span>{{ item.title }}</span> <em>준비 중</em></li>
+      {%- elsif p.url == page.url -%}
+    <li class="current"><span>{{ p.title }}</span> <em>지금 읽는 글</em></li>
+      {%- else -%}
+    <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign list = posts | sort: "series_order", "last" -%}
+    {%- for p in list -%}
+      {%- if p.url == page.url -%}
+    <li class="current"><span>{{ p.title }}</span> <em>지금 읽는 글</em></li>
+      {%- else -%}
+    <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  </ul>
 </div>
 {%- endif -%}

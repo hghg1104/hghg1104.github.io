@@ -7,7 +7,7 @@ toc: true
 series: 쿠버네티스 기초
 series_order: 1
 image:
-  path: /assets/img/posts/k8s-basics-01.svg
+  path: /assets/img/posts/k8s-basics-what-is-k8s.svg
   alt: 클러스터 · 노드 · 파드 구조
 ---
 
@@ -30,7 +30,7 @@ image:
 
 ## 2. 큰 그림: 클러스터와 노드
 
-![쿠버네티스 클러스터 구조: kubectl 명령이 컨트롤 플레인(API 서버 · etcd · 스케줄러 · 컨트롤러)으로 들어가고, 노드 3대의 kubelet 이 파드를 띄운다](/assets/img/posts/k8s-basics-01-cluster.svg){: w="960" h="560" }
+![쿠버네티스 클러스터 구조: kubectl 명령이 컨트롤 플레인(API 서버 · etcd · 스케줄러 · 컨트롤러)으로 들어가고, 노드 3대의 kubelet 이 파드를 띄운다](/assets/img/posts/k8s-basics-cluster.svg){: w="960" h="560" }
 _클러스터 한 개 = 컨트롤 플레인(두뇌) + 노드 여러 대(일꾼)_
 
 - **클러스터**: 쿠버네티스가 관리하는 컴퓨터 묶음 전체
@@ -167,6 +167,6 @@ sudo k3s kubectl delete -f web.yaml
 - **파드 IP 로 불렀더니 다음 날 안 돼요** → 파드가 새로 생기면 IP 가 바뀐다. 서비스 이름으로 부른다.
 - **`kubectl apply` 와 `create` 차이** → `create` 는 처음 만들 때만, `apply` 는 "이 파일 내용이 원하는 상태"라서 고친 뒤 다시 써도 된다. 보통 `apply` 를 쓴다.
 
-다음 2편에서는 디플로이먼트 말고도 파드를 만들어 주는 것들(스테이트풀셋 · 데몬셋 · 잡 · 크론잡)을 보고, 언제 무엇을 쓰는지 정리한다.
+다음 2편에서는 `kubectl apply` 한 줄이 클러스터 안에서 어떤 순서로 처리되는지(API 서버 → etcd → 컨트롤러 → 스케줄러 → kubelet) 본다.
 
 {% include series.html %}

@@ -1,17 +1,17 @@
 ---
-title: "쿠버네티스 기초 3 — 서비스 · 컨피그맵 · 시크릿 · 볼륨, 파드 바깥에 두는 것들"
+title: "쿠버네티스 기초 5 — 서비스 · 컨피그맵 · 시크릿 · 볼륨, 파드 바깥에 두는 것들"
 date: 2026-11-30 09:30:00 +0900
 categories: [쿠버네티스, 기초]
 tags: [kubernetes, service, configmap, secret, volume, pvc, pv, storageclass]
 toc: true
 series: 쿠버네티스 기초
-series_order: 3
+series_order: 5
 image:
-  path: /assets/img/posts/k8s-basics-03-outside-pod.svg
+  path: /assets/img/posts/k8s-basics-outside-pod.svg
   alt: 파드 하나를 가운데 두고, 앞에는 서비스, 위에는 컨피그맵 · 시크릿, 아래에는 PVC · PV · 스토리지클래스가 붙어 있는 그림
 ---
 
-1~2편을 지나면 한 가지가 계속 눈에 밟힌다. **파드는 언제든 죽고 새로 생긴다.** 새로 생기면 이름도 IP 도 바뀌고, 컨테이너 안에 써 둔 파일도 사라진다.
+1~4편을 지나면 한 가지가 계속 눈에 밟힌다. **파드는 언제든 죽고 새로 생긴다.** 새로 생기면 이름도 IP 도 바뀌고, 컨테이너 안에 써 둔 파일도 사라진다.
 그래서 파드가 바뀌어도 **남아 있어야 하는 것**은 파드 바깥에 따로 둔다. 이 글은 그 네 가지를 본다.
 
 | 남아야 하는 것 | 파드 바깥에 두는 곳 |
@@ -21,7 +21,7 @@ image:
 | 비밀번호 · 키 | 시크릿 (Secret) |
 | 데이터 | 볼륨 · PVC · PV |
 
-![가운데 파드. 왼쪽의 서비스가 고정 이름으로 요청을 받아 라벨이 맞는 파드로 보낸다. 위쪽의 컨피그맵과 시크릿은 환경 변수나 파일로 파드에 들어간다. 아래쪽의 PVC 는 PV 와 묶이고, PV 는 스토리지클래스가 만들어 준다](/assets/img/posts/k8s-basics-03-outside-pod.svg){: w="960" h="520" }
+![가운데 파드. 왼쪽의 서비스가 고정 이름으로 요청을 받아 라벨이 맞는 파드로 보낸다. 위쪽의 컨피그맵과 시크릿은 환경 변수나 파일로 파드에 들어간다. 아래쪽의 PVC 는 PV 와 묶이고, PV 는 스토리지클래스가 만들어 준다](/assets/img/posts/k8s-basics-outside-pod.svg){: w="960" h="520" }
 _파드는 바뀌어도, 바깥에 둔 것은 그대로 남는다_
 
 ## 1. 서비스: 바뀌는 파드 앞의 고정 주소
@@ -55,7 +55,7 @@ kubectl get endpointslice -l kubernetes.io/service-name=my-web
 | `ClusterIP` (기본) | 클러스터 **안**에서만 | 파드끼리 부를 때. 대부분 이것 |
 | `NodePort` | 클러스터 밖에서 `노드IP:30000~32767` | 실습 · 시험용으로 밖에서 빨리 붙어 볼 때 |
 | `LoadBalancer` | 밖에서 전용 IP 로 | 클라우드에서는 클라우드 로드밸런서가 붙는다. K3s 는 기본으로 들어 있는 ServiceLB 가 노드 IP 를 내준다 |
-| 헤드리스 (`clusterIP: None`) | 안에서, **파드마다** 이름으로 | 스테이트풀셋. `db-0.db` 처럼 파드 하나를 콕 집어 부를 때(2편) |
+| 헤드리스 (`clusterIP: None`) | 안에서, **파드마다** 이름으로 | 스테이트풀셋. `db-0.db` 처럼 파드 하나를 콕 집어 부를 때(4편) |
 
 웹 서비스를 도메인 · 경로별로 나눠 밖에 내놓을 때는 서비스 앞에 **인그레스(Ingress)** 를 하나 더 둔다. K3s 에는 Traefik 이 인그레스 컨트롤러로 기본 들어 있다.
 
@@ -182,7 +182,7 @@ kubectl describe pvc lonely | tail -2
 
 - **accessModes**: `ReadWriteOnce`(노드 한 대에서만 붙임) 가 대부분이다. 여러 노드의 파드가 같이 쓰려면 `ReadWriteMany` 를 지원하는 스토리지(NFS 등)가 필요하다
 - **reclaimPolicy: Delete**: PVC 를 지우면 PV 와 **실제 데이터도 지워진다.** 지키고 싶으면 `Retain` 인 스토리지클래스를 쓴다
-- **local-path 는 파드를 노드에 묶는다**: PV 가 특정 노드 디렉터리라서, 그 PVC 를 쓰는 파드는 그 노드로만 갈 수 있다. 그 노드가 꺼지면 파드는 다른 노드로 못 가고 Pending 이 된다(4편의 "거르기"에서 떨어진다)
+- **local-path 는 파드를 노드에 묶는다**: PV 가 특정 노드 디렉터리라서, 그 PVC 를 쓰는 파드는 그 노드로만 갈 수 있다. 그 노드가 꺼지면 파드는 다른 노드로 못 가고 Pending 이 된다(7편의 "거르기"에서 떨어진다)
 
 ## 5. 정리
 
@@ -192,6 +192,6 @@ kubectl describe pvc lonely | tail -2
 - 시크릿은 base64 일 뿐이다. 지키는 건 권한과 저장 암호화다
 - PVC 는 요청서, PV 는 실제 디스크, 스토리지클래스는 자동 발급기. `WaitForFirstConsumer` 의 Pending 은 정상이다
 
-다음 4편은 이렇게 만든 파드가 **어느 노드로 가는지**, 스케줄러 이야기다.
+다음 6편에서는 서비스가 실제로 어떻게 요청을 파드까지 보내는지, 파드 IP · kube-proxy · DNS 같은 네트워크 이야기를 본다.
 
 {% include series.html %}

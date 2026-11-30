@@ -1,0 +1,22 @@
+# 시리즈 계획표. 시리즈 상자(_includes/series.html)가 이 순서대로 보여 준다.
+# 글이 있으면(글 머리 series 이름 + series_order 가 order 와 같으면) 링크, 없으면 title 을 "준비 중"으로.
+# 글을 새로 쓰면: 글 머리에 series · series_order 를 넣고, 여기 title 은 그대로 둬도 된다(글 제목이 우선).
+
+쿠버네티스 기초:
+  - {order: 0,  title: "쿠버네티스 기초 0 — 컨테이너와 VM, 쿠버네티스는 왜 나왔나"}
+  - {order: 1,  title: "쿠버네티스 기초 1 — 쿠버네티스가 뭐고, 왜 쓰나"}
+  - {order: 2,  title: "쿠버네티스 기초 2 — kubectl apply 를 치면 안에서 일어나는 일"}
+  - {order: 3,  title: "쿠버네티스 기초 3 — 파드 자세히: 상태 · 재시작 · 프로브 · init 컨테이너"}
+  - {order: 4,  title: "쿠버네티스 기초 4 — 디플로이먼트 · 스테이트풀셋 · 데몬셋 · 잡"}
+  - {order: 5,  title: "쿠버네티스 기초 5 — 서비스 · 컨피그맵 · 시크릿 · 볼륨"}
+  - {order: 6,  title: "쿠버네티스 기초 6 — 네트워크: 파드 IP · kube-proxy · DNS · 인그레스"}
+  - {order: 7,  title: "쿠버네티스 기초 7 — 스케줄러는 파드를 어느 노드에 놓을까"}
+  - {order: 8,  title: "쿠버네티스 기초 8 — 자원: requests · limits 를 넘으면 (QoS · OOMKilled)"}
+  - {order: 9,  title: "쿠버네티스 기초 9 — 권한: kubeconfig · ServiceAccount · RBAC"}
+  - {order: 10, title: "쿠버네티스 기초 10 — CRD 와 오퍼레이터: 쿠버네티스를 늘리는 법"}
+  - {order: 11, title: "쿠버네티스 기초 11 — 여러 클러스터와 엣지 · 디바이스 노드"}
+
+쿠버네티스 실습:
+  - {order: 1, title: "쿠버네티스 실습 1 — 롤링 업데이트 · 롤백, 잡 · 크론잡 직접 돌려 보기"}
+  - {order: 2, title: "쿠버네티스 실습 2 — 일부러 망가뜨리기: Pending · CrashLoopBackOff · OOMKilled 만들고 고치기"}
+  - {order: 3, title: "쿠버네티스 실습 3 — 스테이트풀셋 · PVC: 파드를 지우고, 노드를 비우고, 데이터가 남는지 보기"}

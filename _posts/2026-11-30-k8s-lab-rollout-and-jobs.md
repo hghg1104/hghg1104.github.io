@@ -6,20 +6,17 @@ tags: [kubernetes, k3s, deployment, rollout, rollback, job, cronjob, kubectl]
 toc: true
 series: 쿠버네티스 실습
 series_order: 1
-series_next:
-  - "일부러 망가뜨리기: Pending · CrashLoopBackOff · OOMKilled 만들고 고치기"
-  - "스테이트풀셋 · PVC: 파드를 지우고, 노드를 비우고, 데이터가 남는지 보기"
 image:
-  path: /assets/img/posts/k8s-lab-01-rollout.svg
+  path: /assets/img/posts/k8s-lab-rollout.svg
   alt: maxSurge 1, maxUnavailable 0 인 롤링 업데이트가 한 개씩 새 판으로 바뀌는 과정과, 새 이미지가 안 받아질 때 옛 파드 3개가 그대로 남는 모습
 ---
 
-[기초 2편]({% post_url 2026-11-30-k8s-basics-02-workloads %})에서 디플로이먼트 · 잡 · 크론잡을 글로 정리했다. 이번에는 실제 클러스터에서 손으로 돌려 본다.
+[기초 4편]({% post_url 2026-11-30-k8s-basics-workloads %})에서 디플로이먼트 · 잡 · 크론잡을 글로 정리했다. 이번에는 실제 클러스터에서 손으로 돌려 본다.
 글로 읽을 때는 당연해 보였는데, 직접 해 보니 **롤백하면 기록 번호가 바뀌고**, **손으로 돌린 잡이 몇 분 뒤 사라지는** 일이 있었다. 그런 것 위주로 적는다.
 
 ## 0. 준비
 
-- 쿠버네티스 1.32 (K3s), 노드 1대. [기초 1편]({% post_url 2026-11-27-k8s-basics-01-what-is-kubernetes %})의 K3s 설치 그대로면 된다
+- 쿠버네티스 1.32 (K3s), 노드 1대. [기초 1편]({% post_url 2026-11-27-k8s-basics-what-is-kubernetes %})의 K3s 설치 그대로면 된다
 - 다른 것과 섞이지 않게 **실습용 네임스페이스**를 하나 만들고, 끝나면 통째로 지운다
 
 ```bash
@@ -85,7 +82,7 @@ Waiting for deployment "web" rollout to finish: 1 old replicas are pending termi
 deployment "web" successfully rolled out
 ```
 
-![위: 시작할 때 1.26 파드 3개. 1.27 파드를 하나 더 띄우고, 준비되면 1.26 하나를 내리는 것을 되풀이해 1.27 파드 3개가 된다. 아래: 새 이미지 태그가 없으면 새 파드 하나가 ImagePullBackOff 로 멈추고, 옛 파드 3개는 그대로 일한다](/assets/img/posts/k8s-lab-01-rollout.svg){: w="960" h="480" }
+![위: 시작할 때 1.26 파드 3개. 1.27 파드를 하나 더 띄우고, 준비되면 1.26 하나를 내리는 것을 되풀이해 1.27 파드 3개가 된다. 아래: 새 이미지 태그가 없으면 새 파드 하나가 ImagePullBackOff 로 멈추고, 옛 파드 3개는 그대로 일한다](/assets/img/posts/k8s-lab-rollout.svg){: w="960" h="480" }
 _maxSurge 1 · maxUnavailable 0: 하나 더 띄우고 → 준비되면 → 하나 내리기_
 
 레플리카셋을 보면 새것이 하나 생기고, 옛것은 **지워지지 않고 0개로** 남아 있다.
