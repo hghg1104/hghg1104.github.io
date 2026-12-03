@@ -71,20 +71,63 @@ _클러스터 한 개 = 컨트롤 플레인(두뇌) + 노드 여러 대(일꾼)_
 
 ## 4. 직접 해 보기
 
-연습용으로는 가벼운 쿠버네티스인 **K3s** 가 편하다. 리눅스(WSL 포함) 한 대에서 바로 클러스터가 된다.
+연습용으로는 가벼운 쿠버네티스인 **K3s** 가 편하다. 리눅스 한 대에 명령 한 줄로 깔리고, 그 한 대가 바로 클러스터가 된다. 이 시리즈의 실습은 모두 여기서 만드는 K3s 를 기준으로 한다.
 
-```bash
-# 설치 (노드 1대짜리 클러스터)
-curl -sfL https://get.k3s.io | sh -
-sudo k3s kubectl get nodes          # Ready 면 성공
-```
-
-> 이 글은 K3s 기준이라 `sudo k3s kubectl` 로 썼다. 다른 설치 방식이라면 그냥 `kubectl` 로 바꾸면 된다.
+> **준비물**: 리눅스 한 대(Ubuntu 22.04 · 24.04 를 권함, CPU 2개 · 메모리 2GB 이상). 가상 머신이나 클라우드 VM 도 된다.
+> Windows 의 **WSL2** 에서도 되지만 systemd 가 켜져 있어야 한다. `/etc/wsl.conf` 에 `[boot]` 아래 `systemd=true` 가 있는지 보고, 없으면 넣은 뒤 PowerShell 에서 `wsl --shutdown` 으로 껐다 켠다.
 {: .prompt-info }
 
-### 디플로이먼트 만들기
+### ① K3s 설치
 
-`web.yaml` 파일:
+```bash
+curl -sfL https://get.k3s.io | sh -
+```
+
+1분 안팎이면 끝난다. 잘 깔렸는지 본다.
+
+```bash
+sudo k3s kubectl get nodes
+```
+
+이렇게 **Ready** 가 나오면 성공이다. NAME 에는 내 컴퓨터 이름이 나온다.
+
+```text
+NAME      STATUS   ROLES                  AGE   VERSION
+my-pc     Ready    control-plane,master   1m    v1.32.x+k3s1
+```
+
+### ② sudo 없이 kubectl 쓰게 하기
+
+K3s 는 `kubectl` 도 같이 깔아 준다. 그런데 그냥 `kubectl get nodes` 를 치면 이런 오류가 난다.
+
+```text
+error: error loading config file "/etc/rancher/k3s/k3s.yaml": open /etc/rancher/k3s/k3s.yaml: permission denied
+```
+
+kubectl 은 **kubeconfig** 라는 파일에서 "어느 클러스터에 누구로 붙을지"를 읽는다(9편에서 자세히 본다). K3s 는 이 파일을 root 만 읽을 수 있는 곳에 두기 때문에, 내 계정용으로 한 부 복사해 둔다.
+
+```bash
+mkdir -p ~/.kube
+sudo k3s kubectl config view --raw > ~/.kube/config
+chmod 600 ~/.kube/config
+echo 'export KUBECONFIG=~/.kube/config' >> ~/.bashrc
+source ~/.bashrc
+```
+
+이제 sudo 없이 된다.
+
+```bash
+kubectl get nodes
+```
+
+①과 같은 결과가 나오면 된다. **이 시리즈의 명령은 모두 이 상태(그냥 `kubectl`)를 기준으로 쓴다.**
+
+> 이 파일은 클러스터 관리자 열쇠다. 남에게 주거나 공개 저장소에 올리지 않는다.
+{: .prompt-warning }
+
+### ③ 디플로이먼트와 서비스 만들기
+
+아무 폴더에서나 `web.yaml` 파일을 만들고 아래 내용을 그대로 붙여 넣는다(`nano web.yaml` 로 열어서 붙여 넣고 `Ctrl+O`, `Enter`, `Ctrl+X`).
 
 ```yaml
 apiVersion: apps/v1
@@ -114,39 +157,109 @@ spec:
 ```
 
 ```bash
-sudo k3s kubectl apply -f web.yaml       # 원하는 상태를 알려 줌
-sudo k3s kubectl get deploy,pod,svc -o wide
+kubectl apply -f web.yaml
 ```
 
-### "알아서 맞춘다" 확인하기
+```text
+deployment.apps/my-web created
+service/my-web created
+```
 
-파드 하나를 일부러 지워 본다.
+만든 것을 본다.
 
 ```bash
-sudo k3s kubectl delete pod <my-web 파드 이름 하나>
-sudo k3s kubectl get pod -w              # 금방 새 파드가 생김 (Ctrl+C 로 나옴)
+kubectl get deploy,pod,svc
 ```
 
-3개를 원한다고 적어 뒀으니, 하나가 사라지면 디플로이먼트가 곧바로 하나를 새로 만든다.
-개수를 바꾸는 것도 원하는 상태만 고치면 된다.
+```text
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/my-web   3/3     3            3           20s
+
+NAME                         READY   STATUS    RESTARTS   AGE
+pod/my-web-796665c9-fmcd2    1/1     Running   0          20s
+pod/my-web-796665c9-hxsjb    1/1     Running   0          20s
+pod/my-web-796665c9-jsx8q    1/1     Running   0          20s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/kubernetes   ClusterIP   10.43.0.1       <none>        443/TCP   5m
+service/my-web       ClusterIP   10.43.188.253   <none>        80/TCP    20s
+```
+
+- 파드 이름 뒤쪽(`796665c9-fmcd2`)은 무작위라 내 화면과 다르다
+- 처음에는 이미지를 받느라 STATUS 가 잠깐 `ContainerCreating` 이다. 몇십 초 뒤 다시 치면 `Running` 이 된다
+- `service/kubernetes` 는 원래 있는 것이다(API 서버 주소)
+
+### ④ "알아서 맞춘다" 확인하기
+
+파드 하나를 일부러 지워 본다. 이름은 바로 위 `get` 결과에서 **아무거나 하나** 복사해서 넣는다.
 
 ```bash
-sudo k3s kubectl scale deploy my-web --replicas=5
+kubectl delete pod my-web-796665c9-fmcd2     # ← 내 화면의 파드 이름으로 바꾼다
+kubectl get pod
 ```
 
-### 서비스로 부르기
+```text
+NAME                    READY   STATUS    RESTARTS   AGE
+my-web-796665c9-fhvnx   1/1     Running   0          1s     ← 방금 새로 생김
+my-web-796665c9-hxsjb   1/1     Running   0          3m
+my-web-796665c9-jsx8q   1/1     Running   0          3m
+```
+
+지운 파드는 사라지고, AGE 가 몇 초인 새 파드가 생겨서 다시 3개다. 3개를 원한다고 적어 뒀으니 디플로이먼트가 곧바로 하나를 새로 만든 것이다.
+
+개수를 바꾸는 것도 "원하는 개수"만 고치면 된다.
 
 ```bash
-sudo k3s kubectl run tmp --rm -it --image=busybox:1.36 -- wget -qO- http://my-web
+kubectl scale deploy my-web --replicas=5
+kubectl get pod
 ```
 
-파드 IP 를 몰라도 `my-web` 이라는 이름으로 부를 수 있다.
+```text
+NAME                    READY   STATUS    RESTARTS   AGE
+my-web-796665c9-fhvnx   1/1     Running   0          9s
+my-web-796665c9-hxsjb   1/1     Running   0          3m
+my-web-796665c9-jsx8q   1/1     Running   0          3m
+my-web-796665c9-mxz97   1/1     Running   0          5s     ← 새로 2개
+my-web-796665c9-t4hc6   1/1     Running   0          5s
+```
 
-### 정리
+> `scale` 로 바꾼 개수는 `web.yaml` 에는 반영되지 않는다. 나중에 `kubectl apply -f web.yaml` 을 다시 하면 파일에 적힌 3개로 돌아간다. 파일과 클러스터가 다르면 헷갈리니, 실제로 쓸 때는 파일의 `replicas` 를 고치고 apply 하는 게 좋다.
+{: .prompt-tip }
+
+### ⑤ 서비스 이름으로 불러 보기
+
+클러스터 안에 잠깐 쓸 파드 하나(`tmp`)를 띄워서, `my-web` 이라는 이름으로 접속해 본다.
 
 ```bash
-sudo k3s kubectl delete -f web.yaml
+kubectl run tmp --rm -it --restart=Never --image=busybox:1.36 -- wget -qO- http://my-web
 ```
+
+```text
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+...
+pod "tmp" deleted
+```
+
+nginx 첫 화면의 HTML 이 나오면 성공이다. 파드 IP 를 몰라도 `my-web` 이라는 이름으로 부를 수 있다. `--rm` 을 줬으니 `tmp` 파드는 끝나면 알아서 지워진다.
+
+### ⑥ 정리
+
+```bash
+kubectl delete -f web.yaml
+```
+
+```text
+deployment.apps "my-web" deleted
+service "my-web" deleted
+```
+
+`kubectl get pod` 를 쳐서 `No resources found` 가 나오면 깨끗이 정리된 것이다. K3s 자체는 다음 편에서도 계속 쓰니 그대로 둔다.
+
+> K3s 를 아예 지우고 싶으면 `/usr/local/bin/k3s-uninstall.sh` 를 실행한다.
+{: .prompt-tip }
 
 ## 5. 자주 쓰는 kubectl 명령
 

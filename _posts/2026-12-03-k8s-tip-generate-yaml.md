@@ -17,6 +17,23 @@ image:
 ![YAML 만드는 순서: ① kubectl create --dry-run=client -o yaml 로 뼈대 ② kubectl explain 으로 칸 찾아 채우기 ③ apply --dry-run=server 로 검사 ④ kubectl diff 로 바뀔 것 보기 ⑤ apply](/assets/img/posts/k8s-tip-generate-yaml.svg){: w="960" h="300" }
 _뽑고, 채우고, 검사하고, 비교하고, 올린다_
 
+## 따라 하기 전에
+
+기초 1편에서 만든 K3s 에서 그대로 따라 할 수 있다. 파일이 몇 개 생기니 빈 폴더를 하나 만들어 그 안에서 하고, 클러스터 쪽은 `lab` 네임스페이스 안에서만 한다. 둘 다 끝에서 통째로 지운다.
+
+```bash
+mkdir -p ~/yaml-tip && cd ~/yaml-tip
+kubectl create namespace lab
+kubectl config set-context --current --namespace=lab   # 이제부터 명령은 lab 안에서
+```
+
+```text
+namespace/lab created
+Context "default" modified.
+```
+
+3장에서 JSON 을 다루는 도구 **jq** 를 쓴다. 없으면 깐다(Ubuntu 기준: `sudo apt install -y jq`).
+
 ## 1. 뼈대 뽑기: `--dry-run=client -o yaml`
 
 `kubectl create` 와 `kubectl run` 에 이 두 옵션을 붙이면, 클러스터에 아무것도 만들지 않고 **만들었을 YAML 만** 출력한다.
@@ -25,6 +42,8 @@ _뽑고, 채우고, 검사하고, 비교하고, 올린다_
 kubectl create deployment web --image=nginx:1.27 --replicas=3 --port=80 \
   --dry-run=client -o yaml > web.yaml
 ```
+
+화면에는 아무것도 안 나온다. 출력을 `> web.yaml` 로 파일에 담았기 때문이다. `cat web.yaml` 로 열어 보면 이렇다(26줄). 이 `web.yaml` 은 3~5장에서 계속 쓴다.
 
 ```yaml
 apiVersion: apps/v1
@@ -61,12 +80,14 @@ status: {}
 
 ```bash
 export do="--dry-run=client -o yaml"
-kubectl create deployment web --image=nginx:1.27 $do > web.yaml
+kubectl create deployment web --image=nginx:1.27 $do > web2.yaml
 ```
+
+`$do` 자리에 `--dry-run=client -o yaml` 이 그대로 들어간다. 여기서는 앞에서 만든 `web.yaml` 을 덮어쓰지 않도록 `web2.yaml` 에 담았다(`--replicas` 를 안 줬으니 이 파일은 `replicas: 1` 이다). `export` 는 지금 연 터미널에서만 유지된다. 창을 새로 열면 다시 친다.
 
 ### 이걸로 만들 수 있는 것들
 
-`kubectl create --help` 를 보면 이만큼 된다.
+`kubectl create --help` 를 보면 이만큼 된다. 아래 명령은 모두 `$do` 가 붙어 있어서 클러스터에 아무것도 안 만들고 YAML 만 보여 준다. 마음 놓고 하나씩 쳐 봐도 된다.
 
 | 만들 것 | 명령 |
 |---|---|
@@ -82,6 +103,23 @@ kubectl create deployment web --image=nginx:1.27 $do > web.yaml
 | | `kubectl create rolebinding rb --role=pod-reader --serviceaccount=lab:reader $do` |
 | 그 밖에 | namespace, serviceaccount, quota, priorityclass, poddisruptionbudget, clusterrole(binding) |
 
+> 컨피그맵 줄의 `--from-file=app.conf` 는 `app.conf` 파일이 있어야 한다. 없으면 `error: ... no such file or directory` 가 난다. 먼저 `echo 'mode=prod' > app.conf` 로 하나 만들어 두고 쳐 본다.
+{: .prompt-tip }
+
+```text
+$ echo 'mode=prod' > app.conf
+$ kubectl create configmap app-config --from-literal=MODE=prod --from-file=app.conf $do
+apiVersion: v1
+data:
+  MODE: prod
+  app.conf: |
+    mode=prod
+kind: ConfigMap
+metadata:
+  creationTimestamp: null
+  name: app-config
+```
+
 몇 개는 결과가 꽤 쓸 만하다.
 
 - **시크릿**은 base64 인코딩을 대신 해 준다. `password: Y2hhbmdlbWU=` 가 바로 나온다. 손으로 `echo -n` · `base64` 하다가 끝에 줄바꿈이 섞이는 실수가 없어진다
@@ -94,9 +132,11 @@ kubectl create deployment web --image=nginx:1.27 $do > web.yaml
 
 ```bash
 kubectl expose -f web.yaml --port=80 --target-port=80 $do > web-svc.yaml
+cat web-svc.yaml
 ```
 
 ```yaml
+...
 spec:
   ports:
   - port: 80
@@ -199,7 +239,28 @@ CRD 도 스키마가 있으면 똑같이 된다(기초 10편). 처음 보는 오
 
 ## 3. 돌아가는 객체에서 뽑기: `get -o yaml` 은 그대로 쓰면 안 된다
 
-"저 디플로이먼트랑 똑같이 하나 더" 할 때 `kubectl get deploy web -o yaml` 을 떠서 고치고 싶어진다. 그런데 뽑아 보면 **내가 적은 적 없는 것**이 잔뜩 붙어 있다. 위 25줄짜리 YAML 로 만든 디플로이먼트가 67줄로 나왔다.
+"저 디플로이먼트랑 똑같이 하나 더" 할 때 `kubectl get deploy web -o yaml` 을 떠서 고치고 싶어진다. 해 보려면 먼저 1장의 `web.yaml` 을 클러스터에 실제로 올린다.
+
+```bash
+kubectl apply -f web.yaml
+kubectl rollout status deploy web      # 파드 3개가 다 뜰 때까지 기다림
+```
+
+```text
+deployment.apps/web created
+Waiting for deployment "web" rollout to finish: 0 of 3 updated replicas are available...
+Waiting for deployment "web" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "web" rollout to finish: 2 of 3 updated replicas are available...
+deployment "web" successfully rolled out
+```
+
+이제 떠 본다.
+
+```bash
+kubectl get deploy web -o yaml
+```
+
+그런데 뽑아 보면 **내가 적은 적 없는 것**이 잔뜩 붙어 있다. 26줄짜리 `web.yaml` 로 만든 디플로이먼트가 67줄로 나왔다. 줄이고 보면 이렇다.
 
 ```yaml
 metadata:
@@ -231,7 +292,7 @@ status:
 - `uid` · `resourceVersion` · `creationTimestamp` · `status` 는 클러스터가 붙인 것이다. 그대로 다른 곳에 apply 하면 오류가 나거나 이상하게 동작한다
 - `imagePullPolicy` · `schedulerName` 같은 건 API 서버가 채운 **기본값**이다. 남겨도 되지만, 내가 정한 값과 기본값이 섞여서 나중에 뭘 일부러 정했는지 알 수 없게 된다
 
-jq 로 클러스터가 붙인 것만 걷어 내면 67줄이 41줄이 된다. 마지막에 `create --dry-run` 을 한 번 더 거치면 JSON 이 YAML 로 바뀐다.
+jq(맨 앞 "따라 하기 전에"에서 깐 것)로 클러스터가 붙인 것만 걷어 내면 67줄이 41줄이 된다. 마지막에 `create --dry-run` 을 한 번 더 거치면 JSON 이 YAML 로 바뀐다. 여러 줄이지만 통째로 복사해 붙여 넣으면 된다.
 
 ```bash
 kubectl get deploy web -o json \
@@ -240,7 +301,10 @@ kubectl get deploy web -o json \
           .metadata.annotations["deployment.kubernetes.io/revision"],
           .metadata.annotations["kubectl.kubernetes.io/last-applied-configuration"])' \
 | kubectl create -f - --dry-run=client -o yaml > web-copy.yaml
+wc -l web-copy.yaml        # 41 web-copy.yaml
 ```
+
+`web-copy.yaml` 에는 `namespace: lab` 이 남아 있다. 다른 네임스페이스에 만들려면 그 줄을 지우거나 고친다.
 
 자주 쓴다면 이걸 대신 해 주는 kubectl 플러그인(`kubectl-neat`)도 있다.
 
@@ -250,27 +314,65 @@ kubectl get deploy web -o json \
 kubectl apply view-last-applied deploy web
 ```
 
+```text
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations: {}
+  creationTimestamp: null
+  labels:
+    app: web
+  name: web
+  namespace: lab
+spec:
+  replicas: 3
+  ...
+```
+
 ## 4. 올리기 전에 검사: `--dry-run=server`
 
-`--dry-run=client` 는 kubectl 이 혼자 YAML 을 만들어 보는 것이라 **값이 맞는지는 거의 안 본다.** `replicas: "three"` 를 넣어도 통과했다.
+일부러 `web.yaml` 을 틀리게 고쳐 본다. 편집기(`nano web.yaml`)로 열어 `replicas: 3` 을 `replicas: "three"` 로 바꾸고 저장한다. 숫자 자리에 글자를 넣은 것이다.
+
+`--dry-run=client` 는 kubectl 이 혼자 YAML 을 만들어 보는 것이라 **값이 맞는지는 거의 안 본다.** 이걸 넣어도 통과한다.
+
+```bash
+kubectl apply -f web.yaml --dry-run=client
+```
 
 ```text
-$ kubectl apply -f web.yaml --dry-run=client          # replicas: "three"
-deployment.apps/web created (dry run)                  ← 통과
+deployment.apps/web configured (dry run)        ← 통과
 ```
 
 `--dry-run=server` 는 API 서버까지 보내서 **인증 · 권한 · 스키마 · 어드미션을 다 거치고 저장만 안 한다**(기초 2편).
 
-```text
-$ kubectl apply -f web.yaml --dry-run=server
-Error from server (BadRequest): ... json: cannot unmarshal string into Go struct field DeploymentSpec.spec.replicas of type int32
+```bash
+kubectl apply -f web.yaml --dry-run=server
 ```
 
-칸 이름 오타도 잡는다.
+```text
+The request is invalid: patch: Invalid value: "map[...생략... spec:map[replicas:three]]": unrecognized type: int32
+```
+
+메시지가 길지만 끝을 보면 된다. `replicas` 에 `three` 가 들어왔는데 숫자(int32)여야 한다는 뜻이다(`web` 이 아직 없을 때 보내면 `cannot unmarshal string into Go struct field DeploymentSpec.spec.replicas of type int32` 처럼 조금 다르게 나온다).
+
+다시 `replicas: 3` 으로 되돌린다. 이번에는 칸 이름을 틀려 본다. `replicas: 3` 을 `replica: 3`(s 를 뺌)으로 바꾸고 저장한다.
+
+```bash
+kubectl apply -f web.yaml --dry-run=server
+```
 
 ```text
-$ kubectl apply -f web.yaml --dry-run=server           # replicas → replica 오타
-... strict decoding error: unknown field "spec.replica"
+The request is invalid: patch: ... strict decoding error: unknown field "spec.replica"
+```
+
+칸 이름 오타도 잡는다. 확인했으면 **`replicas: 3` 으로 되돌려 둔다.** 되돌렸는지는 다시 검사해 보면 안다.
+
+```bash
+kubectl apply -f web.yaml --dry-run=server
+```
+
+```text
+deployment.apps/web configured (server dry run)
 ```
 
 `-o yaml` 을 붙이면 API 서버가 기본값을 채운 최종 모습까지 볼 수 있다. LimitRange 가 resources 를 넣었는지(기초 8편) 같은 것도 여기서 보인다.
@@ -279,8 +381,18 @@ $ kubectl apply -f web.yaml --dry-run=server           # replicas → replica �
 
 이미 돌고 있는 걸 고칠 때는 apply 전에 `diff` 를 한 번 본다. 지금 클러스터에 있는 것과 내 파일을 서버 쪽에서 합쳐 본 결과를 비교해 준다.
 
+먼저 4장에서 되돌린 그대로(클러스터와 같은 상태) 쳐 본다.
+
 ```bash
-kubectl diff -f web.yaml       # replicas 3→5, 이미지 1.27→1.28 로 고친 파일
+kubectl diff -f web.yaml
+```
+
+아무것도 안 나오면 맞다. **바뀐 게 없으면 아무것도 안 나온다.** 그래서 "다른 사람이 손으로 바꿔 놓은 게 있나?"를 확인하는 데도 쓴다. 생각하지 않은 줄이 나오면 누군가 `kubectl edit` 으로 바꿔 놓은 것이다.
+
+이번에는 `web.yaml` 에서 `replicas: 3` 을 `replicas: 5` 로, `nginx:1.27` 을 `nginx:1.28` 로 고치고 저장한 뒤 다시 친다.
+
+```bash
+kubectl diff -f web.yaml
 ```
 
 ```diff
@@ -292,7 +404,22 @@ kubectl diff -f web.yaml       # replicas 3→5, 이미지 1.27→1.28 로 고�
 +      - image: nginx:1.28
 ```
 
-바뀐 게 없으면 아무것도 안 나온다. 그래서 "다른 사람이 손으로 바꿔 놓은 게 있나?"를 확인하는 데도 쓴다. 생각하지 않은 줄이 나오면 누군가 `kubectl edit` 으로 바꿔 놓은 것이다.
+(실제 화면에는 위아래로 줄이 더 붙어 나온다. `-` 가 지금 클러스터, `+` 가 apply 하면 바뀔 값이다.) 이대로 좋으면 `kubectl apply -f web.yaml` 하면 된다. 여기서는 apply 하지 않고 바로 정리로 넘어간다.
+
+### 실습 정리
+
+기본 네임스페이스로 돌아가서 `lab` 을 통째로 지우고(안의 `web` 디플로이먼트도 같이 지워진다), 만든 파일이 든 폴더도 지운다.
+
+```bash
+kubectl config set-context --current --namespace=default
+kubectl delete namespace lab
+cd ~ && rm -rf ~/yaml-tip
+```
+
+```text
+Context "default" modified.
+namespace "lab" deleted
+```
 
 ## 6. 편집기에 맡기기
 

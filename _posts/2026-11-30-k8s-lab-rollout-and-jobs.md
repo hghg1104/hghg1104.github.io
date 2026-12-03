@@ -16,7 +16,8 @@ image:
 
 ## 0. 준비
 
-- 쿠버네티스 1.32 (K3s), 노드 1대. [기초 1편]({% post_url 2026-11-27-k8s-basics-what-is-kubernetes %})의 K3s 설치 그대로면 된다
+- 쿠버네티스 1.32 (K3s), 노드 1대. [기초 1편]({% post_url 2026-11-27-k8s-basics-what-is-kubernetes %})의 K3s 설치 그대로면 된다. 명령은 1편 ②처럼 sudo 없이 `kubectl` 이 되는 상태를 기준으로 쓴다
+- 아래 YAML 은 각각 적힌 파일 이름(`web.yaml`, `count.yaml` …)으로 저장해 두고 쓴다
 - 다른 것과 섞이지 않게 **실습용 네임스페이스**를 하나 만들고, 끝나면 통째로 지운다
 
 ```bash
@@ -167,6 +168,8 @@ kubectl delete deploy web
 
 ### 4-1. 6번을 2개씩
 
+`count.yaml`:
+
 ```yaml
 apiVersion: batch/v1
 kind: Job
@@ -211,10 +214,17 @@ kubectl logs -l job-name=count --prefix
 
 ### 4-2. 늘 실패하는 잡
 
+무조건 `exit 1` 로 끝나는 잡이다.
+
+`fail.yaml`:
+
 ```yaml
-# fail.yaml: 무조건 exit 1
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fail
 spec:
-  backoffLimit: 2
+  backoffLimit: 2            # 실패하면 2번까지 다시
   template:
     spec:
       restartPolicy: Never
@@ -222,18 +232,43 @@ spec:
         - name: work
           image: busybox:1.36
           command: ["sh", "-c", "echo trying; exit 1"]
+          resources:
+            requests: {cpu: 10m, memory: 8Mi}
 ```
 
 ```bash
-kubectl wait --for=condition=failed job/fail --timeout=120s
+kubectl apply -f fail.yaml
+kubectl wait --for=condition=failed job/fail --timeout=120s    # 실패로 끝날 때까지 기다림 (30초쯤)
 kubectl describe job fail | sed -n '/Events/,$p'
 ```
 
 ```text
-Normal   SuccessfulCreate      35s   job-controller  Created pod: fail-2xdrl
-Normal   SuccessfulCreate      24s   job-controller  Created pod: fail-59pqw
-Normal   SuccessfulCreate      4s    job-controller  Created pod: fail-g6vdz
-Warning  BackoffLimitExceeded  1s    job-controller  Job has reached the specified backoff limit
+job.batch/fail created
+job.batch/fail condition met
+Events:
+  Type     Reason                Age   From            Message
+  ----     ------                ----  ----            -------
+  Normal   SuccessfulCreate      33s   job-controller  Created pod: fail-z7kb2
+  Normal   SuccessfulCreate      23s   job-controller  Created pod: fail-lml4r
+  Normal   SuccessfulCreate      3s    job-controller  Created pod: fail-cxzmp
+  Warning  BackoffLimitExceeded  0s    job-controller  Job has reached the specified backoff limit
+```
+
+파드 이름 끝 5글자는 매번 다르다.
+
+```bash
+kubectl get pod -l job-name=fail
+kubectl logs -l job-name=fail --prefix
+```
+
+```text
+NAME         READY   STATUS   RESTARTS   AGE
+fail-cxzmp   0/1     Error    0          3s
+fail-lml4r   0/1     Error    0          23s
+fail-z7kb2   0/1     Error    0          33s
+[pod/fail-cxzmp/work] trying
+[pod/fail-lml4r/work] trying
+[pod/fail-z7kb2/work] trying
 ```
 
 - 처음 1번 + 다시 2번(`backoffLimit: 2`) = 파드 3개를 만들고 실패로 끝났다
@@ -247,6 +282,8 @@ kubectl delete job count fail
 ## 5. 크론잡: 손으로 돌린 잡이 사라졌다
 
 ### 5-1. 매분 도는 크론잡
+
+`tick.yaml`:
 
 ```yaml
 apiVersion: batch/v1
@@ -281,6 +318,8 @@ kubectl create job tick-now --from=cronjob/tick
 
 ### 5-2. 2분 반 뒤
 
+2분 반쯤 기다렸다가 잡 목록을 본다.
+
 ```bash
 kubectl get job
 # NAME            STATUS     COMPLETIONS   AGE
@@ -292,9 +331,11 @@ kubectl logs job/tick-now
 
 손으로 만든 `tick-now` 가 없어졌다. 원인은 주인 표시였다.
 
+확인하려고 `tick-now` 를 다시 만들고 주인을 본다.
+
 ```bash
 kubectl create job tick-now --from=cronjob/tick
-kubectl get job tick-now -o jsonpath='{.metadata.ownerReferences[0].kind}/{.metadata.ownerReferences[0].name}'
+kubectl get job tick-now -o jsonpath='{.metadata.ownerReferences[0].kind}/{.metadata.ownerReferences[0].name}{"\n"}'
 # CronJob/tick
 ```
 
@@ -306,6 +347,8 @@ kubectl get job tick-now -o jsonpath='{.metadata.ownerReferences[0].kind}/{.meta
 잡 이름 뒤 숫자(`29933388`)는 **원래 돌기로 한 시각**을 분 단위 숫자로 적은 것이다. 같은 시각 잡이 두 번 생기지 않게 하려는 장치다.
 
 ### 5-3. 시계는 여전히 UTC
+
+다시 만든 `tick-now` 도 2분쯤 지나면 또 지워진다. 5-2 의 명령을 친 뒤 **바로** 로그를 본다. 이미 지워졌다면 `kubectl create job tick-now --from=cronjob/tick` 를 한 번 더 치고 10초쯤 뒤에 본다.
 
 ```bash
 kubectl logs job/tick-now
@@ -324,7 +367,7 @@ kubectl get cronjob tick
 # tick   */1 * * * *   Asia/Seoul   True      0
 ```
 
-실습이 다 끝나면 네임스페이스째 지운다. 안에 만든 것(디플로이먼트 · 잡 · 크론잡 · PVC)이 한꺼번에 지워진다.
+실습이 다 끝나면 네임스페이스째 지운다. 안에 만든 것(잡 · 크론잡과 그 파드들)이 한꺼번에 지워진다.
 
 ```bash
 kubectl config set-context --current --namespace=default

@@ -14,6 +14,9 @@ image:
 1편에서 "스케줄러가 파드를 어느 노드에 둘지 정한다"고 한 줄로 넘어갔다.
 이번 편은 그 한 줄을 풀어 본다. 실제로 일하다 보면 **"파드가 왜 저 노드로 갔지?"**, **"왜 계속 Pending 이지?"** 를 제일 많이 묻게 되는데, 답은 거의 다 여기 있다.
 
+> **따라 하기 전에**: 4장의 실습은 1편에서 만든 K3s(sudo 없이 `kubectl` 이 되는 상태)에서 그대로 따라 할 수 있다. 실습은 `lab` 네임스페이스 안에서 하고 끝에서 통째로 지운다. 노드에 붙인 라벨 · taint 도 마지막에 지운다.
+{: .prompt-info }
+
 ## 1. 스케줄러가 하는 일은 딱 하나
 
 > 노드가 정해지지 않은 파드를 보면, **노드 하나를 골라 이름을 적어 준다.**
@@ -54,10 +57,10 @@ resources:
 
 ### 3-2. 노드 라벨로 고르기 (nodeSelector)
 
-노드에도 라벨을 붙일 수 있다.
+노드에도 라벨을 붙일 수 있다. 예를 들어 노드가 여러 대인 클러스터에서 SSD 가 달린 `노드3` 에 표시를 해 두는 식이다.
 
 ```bash
-kubectl label node 노드3 disktype=ssd
+kubectl label node 노드3 disktype=ssd     # 설명용 예. 노드 이름은 kubectl get node 로 본다
 ```
 
 ```yaml
@@ -95,7 +98,7 @@ affinity:
 앞의 셋은 **파드가** 노드를 고르는 방법이다. taint 는 반대로 **노드가** "웬만한 파드는 오지 마"라고 표시하는 방법이다.
 
 ```bash
-kubectl taint node 노드4 dedicated=robot:NoSchedule
+kubectl taint node 노드4 dedicated=robot:NoSchedule     # 설명용 예
 ```
 
 이 노드에는 아래처럼 **견디기(toleration)** 를 적은 파드만 들어갈 수 있다.
@@ -115,25 +118,91 @@ tolerations:
 | 저 노드에 **아무 파드나 못 오게** 하기 | taint |
 | taint 걸린 노드에 **이 파드는 들어가게** 하기 | toleration |
 
+> 3장의 `노드3` · `노드4` 명령은 노드가 여러 대인 클러스터를 가정한 설명용 예다. 노드 1대짜리 K3s 에서 그대로 치면 `nodes "노드3" not found` 가 난다. 직접 해 보는 건 4장에서 내 노드 이름으로 한다.
+{: .prompt-info }
+
 ## 4. 직접 해 보기 (노드 1대짜리 K3s)
 
-1편에서 만든 K3s 로 Pending 을 일부러 만들어 보고 고쳐 본다. 명령은 1편처럼 `sudo k3s kubectl` 기준이다(아래는 줄여서 `kubectl`).
+1편에서 만든 K3s 로 Pending 을 일부러 만들어 보고 고쳐 본다. 명령은 1편 ②처럼 sudo 없이 `kubectl` 이 되는 상태를 기준으로 한다.
+
+### 4-0. 준비: 실습용 네임스페이스
+
+이번 실습은 `lab` 이라는 네임스페이스 안에서만 하고, 끝에서 통째로 지운다.
+
+```bash
+kubectl create namespace lab
+kubectl config set-context --current --namespace=lab   # 이제부터 명령은 lab 안에서
+```
+
+```text
+namespace/lab created
+Context "default" modified.
+```
+
+노드 이름도 한 번 확인해 둔다. 아래에서 노드에 라벨 · taint 를 붙일 때 쓴다.
+
+```bash
+kubectl get node
+```
+
+```text
+NAME    STATUS   ROLES                  AGE   VERSION
+my-pc   Ready    control-plane,master   1d    v1.32.x+k3s1
+```
+
+`my-pc` 자리에 내 컴퓨터 이름이 나온다. 아래 명령은 이 이름을 `N` 이라는 변수에 담아 쓰니, 이름을 직접 옮겨 적을 필요는 없다.
+
+```bash
+N=$(kubectl get node -o jsonpath='{.items[0].metadata.name}')
+echo $N        # 내 노드 이름이 나오면 된다
+```
+
+> 터미널 창을 새로 열면 변수 `N` 이 사라진다. 그때는 위 `N=...` 줄을 다시 친다.
+{: .prompt-tip }
 
 ### 4-1. 자원이 모자라서 Pending
 
-```bash
-kubectl run big --image=nginx:1.27 --overrides='{"spec":{"containers":[{"name":"big","image":"nginx:1.27","resources":{"requests":{"cpu":"64"}}}]}}'
-kubectl get pod big                 # STATUS: Pending
-kubectl describe pod big | tail -5  # Events 를 본다
+CPU 를 64개 달라는 파드를 만든다. 연습용 컴퓨터에 64코어가 있을 리 없으니 들어갈 노드가 없다.
+
+`big.yaml`:
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: big
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+      resources:
+        requests:
+          cpu: "64"          # CPU 64개를 달라고 함
 ```
 
-Events 에 대략 이런 줄이 나온다.
+```bash
+kubectl apply -f big.yaml
+kubectl get pod big
+```
 
 ```text
-0/1 nodes are available: 1 Insufficient cpu.
+NAME   READY   STATUS    RESTARTS   AGE
+big    0/1     Pending   0          5s
 ```
 
-"노드 1개 중 0개 가능, 1개가 CPU 부족으로 탈락" 이라는 뜻이다. ① 거르기 단계에서 어떤 조건에 몇 개가 걸렸는지 그대로 알려 준다.
+몇 번을 다시 쳐도 계속 `Pending` 이다. 이유는 `describe` 맨 아래 **Events** 에 있다.
+
+```bash
+kubectl describe pod big | tail -3
+```
+
+```text
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  4s    default-scheduler  0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+```
+
+앞부분 `0/1 nodes are available: 1 Insufficient cpu.` 가 핵심이다. "노드 1개 중 들어갈 수 있는 노드 0개, 1개는 CPU 부족으로 탈락"이라는 뜻이다. ① 거르기 단계에서 어떤 조건에 몇 개가 걸렸는지 그대로 알려 준다. 뒤의 `preemption: ...` 은 "다른 파드를 밀어내도 자리가 안 난다"는 뜻이라 지금은 신경 쓰지 않아도 된다.
 
 ```bash
 kubectl delete pod big
@@ -141,42 +210,134 @@ kubectl delete pod big
 
 ### 4-2. 라벨이 없어서 Pending → 라벨 붙이면 풀림
 
-```bash
-kubectl run picky --image=nginx:1.27 --overrides='{"spec":{"nodeSelector":{"disktype":"ssd"}}}'
-kubectl describe pod picky | tail -3      # ... didn't match Pod's node affinity/selector.
-kubectl label node $(kubectl get node -o name | head -1 | cut -d/ -f2) disktype=ssd
-kubectl get pod picky -w                  # 곧 Running (Ctrl+C)
+`disktype: ssd` 라벨이 붙은 노드에만 가겠다는 파드다. 내 노드에는 아직 그런 라벨이 없다.
+
+`picky.yaml`:
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: picky
+spec:
+  nodeSelector:
+    disktype: ssd            # 이 라벨이 있는 노드에만
+  containers:
+    - name: web
+      image: nginx:1.27
 ```
 
-라벨을 붙이는 순간 스케줄러가 다시 시도해서 파드가 뜬다. 파드를 다시 만들 필요가 없다.
+```bash
+kubectl apply -f picky.yaml
+kubectl describe pod picky | tail -1
+```
+
+```text
+  Warning  FailedScheduling  4s    default-scheduler  0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+```
+
+이번에는 이유가 `didn't match Pod's node affinity/selector` 다. 노드에 라벨을 붙여 준다.
+
+```bash
+kubectl label node $N disktype=ssd
+```
+
+```text
+node/my-pc labeled
+```
+
+```bash
+kubectl get pod picky -w        # 바뀌는 걸 지켜본다. 다 봤으면 Ctrl+C
+```
+
+```text
+NAME    READY   STATUS              RESTARTS   AGE
+picky   0/1     Pending             0          40s
+picky   0/1     ContainerCreating   0          41s
+picky   1/1     Running             0          43s
+```
+
+라벨을 붙이는 순간 스케줄러가 다시 시도해서 파드가 뜬다. 파드를 지우고 다시 만들 필요가 없다.
+
+파드와 라벨을 치운다. 라벨 이름 끝에 `-` 를 붙이면 그 라벨을 지운다는 뜻이다.
 
 ```bash
 kubectl delete pod picky
-kubectl label node $(kubectl get node -o name | head -1 | cut -d/ -f2) disktype-   # 끝에 - = 라벨 지우기
+kubectl label node $N disktype-
+```
+
+```text
+pod "picky" deleted
+node/my-pc unlabeled
 ```
 
 ### 4-3. taint 걸면 새 파드가 못 들어감
 
+노드에 "아무 파드나 오지 마" 표시(taint)를 건다.
+
 ```bash
-N=$(kubectl get node -o name | head -1 | cut -d/ -f2)
 kubectl taint node $N dedicated=robot:NoSchedule
-kubectl run guest --image=nginx:1.27
-kubectl describe pod guest | tail -3      # ... had untolerated taint {dedicated: robot}
-kubectl taint node $N dedicated-          # taint 지우기 → guest 가 곧 뜸
-kubectl delete pod guest
 ```
 
-> 노드가 1대뿐이라 taint 를 걸어 둔 채 잊으면 이후 파드가 전부 Pending 이 된다. 실습이 끝나면 꼭 지운다.
+```text
+node/my-pc tainted
+```
+
+toleration 이 없는 평범한 파드를 하나 만든다.
+
+```bash
+kubectl run guest --image=nginx:1.27
+kubectl describe pod guest | tail -1
+```
+
+```text
+  Warning  FailedScheduling  3s    default-scheduler  0/1 nodes are available: 1 node(s) had untolerated taint {dedicated: robot}. preemption: ...
+```
+
+이유가 `had untolerated taint {dedicated: robot}` 다. taint 를 지우면(끝에 `-`) 곧 뜬다.
+
+```bash
+kubectl taint node $N dedicated-
+kubectl get pod guest -w        # Running 이 되면 Ctrl+C
+```
+
+```text
+node/my-pc untainted
+NAME    READY   STATUS              RESTARTS   AGE
+guest   0/1     Pending             0          30s
+guest   0/1     ContainerCreating   0          31s
+guest   1/1     Running             0          33s
+```
+
+> 노드가 1대뿐이라 taint 를 걸어 둔 채 잊으면 이후 파드가 전부 Pending 이 된다. 실습이 끝나면 꼭 지운다. 남아 있는지는 `kubectl describe node $N | grep Taints` 로 본다. `Taints: <none>` 이면 깨끗하다.
 {: .prompt-warning }
+
+### 4-4. 정리
+
+네임스페이스를 기본(`default`)으로 되돌리고, 실습용 네임스페이스를 통째로 지운다. 안에 남은 파드(`guest`)도 같이 지워진다.
+
+```bash
+kubectl config set-context --current --namespace=default
+kubectl delete namespace lab
+```
+
+노드의 라벨과 taint 는 네임스페이스 밖에 있어서 같이 지워지지 않는다. 남아 있지 않은지 확인한다.
+
+```bash
+kubectl get node --show-labels | grep -c disktype     # 0 이면 라벨 없음
+kubectl describe node | grep Taints                   # Taints: <none> 이면 taint 없음
+```
 
 ## 5. Pending 일 때 보는 순서
 
-1. `kubectl describe pod <파드>` 맨 아래 **Events** → `0/N nodes are available: …` 줄
-2. 줄에 나온 이유별로
+1. Pending 인 파드부터 찾는다. `kubectl get pod -A --field-selector=status.phase=Pending` 을 치면 모든 네임스페이스에서 Pending 인 파드만 나온다
+2. `kubectl describe pod <파드 이름> -n <네임스페이스>` 맨 아래 **Events** → `0/N nodes are available: …` 줄
+3. 줄에 나온 이유별로
    - `Insufficient cpu/memory` → requests 줄이기, 또는 `kubectl describe node` 로 각 노드가 얼마나 찼는지 보기
    - `didn't match Pod's node affinity/selector` → `kubectl get node --show-labels` 로 라벨 확인
    - `had untolerated taint` → `kubectl describe node | grep Taints` 로 taint 확인
-3. Events 가 비어 있으면 스케줄러까지 가지도 않은 것이다. 파드가 아니라 디플로이먼트 · 레플리카셋 쪽 Events 를 본다
+4. 파드는 있는데 Events 가 비어 있으면, 스케줄러가 아직 이 파드를 보지 않은 것이다. 파드의 `schedulerName` 이 잘못 적혔거나(없는 스케줄러 이름) 스케줄러가 멈춘 경우다. `kubectl get pod <이름> -o jsonpath='{.spec.schedulerName}'` 로 확인한다(보통 `default-scheduler`)
+5. 파드가 **아예 안 보이면** 스케줄러 문제가 아니다. 파드를 만드는 쪽(레플리카셋 · 잡)이 만들다 막힌 것이니 `kubectl describe rs` 의 Events 를 본다(쿼터 초과, 권한 오류 등. 8 · 9편)
 
 ## 6. 정리
 
