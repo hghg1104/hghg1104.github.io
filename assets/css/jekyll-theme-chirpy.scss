@@ -117,3 +117,28 @@ div.highlighter-rouge .code-header { background: rgba(50, 108, 229, .08); }
   li.soon span { color: #7a8aa8; }
 }
 html[data-mode='dark'] .series-box { background: rgba(122, 167, 255, .07); .series-head { color: #7aa7ff; } }
+
+/* ── 폰 화면(576px 미만): 사이드바를 작고 촘촘하게 ─────────── */
+@media all and (max-width: 575.98px) {
+  $w: 210px;
+  #sidebar { width: $w; transform: translateX(-$w); -webkit-transform: translateX(-$w); }
+  [sidebar-display] #sidebar { transform: translateX(0); -webkit-transform: translateX(0); }
+  [sidebar-display] #main-wrapper { transform: translateX($w); }
+
+  #sidebar .profile-wrapper { margin-top: 1.5rem; margin-bottom: .5rem; padding-left: 1.5rem; padding-right: 1rem; }
+  #sidebar #avatar {
+    width: 4.25rem; height: 4.25rem;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(50, 108, 229, .55);
+  }
+  #sidebar .site-title { font-size: 1.35rem; margin-top: .75rem; margin-bottom: .25rem; }
+  #sidebar .site-subtitle { font-size: .75rem; height: auto; margin-bottom: .25rem; }
+
+  #sidebar ul { margin-bottom: 1rem; }
+  #sidebar ul li.nav-item { padding-left: .75rem; padding-right: .75rem; }
+  #sidebar ul li.nav-item a.nav-link { padding-top: .4rem; padding-bottom: .4rem; }
+  #sidebar ul li.nav-item a.nav-link i { margin-right: 1rem; }
+  #sidebar .sidebar-bottom { padding-left: 1.5rem; }
+
+  /* 첫 화면 소개 띠도 줄임 */
+  #post-list::before { margin: .25rem 0 1rem; padding: 1rem 1.1rem; font-size: .92rem; border-radius: 12px; }
+}
