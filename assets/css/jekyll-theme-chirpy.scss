@@ -146,3 +146,10 @@ html[data-mode='dark'] .series-box { background: rgba(122, 167, 255, .07); .seri
 /* 글 맨 위 대표 그림: 40:21 틀에 맞춰 자르지 말고 그림 비율 그대로 */
 #main-wrapper a.preview-img.popup { aspect-ratio: auto; height: auto; }
 #main-wrapper a.preview-img.popup img { height: auto; object-fit: contain; }
+
+/* 사이드바 부제 아래 한 줄: 글쓴이 */
+#sidebar .site-subtitle::after {
+  content: "원희찬@KETI";
+  display: block; margin-top: .3rem;
+  font-size: .78rem; font-weight: 600; letter-spacing: .01em; opacity: .85;
+}
