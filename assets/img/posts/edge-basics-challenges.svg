@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+
+  <text x="480" y="60" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">엣지가 어려운 여섯 가지 이유</text>
+  <text x="480" y="90" text-anchor="middle" font-size="14" fill="#5b6b8c">데이터센터에서 당연하던 것이 엣지에서는 하나씩 빠진다</text>
+
+  <!-- 카드: 3열 x 2행, x = 40, 340, 640 / w = 280, y = 120, 300 / h = 160 -->
+  <g filter="url(#sh)">
+    <rect x="40" y="120" width="280" height="160" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="340" y="120" width="280" height="160" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="640" y="120" width="280" height="160" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="40" y="300" width="280" height="160" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="340" y="300" width="280" height="160" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="640" y="300" width="280" height="160" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+
+  <!-- 번호 동그라미 -->
+  <g fill="url(#cp)">
+    <circle cx="76" cy="156" r="18"/><circle cx="376" cy="156" r="18"/><circle cx="676" cy="156" r="18"/>
+    <circle cx="76" cy="336" r="18"/><circle cx="376" cy="336" r="18"/><circle cx="676" cy="336" r="18"/>
+  </g>
+  <g font-size="16" font-weight="800" fill="#fff" text-anchor="middle">
+    <text x="76" y="162">1</text><text x="376" y="162">2</text><text x="676" y="162">3</text>
+    <text x="76" y="342">4</text><text x="376" y="342">5</text><text x="676" y="342">6</text>
+  </g>
+
+  <!-- 제목 -->
+  <g font-size="19" font-weight="800" fill="#0f1b3d">
+    <text x="106" y="163">끊기는 네트워크</text>
+    <text x="406" y="163">작은 자원</text>
+    <text x="706" y="163">섞인 CPU</text>
+    <text x="106" y="343">원격 관리 · 업데이트</text>
+    <text x="406" y="343">보안</text>
+    <text x="706" y="343">관측</text>
+  </g>
+
+  <!-- 증상 / 해결 -->
+  <g font-size="13" fill="#5b6b8c">
+    <text x="64" y="204">증상: 노드 NotReady, 파드 쫓겨남</text>
+    <text x="364" y="204">증상: 메모리 부족, 이미지 못 받음</text>
+    <text x="664" y="204">증상: exec format error</text>
+    <text x="64" y="384">증상: 손이 닿지 않는 수백 대</text>
+    <text x="364" y="384">증상: 누구나 만질 수 있는 장비</text>
+    <text x="664" y="384">증상: 로그 보내다 회선이 참</text>
+  </g>
+  <g font-size="13" font-weight="700" fill="#326ce5">
+    <text x="64" y="236">해결: 혼자 버티기 · 모았다 보내기</text>
+    <text x="364" y="236">해결: 가벼운 배포판 · 작은 이미지</text>
+    <text x="664" y="236">해결: 멀티 아키텍처 이미지</text>
+    <text x="64" y="416">해결: 끌어가기(GitOps) · 나눠 올리기</text>
+    <text x="364" y="416">해결: 기기 인증서 · 밖으로만 연결</text>
+    <text x="664" y="416">해결: 현장에서 모으고 줄여 보내기</text>
+  </g>
+  <g font-size="12" fill="#0f1b3d" font-family="'D2Coding', Consolas, monospace">
+    <text x="64" y="262">tolerationSeconds: 300</text>
+    <text x="364" y="262">K3s · distroless</text>
+    <text x="664" y="262">buildx --platform</text>
+    <text x="64" y="442">Argo CD · Flux · A/B</text>
+    <text x="364" y="442">mTLS · TPM · secure boot</text>
+    <text x="664" y="442">집계 · 샘플링</text>
+  </g>
+  <g fill="#4fd1a5">
+    <rect x="290" y="132" width="18" height="18" rx="5"/><rect x="590" y="132" width="18" height="18" rx="5"/><rect x="890" y="132" width="18" height="18" rx="5"/>
+    <rect x="290" y="312" width="18" height="18" rx="5"/><rect x="590" y="312" width="18" height="18" rx="5"/><rect x="890" y="312" width="18" height="18" rx="5"/>
+  </g>
+</svg>

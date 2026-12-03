@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <linearGradient id="axis" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#326ce5"/><stop offset="1" stop-color="#4fd1a5"/>
+    </linearGradient>
+    <marker id="up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <marker id="down" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4fd1a5"/>
+    </marker>
+    <filter id="sh" x="-5%" y="-20%" width="110%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1d4fb8" flood-opacity=".14"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+
+  <!-- 왼쪽 축 -->
+  <line x1="70" y1="440" x2="70" y2="62" stroke="url(#axis)" stroke-width="4" marker-end="url(#up)"/>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <text x="70" y="44" fill="#326ce5">크고 · 멀고 · 적다</text>
+    <text x="70" y="474" fill="#1f9e78">작고 · 가깝고 · 많다</text>
+  </g>
+
+  <!-- 여섯 층: y = 40, 112, 184, 256, 328, 400 / h = 62 -->
+  <g filter="url(#sh)">
+    <rect x="150" y="40" width="782" height="62" rx="12" fill="url(#cp)"/>
+    <rect x="150" y="112" width="782" height="62" rx="12" fill="#e3ecff" stroke="#9fbaf5" stroke-width="1.5"/>
+    <rect x="150" y="184" width="782" height="62" rx="12" fill="#fff" stroke="#c9d8ff" stroke-width="1.5"/>
+    <rect x="150" y="256" width="782" height="62" rx="12" fill="#fff" stroke="#c9d8ff" stroke-width="1.5"/>
+    <rect x="150" y="328" width="782" height="62" rx="12" fill="#e6f8f1" stroke="#8fe0c4" stroke-width="1.5"/>
+    <rect x="150" y="400" width="782" height="62" rx="12" fill="#d3f4e8" stroke="#4fd1a5" stroke-width="1.5"/>
+  </g>
+
+  <!-- 층 이름 -->
+  <g font-size="17" font-weight="800" fill="#0f1b3d">
+    <text x="172" y="77" fill="#fff">⑥ 클라우드</text>
+    <text x="172" y="149">⑤ 네트워크 엣지 (MEC)</text>
+    <text x="172" y="221">④ 엣지 서버</text>
+    <text x="172" y="293">③ 게이트웨이</text>
+    <text x="172" y="365">② 디바이스 엣지</text>
+    <text x="172" y="437">① 센서 · MCU</text>
+  </g>
+
+  <!-- 하는 일 -->
+  <g font-size="13" fill="#3b4a6b">
+    <text x="410" y="77" fill="#e8efff">AI 학습 · 오래 저장 · 전체 관리</text>
+    <text x="410" y="149">통신사 기지국 · 국사 옆 서버, 로컬 브레이크아웃</text>
+    <text x="410" y="221">현장 안 작은 데이터센터 · 영상 여러 대 AI</text>
+    <text x="410" y="293">Modbus · OPC UA · CAN · BLE → MQTT · HTTP</text>
+    <text x="410" y="365">라즈베리 파이 · 젯슨 · 로봇 안 컴퓨터</text>
+    <text x="410" y="437">재기 · 움직이기 · ms 단위 제어 (RTOS)</text>
+  </g>
+
+  <!-- CPU · 전력 알약 -->
+  <g font-size="12" font-weight="700" text-anchor="middle" font-family="'D2Coding', Consolas, monospace">
+    <rect x="776" y="57" width="140" height="28" rx="14" fill="#ffffff" fill-opacity=".18"/>
+    <text x="846" y="76" fill="#fff">x86 · ARM 서버</text>
+    <rect x="776" y="129" width="140" height="28" rx="14" fill="#fff" stroke="#9fbaf5"/>
+    <text x="846" y="148" fill="#326ce5">x86 + GPU</text>
+    <rect x="776" y="201" width="140" height="28" rx="14" fill="#eef3ff"/>
+    <text x="846" y="220" fill="#326ce5">x86 + GPU</text>
+    <rect x="776" y="273" width="140" height="28" rx="14" fill="#eef3ff"/>
+    <text x="846" y="292" fill="#326ce5">ARM · 작은 x86</text>
+    <rect x="776" y="345" width="140" height="28" rx="14" fill="#fff" stroke="#8fe0c4"/>
+    <text x="846" y="364" fill="#1f9e78">ARM64 리눅스</text>
+    <rect x="776" y="417" width="140" height="28" rx="14" fill="#fff" stroke="#4fd1a5"/>
+    <text x="846" y="436" fill="#1f9e78">MCU · mW~W</text>
+  </g>
+</svg>

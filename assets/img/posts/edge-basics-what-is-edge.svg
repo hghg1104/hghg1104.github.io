@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2fb487"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+
+  <text x="480" y="46" text-anchor="middle" font-size="24" font-weight="800" fill="#0f1b3d">멀수록 크고 느리다, 가까울수록 작고 빠르다</text>
+
+  <!-- 네 층: y = 74, 174, 274, 374 / h = 84 -->
+  <g filter="url(#sh)">
+    <rect x="200" y="74" width="420" height="84" rx="14" fill="url(#cp)"/>
+    <rect x="200" y="174" width="420" height="84" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="200" y="274" width="420" height="84" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="200" y="374" width="420" height="84" rx="14" fill="#fff" stroke="#4fd1a5" stroke-width="2.5"/>
+  </g>
+
+  <g font-size="20" font-weight="800" text-anchor="middle">
+    <text x="410" y="110" fill="#fff">클라우드</text>
+    <text x="410" y="210" fill="#0f1b3d">포그 · 지역 엣지</text>
+    <text x="410" y="310" fill="#0f1b3d">엣지 (현장)</text>
+    <text x="410" y="410" fill="#0f1b3d">디바이스</text>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <text x="410" y="136" fill="#dbe6ff">먼 데이터센터 · 자원 거의 무한 · 모아서 학습 · 보관</text>
+    <text x="410" y="236" fill="#5b6b8c">통신사 기지국 · 지역 서버 · 여러 현장을 묶음</text>
+    <text x="410" y="336" fill="#5b6b8c">공장 · 매장 · 건물 안 서버나 게이트웨이</text>
+    <text x="410" y="436" fill="#5b6b8c">카메라 · 센서 · 로봇 · 차 — 데이터가 생기는 곳</text>
+  </g>
+
+  <!-- 왼쪽: 왕복 시간 -->
+  <text x="100" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#326ce5">왕복 시간</text>
+  <g font-size="13" fill="#0f1b3d" text-anchor="middle">
+    <text x="100" y="122">수십 ~ 수백 ms</text>
+    <text x="100" y="222">수 ~ 수십 ms</text>
+    <text x="100" y="322">1 ~ 수 ms</text>
+    <text x="100" y="422">거의 0</text>
+  </g>
+  <line x1="28" y1="440" x2="28" y2="136" stroke="#326ce5" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="100" y="476" text-anchor="middle" font-size="12" fill="#5b6b8c">위로 갈수록 멀다</text>
+
+  <!-- 오른쪽: 올라가는 데이터 -->
+  <text x="790" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#2fb487">올라가는 데이터</text>
+  <g font-size="13" fill="#0f1b3d" text-anchor="middle">
+    <text x="790" y="122">요약 · 통계 · 모델</text>
+    <text x="790" y="222">이벤트 · 고른 영상</text>
+    <text x="790" y="322">판단 결과 · 압축 영상</text>
+    <text x="790" y="422">날 영상 · 센서 값 전부</text>
+  </g>
+  <line x1="932" y1="440" x2="932" y2="136" stroke="#2fb487" stroke-width="2.5" marker-end="url(#arrg)"/>
+  <text x="790" y="476" text-anchor="middle" font-size="12" fill="#5b6b8c">위로 갈수록 줄여서 보낸다</text>
+
+  <!-- 층 사이 화살표 -->
+  <g stroke="#326ce5" stroke-width="2" stroke-dasharray="4 4">
+    <line x1="410" y1="372" x2="410" y2="360"/>
+    <line x1="410" y1="272" x2="410" y2="260"/>
+    <line x1="410" y1="172" x2="410" y2="160"/>
+  </g>
+</svg>
