@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="500" rx="20" fill="#f6f9ff"/>
+
+  <!-- 요청하는 쪽 -->
+  <rect x="28" y="36" width="196" height="92" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+  <text x="44" y="64" font-size="16" font-weight="800" fill="#0f1b3d">사람 (kubectl)</text>
+  <text x="44" y="88" font-size="12" fill="#5b6b8c">kubeconfig 의 인증서</text>
+  <text x="44" y="110" font-size="12" fill="#5b6b8c">CN = 이름 · O = 그룹</text>
+
+  <rect x="28" y="140" width="196" height="92" rx="14" fill="#4fd1a5" filter="url(#sh)"/>
+  <text x="44" y="168" font-size="16" font-weight="800" fill="#0f1b3d">파드 안 프로그램</text>
+  <text x="44" y="192" font-size="12" fill="#0f1b3d">ServiceAccount 토큰 파일</text>
+  <text x="44" y="214" font-size="10" fill="#0f1b3d">system:serviceaccount:ns:이름</text>
+
+  <!-- API 서버 -->
+  <rect x="258" y="28" width="674" height="186" rx="18" fill="#fff" stroke="#326ce5" stroke-width="2.5"/>
+  <text x="278" y="60" font-size="18" font-weight="800" fill="#1d4fb8">API 서버</text>
+  <text x="372" y="60" font-size="13" fill="#5b6b8c">요청마다 문 세 개를 차례로 지난다</text>
+
+  <g stroke="#326ce5" stroke-width="2.5">
+    <line x1="226" y1="84" x2="276" y2="118" marker-end="url(#arr)"/>
+    <line x1="226" y1="186" x2="276" y2="148" marker-end="url(#arr)"/>
+  </g>
+
+  <g>
+    <rect x="282" y="84" width="150" height="104" rx="12" fill="#dbe6ff"/>
+    <rect x="462" y="84" width="150" height="104" rx="12" fill="url(#cp)"/>
+    <rect x="642" y="84" width="150" height="104" rx="12" fill="#dbe6ff"/>
+    <rect x="822" y="84" width="94" height="104" rx="12" fill="#0f1b3d"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="357" y="114" font-size="16" font-weight="800" fill="#0f1b3d">① 인증</text>
+    <text x="357" y="140" font-size="13" fill="#0f1b3d">누구인가</text>
+    <text x="357" y="172" font-size="12" font-weight="700" fill="#d64545">실패 → 401</text>
+
+    <text x="537" y="114" font-size="16" font-weight="800" fill="#fff">② 권한 (RBAC)</text>
+    <text x="537" y="140" font-size="13" fill="#dbe6ff">해도 되나</text>
+    <text x="537" y="172" font-size="12" font-weight="700" fill="#ffd0d0">실패 → 403</text>
+
+    <text x="717" y="114" font-size="16" font-weight="800" fill="#0f1b3d">③ 어드미션</text>
+    <text x="717" y="140" font-size="13" fill="#0f1b3d">고치기 · 규칙 검사</text>
+    <text x="717" y="172" font-size="12" fill="#5b6b8c">LimitRange · 쿼터</text>
+
+    <text x="869" y="132" font-size="16" font-weight="800" fill="#fff">저장</text>
+    <text x="869" y="154" font-size="12" fill="#9fc0ff">etcd</text>
+  </g>
+  <g stroke="#326ce5" stroke-width="2.5">
+    <line x1="434" y1="136" x2="458" y2="136" marker-end="url(#arr)"/>
+    <line x1="614" y1="136" x2="638" y2="136" marker-end="url(#arr)"/>
+    <line x1="794" y1="136" x2="818" y2="136" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- RBAC -->
+  <path d="M537 190 C537 236, 480 240, 480 282" stroke="#326ce5" stroke-width="2.5" fill="none" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+  <text x="548" y="250" font-size="12" fill="#326ce5">여기서 RBAC 을 본다</text>
+  <text x="28" y="270" font-size="15" font-weight="800" fill="#0f1b3d">RBAC = 누구에게 + 무엇을</text>
+
+  <g filter="url(#sh)">
+    <rect x="28" y="286" width="266" height="150" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="347" y="286" width="266" height="150" rx="14" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+    <rect x="666" y="286" width="266" height="150" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <text x="46" y="316" font-size="16" font-weight="800" fill="#0f1b3d">누구에게 (subjects)</text>
+  <g font-size="13" fill="#0f1b3d">
+    <text x="46" y="346">User · Group</text>
+    <text x="46" y="370">ServiceAccount reader</text>
+  </g>
+  <text x="46" y="414" font-size="12" fill="#5b6b8c">사용자 객체는 없다 · 이름과 그룹뿐</text>
+
+  <text x="365" y="316" font-size="16" font-weight="800" fill="#1d4fb8">잇기 (RoleBinding)</text>
+  <g font-size="13" fill="#0f1b3d">
+    <text x="365" y="346">이 네임스페이스에서만</text>
+    <text x="365" y="370">ClusterRoleBinding = 클러스터 전체</text>
+  </g>
+  <text x="365" y="414" font-size="12" fill="#5b6b8c">ClusterRole 을 묶어도 여기만</text>
+
+  <text x="684" y="316" font-size="16" font-weight="800" fill="#0f1b3d">무엇을 (Role)</text>
+  <g font-size="13" fill="#0f1b3d" font-family="'D2Coding', Consolas, monospace">
+    <text x="684" y="346">apiGroups: [""]</text>
+    <text x="684" y="370">resources: [pods]</text>
+    <text x="684" y="394">verbs: [get, list, watch]</text>
+  </g>
+  <text x="684" y="418" font-size="12" fill="#5b6b8c">ClusterRole = 클러스터 공통 정의</text>
+
+  <g stroke="#326ce5" stroke-width="2.5">
+    <line x1="345" y1="360" x2="298" y2="360" marker-end="url(#arr)"/>
+    <line x1="615" y1="360" x2="662" y2="360" marker-end="url(#arr)"/>
+  </g>
+
+  <text x="28" y="474" font-size="13" fill="#5b6b8c">허락만 있고 금지는 없다 · 여러 Role 은 합집합 · system:masters 그룹은 RBAC 을 건너뛴다</text>
+</svg>

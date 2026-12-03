@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="500" rx="20" fill="#f6f9ff"/>
+
+  <!-- 사용자 -->
+  <rect x="28" y="44" width="200" height="100" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+  <text x="46" y="74" font-size="16" font-weight="800" fill="#0f1b3d">kubectl apply</text>
+  <g font-size="13" fill="#5b6b8c" font-family="'D2Coding', Consolas, monospace">
+    <text x="46" y="100">kind: Greeting</text>
+    <text x="46" y="122">spec: {to: world}</text>
+  </g>
+  <line x1="230" y1="94" x2="286" y2="94" stroke="#326ce5" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- API 서버 -->
+  <rect x="290" y="28" width="380" height="160" rx="16" fill="url(#cp)" filter="url(#sh)"/>
+  <text x="310" y="60" font-size="19" font-weight="800" fill="#fff">API 서버</text>
+  <rect x="310" y="74" width="340" height="46" rx="10" fill="#fff"/>
+  <text x="324" y="94" font-size="13" font-weight="800" fill="#1d4fb8">CRD greetings.blog.example.com</text>
+  <text x="324" y="112" font-size="12" fill="#5b6b8c">새 종류 등록 · 스키마로 검사 · 기본값 채우기</text>
+  <rect x="310" y="128" width="340" height="46" rx="10" fill="#fff"/>
+  <text x="324" y="148" font-size="13" font-weight="800" fill="#0f1b3d">Greeting hello</text>
+  <text x="324" y="166" font-size="12" fill="#5b6b8c">spec(사람이 씀) · status(컨트롤러가 씀)</text>
+
+  <!-- 컨트롤러 -->
+  <rect x="730" y="28" width="202" height="160" rx="16" fill="#0f1b3d" filter="url(#sh)"/>
+  <text x="748" y="60" font-size="18" font-weight="800" fill="#fff">컨트롤러</text>
+  <g font-size="13" fill="#c9d8ff">
+    <text x="748" y="88">① 지켜보기</text>
+    <text x="748" y="111">② 어때야 하나 계산</text>
+    <text x="748" y="134">③ 다르면 맞추기</text>
+    <text x="748" y="157">④ status 적기</text>
+  </g>
+  <text x="748" y="178" font-size="11" fill="#9fc0ff">이걸 계속 반복 (reconcile)</text>
+
+  <g stroke="#326ce5" stroke-width="2.5">
+    <line x1="672" y1="74" x2="726" y2="74" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+    <line x1="728" y1="146" x2="674" y2="146" marker-end="url(#arr)"/>
+  </g>
+  <text x="700" y="66" text-anchor="middle" font-size="11" fill="#326ce5">watch</text>
+  <text x="700" y="164" text-anchor="middle" font-size="11" fill="#326ce5">쓰기</text>
+
+  <!-- 컨피그맵 -->
+  <path d="M831 190 V240" stroke="#326ce5" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="840" y="222" font-size="11" fill="#326ce5">만들기</text>
+  <rect x="712" y="244" width="220" height="110" rx="14" fill="#4fd1a5" filter="url(#sh)"/>
+  <text x="730" y="274" font-size="15" font-weight="800" fill="#0f1b3d">ConfigMap greet-hello</text>
+  <g font-size="12" fill="#0f1b3d">
+    <text x="730" y="298">주인(ownerReferences)</text>
+    <text x="730" y="316">= Greeting hello</text>
+    <text x="730" y="340">손으로 지워도 다시 생김</text>
+  </g>
+
+  <!-- 지울 때 -->
+  <rect x="28" y="214" width="656" height="214" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  <text x="48" y="246" font-size="16" font-weight="800" fill="#0f1b3d">지울 때: 파이널라이저 → 주인 관계</text>
+
+  <g>
+    <rect x="46" y="266" width="142" height="116" rx="12" fill="#f6f9ff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="204" y="266" width="142" height="116" rx="12" fill="#fff6e0" stroke="#e0a526" stroke-width="2"/>
+    <rect x="362" y="266" width="142" height="116" rx="12" fill="#dbe6ff"/>
+    <rect x="520" y="266" width="148" height="116" rx="12" fill="#e7f8f1" stroke="#4fd1a5" stroke-width="2"/>
+  </g>
+  <g font-size="13" fill="#0f1b3d">
+    <text x="60" y="294" font-weight="800">kubectl delete</text>
+    <text x="60" y="320">"deleted" 라고</text>
+    <text x="60" y="340">나오지만…</text>
+
+    <text x="218" y="294" font-weight="800" font-size="12">deletionTimestamp</text>
+    <text x="218" y="320">만 찍히고 남음</text>
+    <text x="218" y="340">파이널라이저가</text>
+    <text x="218" y="360">붙잡고 있음</text>
+
+    <text x="376" y="294" font-weight="800">컨트롤러가</text>
+    <text x="376" y="320">바깥 자원 뒷정리</text>
+    <text x="376" y="340">→ 파이널라이저</text>
+    <text x="376" y="360">를 뗌</text>
+
+    <text x="534" y="294" font-weight="800">진짜 지워짐</text>
+    <text x="534" y="320">컨피그맵은</text>
+    <text x="534" y="340">주인을 따라</text>
+    <text x="534" y="360">GC 가 지움</text>
+  </g>
+  <g stroke="#326ce5" stroke-width="2.5">
+    <line x1="189" y1="324" x2="201" y2="324" marker-end="url(#arr)"/>
+    <line x1="347" y1="324" x2="359" y2="324" marker-end="url(#arr)"/>
+    <line x1="505" y1="324" x2="517" y2="324" marker-end="url(#arr)"/>
+  </g>
+  <text x="46" y="408" font-size="12" fill="#5b6b8c">클러스터 안의 것은 주인 관계로, 바깥의 것은 파이널라이저로 치운다</text>
+
+  <text x="28" y="474" font-size="13" fill="#5b6b8c">컨트롤러가 없으면 파이널라이저가 안 떼어져 계속 남는다 · CRD 를 지우면 그 종류의 객체가 전부 지워진다</text>
+</svg>

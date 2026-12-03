@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="500" rx="20" fill="#f6f9ff"/>
+
+  <!-- 열 제목 -->
+  <g font-size="13" font-weight="700" fill="#5b6b8c">
+    <text x="28" y="34">파드에 적은 값</text>
+    <text x="330" y="34">노드의 cgroup 파일</text>
+    <text x="610" y="34">넘거나 모자라면</text>
+  </g>
+
+  <!-- 왼쪽: 적은 값 -->
+  <g>
+    <rect x="28" y="46" width="250" height="50" rx="10" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="28" y="106" width="250" height="50" rx="10" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="28" y="166" width="250" height="50" rx="10" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="28" y="226" width="250" height="50" rx="10" fill="#fff" stroke="#c9d8ff" stroke-width="2" stroke-dasharray="6 5"/>
+  </g>
+  <g font-size="16" font-weight="800" fill="#0f1b3d">
+    <text x="46" y="77">requests.cpu</text>
+    <text x="46" y="137">limits.cpu</text>
+    <text x="46" y="197">limits.memory</text>
+    <text x="46" y="257">requests.memory</text>
+  </g>
+
+  <!-- 화살표 -->
+  <g stroke="#326ce5" stroke-width="2.5">
+    <line x1="280" y1="71" x2="326" y2="71" marker-end="url(#arr)"/>
+    <line x1="280" y1="131" x2="326" y2="131" marker-end="url(#arr)"/>
+    <line x1="280" y1="191" x2="326" y2="191" marker-end="url(#arr)"/>
+    <line x1="560" y1="71" x2="606" y2="71" marker-end="url(#arr)"/>
+    <line x1="560" y1="131" x2="606" y2="131" marker-end="url(#arr)"/>
+    <line x1="560" y1="191" x2="606" y2="191" marker-end="url(#arr)"/>
+    <line x1="280" y1="251" x2="606" y2="251" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+  </g>
+  <rect x="352" y="238" width="184" height="26" rx="13" fill="#f6f9ff"/>
+  <text x="444" y="256" text-anchor="middle" font-size="12" fill="#5b6b8c">cgroup 에는 안 들어감</text>
+
+  <!-- 가운데: cgroup -->
+  <g>
+    <rect x="330" y="46" width="228" height="50" rx="10" fill="#dbe6ff"/>
+    <rect x="330" y="106" width="228" height="50" rx="10" fill="#dbe6ff"/>
+    <rect x="330" y="166" width="228" height="50" rx="10" fill="#dbe6ff"/>
+  </g>
+  <g font-size="15" font-weight="800" fill="#1d4fb8">
+    <text x="346" y="76">cpu.weight</text>
+    <text x="346" y="136">cpu.max</text>
+    <text x="346" y="196">memory.max</text>
+  </g>
+  <g font-size="12" fill="#1d4fb8" text-anchor="end">
+    <text x="544" y="76">나눠 갖는 비율</text>
+    <text x="544" y="136">100ms 중 쓸 시간</text>
+    <text x="544" y="196">메모리 상한</text>
+  </g>
+
+  <!-- 오른쪽: 결과 -->
+  <rect x="610" y="46" width="322" height="50" rx="10" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  <text x="626" y="68" font-size="14" font-weight="800" fill="#0f1b3d">CPU 가 모자랄 때만 의미 있음</text>
+  <text x="626" y="87" font-size="12" fill="#5b6b8c">남으면 누구나 더 씀</text>
+
+  <rect x="610" y="106" width="322" height="50" rx="10" fill="#fff6e0" stroke="#e0a526" stroke-width="2"/>
+  <text x="626" y="128" font-size="14" font-weight="800" fill="#0f1b3d">넘으면 느려짐 (스로틀링)</text>
+  <text x="626" y="147" font-size="12" fill="#8a6414">죽지 않음 · cpu.stat 의 nr_throttled</text>
+
+  <rect x="610" y="166" width="322" height="50" rx="10" fill="#fdeaea" stroke="#d64545" stroke-width="2"/>
+  <text x="626" y="188" font-size="14" font-weight="800" fill="#0f1b3d">넘으면 컨테이너째 죽음</text>
+  <text x="626" y="207" font-size="12" fill="#d64545">OOMKilled · 종료 코드 137</text>
+
+  <rect x="610" y="226" width="322" height="50" rx="10" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  <text x="626" y="248" font-size="14" font-weight="800" fill="#0f1b3d">스케줄러의 자리 계산</text>
+  <text x="626" y="267" font-size="12" fill="#5b6b8c">노드가 모자랄 때 쫓아낼 순서</text>
+
+  <!-- 아래: QoS -->
+  <text x="28" y="320" font-size="15" font-weight="800" fill="#0f1b3d">노드 메모리가 모자라면 먼저 나가는 순서 (QoS 등급)</text>
+  <g filter="url(#sh)">
+    <rect x="28" y="336" width="276" height="104" rx="14" fill="#fff" stroke="#d64545" stroke-width="2"/>
+    <rect x="342" y="336" width="276" height="104" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="656" y="336" width="276" height="104" rx="14" fill="url(#cp)"/>
+  </g>
+  <text x="166" y="368" text-anchor="middle" font-size="18" font-weight="800" fill="#d64545">BestEffort</text>
+  <text x="166" y="394" text-anchor="middle" font-size="13" fill="#0f1b3d">아무것도 안 적음</text>
+  <text x="166" y="420" text-anchor="middle" font-size="12" fill="#5b6b8c">oom_score_adj 1000 · 1순위</text>
+
+  <text x="480" y="368" text-anchor="middle" font-size="18" font-weight="800" fill="#0f1b3d">Burstable</text>
+  <text x="480" y="394" text-anchor="middle" font-size="13" fill="#0f1b3d">뭔가 적었지만 둘이 다름</text>
+  <text x="480" y="420" text-anchor="middle" font-size="12" fill="#5b6b8c">2 ~ 999 · requests 를 넘겨 쓰면 위험</text>
+
+  <text x="794" y="368" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">Guaranteed</text>
+  <text x="794" y="394" text-anchor="middle" font-size="13" fill="#fff">CPU · 메모리 requests = limits</text>
+  <text x="794" y="420" text-anchor="middle" font-size="12" fill="#dbe6ff">-997 · 거의 마지막</text>
+
+  <g stroke="#326ce5" stroke-width="2.5">
+    <line x1="306" y1="388" x2="338" y2="388" marker-end="url(#arr)"/>
+    <line x1="620" y1="388" x2="652" y2="388" marker-end="url(#arr)"/>
+  </g>
+  <text x="28" y="474" font-size="13" fill="#5b6b8c">kubelet 이 먼저 파드를 내보내고(Evicted), 그래도 바닥나면 커널 OOM 킬러가 oom_score_adj 순으로 고른다</text>
+</svg>
