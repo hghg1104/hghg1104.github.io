@@ -27,3 +27,16 @@
   - {order: 3, title: "쿠버네티스 팁 3 — 원하는 칸만 뽑기: custom-columns · jsonpath · jq · sort-by"}
   - {order: 4, title: "쿠버네티스 팁 4 — 안 될 때 보는 순서: get · describe · events · logs --previous"}
   - {order: 5, title: "쿠버네티스 팁 5 — 파드 안 들여다보기: exec · debug · port-forward · cp"}
+
+# 심화: 기초 편을 한 겹 더 들어간다. 각 편 끝 괄호 = 바탕이 되는 기초 편
+쿠버네티스 심화:
+  - {order: 1,  title: "쿠버네티스 심화 1 — API 서버와 etcd: watch · resourceVersion · 인포머 캐시 (기초 2)"}
+  - {order: 2,  title: "쿠버네티스 심화 2 — 컨트롤러 안쪽: 디플로이먼트가 레플리카셋을 다루는 법 · ownerReference · 가비지 컬렉션 (기초 4)"}
+  - {order: 3,  title: "쿠버네티스 심화 3 — kubelet 과 컨테이너 런타임: CRI · containerd · pause 컨테이너 (기초 3)"}
+  - {order: 4,  title: "쿠버네티스 심화 4 — cgroup v2 로 본 파드 자원: cgroup 트리 · CPU 매니저 · 토폴로지 매니저 (기초 8)"}
+  - {order: 5,  title: "쿠버네티스 심화 5 — 스케줄러 프레임워크: 필터 · 스코어 플러그인 · 프로파일 · 두 번째 스케줄러 (기초 7)"}
+  - {order: 6,  title: "쿠버네티스 심화 6 — 우선순위 · 선점 · 노드 압박 퇴출: PriorityClass · eviction (기초 7 · 8)"}
+  - {order: 7,  title: "쿠버네티스 심화 7 — 네트워크 깊이: CNI · VXLAN · iptables · IPVS · conntrack (기초 6)"}
+  - {order: 8,  title: "쿠버네티스 심화 8 — 스토리지 깊이: CSI · 동적 프로비저닝 · 볼륨 붙이기 순서 (기초 5)"}
+  - {order: 9,  title: "쿠버네티스 심화 9 — 어드미션: 웹훅 · ValidatingAdmissionPolicy(CEL) · Pod Security (기초 9)"}
+  - {order: 10, title: "쿠버네티스 심화 10 — 오퍼레이터 직접 만들기: Kubebuilder 로 reconcile 짜기 (기초 10)"}
