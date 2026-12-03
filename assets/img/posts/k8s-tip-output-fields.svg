@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+
+  <text x="480" y="54" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">kubectl get, 원하는 칸만 뽑기</text>
+  <text x="480" y="82" text-anchor="middle" font-size="14" fill="#5b6b8c">객체 하나는 JSON 나무 · 경로를 적으면 그 칸만 나온다</text>
+
+  <!-- 왼쪽: 파드 객체 -->
+  <g filter="url(#sh)">
+    <rect x="40" y="106" width="380" height="290" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <rect x="40" y="106" width="380" height="44" rx="16" fill="url(#cp)"/>
+  <rect x="40" y="134" width="380" height="16" fill="url(#cp)"/>
+  <text x="230" y="135" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">파드 하나 (kubectl get pod -o json)</text>
+  <g font-size="14" fill="#0f1b3d" font-family="'D2Coding', Consolas, monospace">
+    <text x="64" y="184">.metadata.name</text>
+    <text x="64" y="214">.metadata.labels.app</text>
+    <text x="64" y="244">.spec.nodeName</text>
+    <text x="64" y="274">.spec.containers[0].image</text>
+    <text x="64" y="304">.status.phase</text>
+    <text x="64" y="334">.status.containerStatuses[0]</text>
+    <text x="84" y="356">.restartCount</text>
+  </g>
+  <g fill="#4fd1a5">
+    <circle cx="54" cy="179" r="4"/><circle cx="54" cy="209" r="4"/><circle cx="54" cy="239" r="4"/>
+    <circle cx="54" cy="269" r="4"/><circle cx="54" cy="299" r="4"/><circle cx="54" cy="329" r="4"/>
+  </g>
+  <text x="230" y="384" text-anchor="middle" font-size="12" fill="#5b6b8c">여러 개면 .items[*] 아래에 줄줄이</text>
+
+  <!-- 화살표 -->
+  <g stroke="#326ce5" stroke-width="2.5" fill="none">
+    <path d="M424,250 C455,250 455,137 494,137" marker-end="url(#arr)"/>
+    <path d="M424,250 C460,250 460,211 494,211" marker-end="url(#arr)"/>
+    <path d="M424,250 C460,250 460,285 494,285" marker-end="url(#arr)"/>
+    <path d="M424,250 C455,250 455,359 494,359" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- 오른쪽: 네 가지 출력 -->
+  <g filter="url(#sh)">
+    <rect x="500" y="106" width="420" height="62" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="500" y="180" width="420" height="62" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="500" y="254" width="420" height="62" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="500" y="328" width="420" height="62" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <g font-size="15" font-weight="800" fill="#326ce5" font-family="'D2Coding', Consolas, monospace">
+    <text x="520" y="133">-o wide · -L app</text>
+    <text x="520" y="207">-o custom-columns</text>
+    <text x="520" y="281">-o jsonpath</text>
+    <text x="520" y="355">-o json | jq</text>
+  </g>
+  <g font-size="13" fill="#5b6b8c">
+    <text x="520" y="155">기본 표에 칸 몇 개 더 붙이기</text>
+    <text x="520" y="229">내가 고른 칸으로 표를 새로 짜기</text>
+    <text x="520" y="303">글자 그대로 꺼내기 · 스크립트에 넣기</text>
+    <text x="520" y="377">거르고 · 세고 · 묶기 (jsonpath 로 안 될 때)</text>
+  </g>
+
+  <!-- 아래: 고르기 · 줄 세우기 -->
+  <rect x="40" y="420" width="880" height="52" rx="14" fill="url(#cp)"/>
+  <text x="480" y="452" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">줄 고르기  -l 라벨 · --field-selector      줄 세우기  --sort-by      넘기기  -o name | xargs</text>
+</svg>

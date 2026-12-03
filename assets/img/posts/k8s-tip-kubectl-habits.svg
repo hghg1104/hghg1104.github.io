@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+
+  <text x="480" y="66" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">kubectl 손에 익히기</text>
+  <text x="480" y="96" text-anchor="middle" font-size="14" fill="#5b6b8c">덜 치고, 엉뚱한 클러스터 · 네임스페이스에 치지 않기</text>
+
+  <!-- 터미널 프롬프트 띠 -->
+  <g filter="url(#sh)">
+    <rect x="60" y="122" width="840" height="64" rx="14" fill="#0f1b3d"/>
+  </g>
+  <g font-family="'D2Coding', Consolas, monospace" font-size="20">
+    <text x="88" y="162" fill="#4fd1a5" font-weight="700">(default:lab)</text>
+    <text x="246" y="162" fill="#dbe6ff">$ k get po web-7</text>
+    <text x="430" y="162" fill="#7aa7ff">&lt;Tab&gt;</text>
+    <text x="500" y="162" fill="#5b6b8c">→ web-796cf5c97c-mncdd</text>
+  </g>
+
+  <!-- 네 칸 -->
+  <g filter="url(#sh)">
+    <rect x="60"  y="216" width="195" height="200" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="275" y="216" width="195" height="200" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="490" y="216" width="195" height="200" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="705" y="216" width="195" height="200" rx="14" fill="url(#cp)"/>
+  </g>
+
+  <g font-size="14" font-weight="800" fill="#326ce5" text-anchor="middle">
+    <text x="157" y="248">①</text><text x="372" y="248">②</text><text x="587" y="248">③</text>
+    <text x="802" y="248" fill="#dbe6ff">④</text>
+  </g>
+  <g font-size="19" font-weight="800" fill="#0f1b3d" text-anchor="middle">
+    <text x="157" y="278">줄임말</text><text x="372" y="278">자동 완성</text><text x="587" y="278">네임스페이스</text>
+    <text x="802" y="278" fill="#fff">컨텍스트</text>
+  </g>
+  <g font-size="13" fill="#0f1b3d" text-anchor="middle" font-family="'D2Coding', Consolas, monospace">
+    <text x="157" y="314">po · deploy · svc</text>
+    <text x="157" y="334">cm · ns · no · sts</text>
+    <text x="372" y="314">alias k=kubectl</text>
+    <text x="372" y="334">&lt;Tab&gt; 이름까지</text>
+    <text x="587" y="314">set-context</text>
+    <text x="587" y="334">--current</text>
+    <text x="587" y="354">--namespace=lab</text>
+    <text x="802" y="314" fill="#fff">get-contexts</text>
+    <text x="802" y="334" fill="#fff">use-context 이름</text>
+  </g>
+  <g font-size="12" fill="#5b6b8c" text-anchor="middle">
+    <text x="157" y="392">api-resources 에 다 있다</text>
+    <text x="372" y="392">해시 붙은 이름도 안 친다</text>
+    <text x="587" y="392">-n 없이 칠 곳 고정</text>
+    <text x="802" y="392" fill="#dbe6ff">클러스터째 바뀐다</text>
+  </g>
+
+  <text x="480" y="458" text-anchor="middle" font-size="14" font-weight="700" fill="#326ce5">kubeconfig = 클러스터 + 사용자 + 네임스페이스 묶음(컨텍스트) 의 주소록</text>
+</svg>

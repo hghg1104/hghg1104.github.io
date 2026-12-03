@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+
+  <text x="480" y="52" text-anchor="middle" font-size="24" font-weight="800" fill="#0f1b3d">kubelet 이 컨테이너를 띄우기까지</text>
+  <text x="480" y="80" text-anchor="middle" font-size="14" fill="#5b6b8c">kubelet 은 직접 띄우지 않는다. CRI 로 부탁하고, 런타임이 리눅스 namespace · cgroup 을 만든다</text>
+
+  <!-- 왼쪽 세로 사슬: x=40, w=250 -->
+  <g filter="url(#sh)">
+    <rect x="40" y="106" width="250" height="62" rx="12" fill="url(#cp)"/>
+    <rect x="40" y="206" width="250" height="62" rx="12" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="40" y="306" width="250" height="62" rx="12" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="40" y="406" width="250" height="62" rx="12" fill="#fff" stroke="#c9d8ff" stroke-width="2" stroke-dasharray="6 4"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="165" y="134" font-size="17" font-weight="800" fill="#fff">kubelet</text>
+    <text x="165" y="155" font-size="12" fill="#dbe6ff">K3s 는 k3s server 안에 들어 있음</text>
+    <text x="165" y="234" font-size="17" font-weight="800" fill="#0f1b3d">containerd</text>
+    <text x="165" y="255" font-size="12" fill="#5b6b8c">이미지 받기 · 파드 샌드박스 · 컨테이너</text>
+    <text x="165" y="334" font-size="17" font-weight="800" fill="#0f1b3d">containerd-shim-runc-v2</text>
+    <text x="165" y="355" font-size="12" fill="#5b6b8c">파드마다 하나, 부모는 systemd(PID 1)</text>
+    <text x="165" y="434" font-size="17" font-weight="800" fill="#0f1b3d">runc</text>
+    <text x="165" y="455" font-size="12" fill="#5b6b8c">namespace · cgroup 만들고 바로 끝남</text>
+  </g>
+  <g stroke="#326ce5" stroke-width="2.5">
+    <line x1="165" y1="170" x2="165" y2="202" marker-end="url(#arr)"/>
+    <line x1="165" y1="270" x2="165" y2="302" marker-end="url(#arr)"/>
+    <line x1="165" y1="370" x2="165" y2="402" marker-end="url(#arr)"/>
+  </g>
+  <g font-size="12" fill="#326ce5" font-weight="700">
+    <text x="176" y="191">CRI (gRPC)</text>
+    <text x="176" y="291">파드 하나에 shim 하나</text>
+    <text x="176" y="391">shim 이 runc 를 부름</text>
+  </g>
+
+  <!-- 오른쪽: 파드 -->
+  <line x1="292" y1="337" x2="352" y2="337" stroke="#326ce5" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="356" y="106" width="566" height="362" rx="18" fill="#fff" stroke="#326ce5" stroke-width="2" filter="url(#sh)"/>
+  <text x="380" y="136" font-size="17" font-weight="800" fill="#0f1b3d">파드 = 샌드박스 + 컨테이너들</text>
+  <text x="380" y="158" font-size="12" fill="#5b6b8c">crictl pods 로 보이는 것이 샌드박스, crictl ps 로 보이는 것이 컨테이너</text>
+
+  <!-- 공유 띠 -->
+  <rect x="380" y="176" width="518" height="44" rx="10" fill="#e8f0ff"/>
+  <text x="639" y="203" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4fb8">같이 쓰는 것: net (IP · localhost · 포트) · ipc · uts (hostname)</text>
+
+  <g filter="url(#sh)">
+    <rect x="380" y="240" width="150" height="120" rx="14" fill="#0f1b3d"/>
+    <rect x="564" y="240" width="150" height="120" rx="14" fill="#4fd1a5"/>
+    <rect x="748" y="240" width="150" height="120" rx="14" fill="#4fd1a5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="455" y="282" font-size="17" font-weight="800" fill="#fff">pause</text>
+    <text x="455" y="306" font-size="12" fill="#c9d8ff">namespace 를 붙들고</text>
+    <text x="455" y="324" font-size="12" fill="#c9d8ff">잠만 자는 컨테이너</text>
+    <text x="455" y="344" font-size="11" fill="#8fb0ff">mirrored-pause:3.6</text>
+    <text x="639" y="282" font-size="17" font-weight="800" fill="#0f1b3d">web</text>
+    <text x="639" y="306" font-size="12" fill="#0f1b3d">nginx</text>
+    <text x="639" y="330" font-size="11" fill="#0f3d2e">자기 mnt · pid</text>
+    <text x="823" y="282" font-size="17" font-weight="800" fill="#0f1b3d">shell</text>
+    <text x="823" y="306" font-size="12" fill="#0f1b3d">busybox sleep</text>
+    <text x="823" y="330" font-size="11" fill="#0f3d2e">자기 mnt · pid</text>
+  </g>
+  <g stroke="#1d4fb8" stroke-width="1.5" stroke-dasharray="4 4">
+    <line x1="455" y1="236" x2="455" y2="222"/>
+    <line x1="639" y1="236" x2="639" y2="222"/>
+    <line x1="823" y1="236" x2="823" y2="222"/>
+  </g>
+
+  <g font-size="12" fill="#5b6b8c">
+    <text x="380" y="392">● 컨테이너만 죽으면: 샌드박스 그대로, 컨테이너 ID 만 새로 · IP 그대로</text>
+    <text x="380" y="416">● 샌드박스가 죽으면: pause 부터 다시, 컨테이너 전부 다시 · IP 바뀜</text>
+    <text x="380" y="440">● shareProcessNamespace: true 면 pid 도 같이 써서 pause 가 PID 1</text>
+  </g>
+</svg>
