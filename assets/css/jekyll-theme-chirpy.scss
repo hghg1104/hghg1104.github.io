@@ -142,3 +142,7 @@ html[data-mode='dark'] .series-box { background: rgba(122, 167, 255, .07); .seri
   /* 첫 화면 소개 띠도 줄임 */
   #post-list::before { margin: .25rem 0 1rem; padding: 1rem 1.1rem; font-size: .92rem; border-radius: 12px; }
 }
+
+/* 글 맨 위 대표 그림: 40:21 틀에 맞춰 자르지 말고 그림 비율 그대로 */
+#main-wrapper a.preview-img.popup { aspect-ratio: auto; height: auto; }
+#main-wrapper a.preview-img.popup img { height: auto; object-fit: contain; }
