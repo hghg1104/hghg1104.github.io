@@ -17,18 +17,18 @@ html, body, h1, h2, h3, h4, h5, .post-title, #sidebar {
 .content h2 { padding-bottom: .3rem; border-bottom: 1px solid rgba(50, 108, 229, .25); }
 
 /* 강조색: 링크 · 사이드바 */
-html:not([data-mode]), html[data-mode='light'] {
+:root:not([data-bs-theme='dark']) {
   --link-color: #{$k8s};
   --link-underline-color: rgba(50, 108, 229, .35);
   --sidebar-bg: linear-gradient(180deg, #f3f7ff 0%, #e8f0ff 100%);
   --sidebar-active-color: #{$k8s};
 }
-html[data-mode='dark'] {
+[data-bs-theme='dark'] {
   --link-color: #7aa7ff;
   --sidebar-bg: linear-gradient(180deg, #121826 0%, #0d1320 100%);
 }
 @media (prefers-color-scheme: dark) {
-  html:not([data-mode]) {
+  :root:not([data-bs-theme]) {
     --link-color: #7aa7ff;
     --sidebar-bg: linear-gradient(180deg, #121826 0%, #0d1320 100%);
   }
@@ -58,7 +58,7 @@ div.highlighter-rouge, figure.highlight { border-radius: 10px; }
   background: linear-gradient(90deg, #{$k8s}, #00a6a6);
   -webkit-background-clip: text; background-clip: text; color: transparent !important;
 }
-html[data-mode='dark'] #sidebar .site-title { background-image: linear-gradient(90deg, #7aa7ff, #4fd1c5); }
+[data-bs-theme='dark'] #sidebar .site-title { background-image: linear-gradient(90deg, #7aa7ff, #4fd1c5); }
 
 /* 첫 화면 위 소개 띠 */
 #post-list::before {
@@ -79,14 +79,14 @@ html[data-mode='dark'] #sidebar .site-title { background-image: linear-gradient(
   border-left: 5px solid #{$k8s}; border-radius: 2px;
 }
 .content h3 { color: #{$k8s}; }
-html[data-mode='dark'] .content h3 { color: #7aa7ff; }
+[data-bs-theme='dark'] .content h3 { color: #7aa7ff; }
 
 /* 글 안 짧은 코드(`kubectl` 같은 것) */
 .content :not(pre) > code {
   padding: .1rem .4rem; border-radius: 6px;
   background: rgba(50, 108, 229, .1); color: #1d4fb8;
 }
-html[data-mode='dark'] .content :not(pre) > code { background: rgba(122, 167, 255, .15); color: #a9c6ff; }
+[data-bs-theme='dark'] .content :not(pre) > code { background: rgba(122, 167, 255, .15); color: #a9c6ff; }
 
 /* 코드 블록 머리(언어 이름 줄) */
 div.highlighter-rouge .code-header { background: rgba(50, 108, 229, .08); }
@@ -116,7 +116,7 @@ div.highlighter-rouge .code-header { background: rgba(50, 108, 229, .08); }
   li em { margin-left: .4rem; font-size: .78rem; font-style: normal; color: #7a8aa8; }
   li.soon span { color: #7a8aa8; }
 }
-html[data-mode='dark'] .series-box { background: rgba(122, 167, 255, .07); .series-head { color: #7aa7ff; } }
+[data-bs-theme='dark'] .series-box { background: rgba(122, 167, 255, .07); .series-head { color: #7aa7ff; } }
 
 /* ── 폰 화면(576px 미만): 사이드바를 작고 촘촘하게 ─────────── */
 @media all and (max-width: 575.98px) {
@@ -152,4 +152,18 @@ html[data-mode='dark'] .series-box { background: rgba(122, 167, 255, .07); .seri
   content: "원희찬@KETI";
   display: block; margin-top: .3rem;
   font-size: .78rem; font-weight: 600; letter-spacing: .01em; opacity: .85;
+}
+
+/* 다크 모드 손질 */
+[data-bs-theme='dark'] {
+  #sidebar #avatar { box-shadow: 0 0 0 3px #121826, 0 0 0 6px rgba(122, 167, 255, .55), 0 8px 24px rgba(0, 0, 0, .4); }
+  #post-list .card:hover { box-shadow: 0 10px 28px rgba(0, 0, 0, .45); }
+  #post-list::before { background: linear-gradient(120deg, #0b1226 0%, #1a3f94 60%, #2f5fc7 100%); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+  .content table th { background: rgba(122, 167, 255, .12); }
+  .content table tbody tr:nth-child(even) { background: rgba(122, 167, 255, .05); }
+  .content blockquote { border-left-color: #7aa7ff; }
+  .content h2 { border-left-color: #7aa7ff; }
+  #toc-wrapper .toc-link.is-active-link, #toc-wrapper a.is-active-link { color: #7aa7ff !important; }
+  /* 밝은 바탕 SVG 그림이 눈부시지 않게 살짝 낮춤 */
+  .content img[src$='.svg'], a.preview-img img[src$='.svg'], .preview-img img[src$='.svg'] { filter: brightness(.88); }
 }
