@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+
+  <!-- 제목 -->
+  <text x="40" y="52" font-size="24" font-weight="800" fill="#0f1b3d">Proxmox VE 한 대 안을 들여다보면</text>
+  <text x="40" y="78" font-size="13" fill="#5b6b8c">Debian 위에 KVM(VM) 과 LXC(컨테이너) 를 올리고, 웹 화면 하나로 둘 다 다룬다</text>
+
+  <!-- 웹 UI -->
+  <g filter="url(#sh)">
+    <rect x="700" y="30" width="220" height="56" rx="12" fill="url(#cp)"/>
+  </g>
+  <text x="810" y="54" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">웹 화면 · API</text>
+  <text x="810" y="74" text-anchor="middle" font-size="12" fill="#dbe6ff" font-family="'D2Coding', Consolas, monospace">https://&lt;서버&gt;:8006</text>
+  <line x1="810" y1="88" x2="810" y2="112" stroke="#326ce5" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- 호스트 -->
+  <g filter="url(#sh)">
+    <rect x="40" y="114" width="880" height="270" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+
+  <!-- VM 들 -->
+  <rect x="64" y="134" width="190" height="128" rx="12" fill="#eef3ff" stroke="#326ce5" stroke-width="1.5"/>
+  <text x="159" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#326ce5">VM (KVM · QEMU)</text>
+  <rect x="80" y="170" width="158" height="34" rx="8" fill="#fff" stroke="#c9d8ff"/>
+  <text x="159" y="192" text-anchor="middle" font-size="12" fill="#0f1b3d">자기 커널 · 윈도도 가능</text>
+  <rect x="80" y="212" width="158" height="34" rx="8" fill="#fff" stroke="#c9d8ff"/>
+  <text x="159" y="234" text-anchor="middle" font-size="12" fill="#0f1b3d" font-family="'D2Coding', Consolas, monospace">qm</text>
+
+  <rect x="270" y="134" width="190" height="128" rx="12" fill="#eafaf4" stroke="#4fd1a5" stroke-width="1.5"/>
+  <text x="365" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#1f9f78">컨테이너 (LXC)</text>
+  <rect x="286" y="170" width="158" height="34" rx="8" fill="#fff" stroke="#bfeedd"/>
+  <text x="365" y="192" text-anchor="middle" font-size="12" fill="#0f1b3d">호스트 커널을 같이 씀</text>
+  <rect x="286" y="212" width="158" height="34" rx="8" fill="#fff" stroke="#bfeedd"/>
+  <text x="365" y="234" text-anchor="middle" font-size="12" fill="#0f1b3d" font-family="'D2Coding', Consolas, monospace">pct</text>
+
+  <!-- 기능 -->
+  <rect x="478" y="134" width="420" height="128" rx="12" fill="#f6f9ff" stroke="#c9d8ff"/>
+  <text x="688" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#0f1b3d">같이 들어 있는 것</text>
+  <g font-size="12.5" fill="#0f1b3d">
+    <text x="498" y="186">· 템플릿 + cloud-init 으로 VM 찍어 내기</text>
+    <text x="498" y="208">· 스냅숏 · 백업(vzdump) · 백업 서버(PBS)</text>
+    <text x="498" y="230">· 여러 대 묶기(클러스터) · 라이브 마이그레이션 · HA</text>
+    <text x="498" y="252">· 방화벽 · SDN</text>
+  </g>
+
+  <!-- 바닥: Debian + 커널 -->
+  <rect x="64" y="276" width="834" height="40" rx="10" fill="url(#cp)"/>
+  <text x="481" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Debian 13 + Proxmox 커널(KVM 모듈) · corosync · pmxcfs(/etc/pve)</text>
+
+  <!-- 저장소 · 네트워크 -->
+  <rect x="64" y="328" width="410" height="42" rx="10" fill="#fff" stroke="#c9d8ff"/>
+  <text x="269" y="355" text-anchor="middle" font-size="13" fill="#0f1b3d">저장소: local · local-lvm(LVM-thin) · ZFS · Ceph · NFS</text>
+  <rect x="488" y="328" width="410" height="42" rx="10" fill="#fff" stroke="#c9d8ff"/>
+  <text x="693" y="355" text-anchor="middle" font-size="13" fill="#0f1b3d">네트워크: 리눅스 브리지 vmbr0 → 실제 랜카드</text>
+
+  <!-- 아래 설명 -->
+  <g font-size="13" fill="#5b6b8c" text-anchor="middle">
+    <text x="480" y="420">VM 은 무겁지만 완전히 떨어져 있고, LXC 는 가볍지만 커널을 같이 쓴다. 쿠버네티스 노드는 보통 VM 으로 만든다</text>
+  </g>
+  <text x="480" y="460" text-anchor="middle" font-size="13" font-weight="700" fill="#326ce5">ISO 설치 → 저장소(리포지토리) 맞추기 → VM · 컨테이너 만들기 → 템플릿 · 백업 → 클러스터</text>
+</svg>
