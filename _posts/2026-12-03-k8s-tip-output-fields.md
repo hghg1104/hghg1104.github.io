@@ -715,13 +715,13 @@ namespace "lab" deleted
 |---|---|
 | 노드 · IP 같이 보기 | `-o wide` |
 | 라벨을 칸으로 | `-L app,tier` (소문자 `-l` 은 줄 고르기) |
-| 이름만 뽑아 넘기기 | `-o name \| xargs -I{} kubectl ... {}` |
+| 이름만 뽑아 넘기기 | <code>-o name &#124; xargs -I{} kubectl ... {}</code> |
 | 라벨로 줄 고르기 | `-l 'app in (a,b)'`, `-l 'tier!=front'`, `-l '!tier'` |
 | 칸으로 줄 고르기 | `--field-selector status.phase=Pending,spec.nodeName=` (되는 칸만) |
 | 내 표 짜기 | `-o custom-columns="이름:경로,..."` / `custom-columns-file=` |
 | 값 그대로 꺼내기 | `-o jsonpath='{range .items[*]}...{"\n"}{end}'` (바깥은 작은따옴표) |
 | 목록에서 조건으로 집기 | `[?(@.type=="Ready")]` |
-| 비교 · 세기 · 묶기 | `-o json \| jq` (`select`, `length`, `group_by`) |
+| 비교 · 세기 · 묶기 | <code>-o json &#124; jq</code> (`select`, `length`, `group_by`) |
 | 줄 세우기 | `--sort-by=경로` (작은 것부터, 큰 건 `tail`) |
 
 외워 둘 것은 두 가지다. **표의 STATUS 는 phase 가 아니다**(고장 난 파드는 Ready 로 찾는다). **경로 오타는 오류 없이 빈칸**이다.

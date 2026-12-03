@@ -383,7 +383,7 @@ API 서버 뒤의 etcd 는 **키-값 저장소**다. 쿠버네티스 객체 하�
 
 | 설치 방법 | 저장소 |
 |---|---|
-| `curl -sfL https://get.k3s.io \| sh -`(기초 1편 방식) | kine + SQLite. 파일 하나(`/var/lib/rancher/k3s/server/db/state.db`) |
+| <code>curl -sfL https://get.k3s.io &#124; sh -</code>(기초 1편 방식) | kine + SQLite. 파일 하나(`/var/lib/rancher/k3s/server/db/state.db`) |
 | 첫 서버를 `--cluster-init` 으로 설치 | K3s 안에 든 etcd. 서버를 여러 대로 늘릴 수 있음 |
 | `--datastore-endpoint=` 로 MySQL · PostgreSQL 지정 | kine + 외부 DB |
 
