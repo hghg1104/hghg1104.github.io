@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="520" rx="20" fill="#f6f9ff"/>
+
+  <!-- 쓰는 쪽 -->
+  <text x="28" y="62" font-size="14" font-weight="800" fill="#5b6b8c">쓰는 쪽</text>
+  <g>
+    <rect x="160" y="34" width="150" height="44" rx="22" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="326" y="34" width="150" height="44" rx="22" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="492" y="34" width="150" height="44" rx="22" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="658" y="34" width="150" height="44" rx="22" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#0f1b3d" text-anchor="middle">
+    <text x="235" y="61">웹 UI</text>
+    <text x="401" y="61">CLI</text>
+    <text x="567" y="61">REST API</text>
+    <text x="733" y="61">MCP 서버</text>
+  </g>
+  <line x1="480" y1="80" x2="480" y2="104" stroke="#326ce5" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- 컨트롤 플레인 -->
+  <rect x="28" y="108" width="904" height="122" rx="18" fill="url(#cp)" filter="url(#sh)"/>
+  <text x="48" y="138" font-size="18" font-weight="800" fill="#fff">컨트롤 플레인</text>
+  <text x="182" y="138" font-size="13" fill="#dbe6ff">여러 클러스터를 한 곳에서 관리 · 서비스끼리 이벤트 버스로 연결</text>
+  <g>
+    <rect x="48" y="154" width="200" height="56" rx="10" fill="#fff"/>
+    <rect x="264" y="154" width="200" height="56" rx="10" fill="#fff"/>
+    <rect x="480" y="154" width="200" height="56" rx="10" fill="#fff"/>
+    <rect x="696" y="154" width="216" height="56" rx="10" fill="#fff"/>
+  </g>
+  <g font-size="14" font-weight="800" fill="#0f1b3d" text-anchor="middle">
+    <text x="148" y="178">인증 · 권한</text>
+    <text x="364" y="178">부서 · 프로젝트</text>
+    <text x="580" y="178">워크로드 관리</text>
+    <text x="804" y="178">지표 · 감사 · 알림</text>
+  </g>
+  <g font-size="11" fill="#5b6b8c" text-anchor="middle">
+    <text x="148" y="198">gateway-hub · identity</text>
+    <text x="364" y="198">할당량 나무 구조</text>
+    <text x="580" y="198">제출 검사 · 매니페스트</text>
+    <text x="804" y="198">metrics · audit</text>
+  </g>
+
+  <!-- 연결 -->
+  <line x1="114" y1="294" x2="114" y2="234" stroke="#326ce5" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="126" y="256" font-size="12" font-weight="700" fill="#326ce5">클러스터에서 밖으로 나가는 연결만</text>
+
+  <!-- 클러스터 -->
+  <rect x="28" y="266" width="640" height="236" rx="18" fill="#fff" stroke="#c9d8ff" stroke-width="2" filter="url(#sh)"/>
+  <text x="400" y="290" font-size="13" font-weight="700" fill="#5b6b8c" text-anchor="middle">클러스터 1 (오퍼레이터가 설치)</text>
+  <g>
+    <rect x="44" y="298" width="142" height="52" rx="10" fill="#dbe6ff"/>
+    <rect x="198" y="298" width="142" height="52" rx="10" fill="#dbe6ff"/>
+    <rect x="352" y="298" width="142" height="52" rx="10" fill="#0f1b3d"/>
+    <rect x="506" y="298" width="146" height="52" rx="10" fill="#dbe6ff"/>
+  </g>
+  <g font-size="13" font-weight="800" text-anchor="middle">
+    <text x="115" y="320" fill="#1d4fb8">agent</text>
+    <text x="269" y="320" fill="#1d4fb8">어드미션</text>
+    <text x="423" y="320" fill="#fff">KAI 스케줄러</text>
+    <text x="579" y="320" fill="#1d4fb8">워크로드 컨트롤러</text>
+  </g>
+  <g font-size="11" text-anchor="middle">
+    <text x="115" y="339" fill="#1d4fb8">위아래 상태 맞추기</text>
+    <text x="269" y="339" fill="#1d4fb8">스케줄링 정보 넣기</text>
+    <text x="423" y="339" fill="#9fc0ff">큐 · 할당량 · 묶음</text>
+    <text x="579" y="339" fill="#1d4fb8">CRD → 파드</text>
+  </g>
+
+  <!-- GPU 노드 -->
+  <rect x="44" y="364" width="608" height="124" rx="12" fill="#f6f9ff" stroke="#c9d8ff" stroke-width="2"/>
+  <text x="58" y="384" font-size="12" font-weight="700" fill="#5b6b8c">GPU 노드</text>
+  <g fill="#fff" stroke="#0f1b3d" stroke-width="1.5">
+    <rect x="60" y="394" width="136" height="80" rx="8"/>
+    <rect x="208" y="394" width="136" height="80" rx="8"/>
+    <rect x="356" y="394" width="136" height="80" rx="8"/>
+    <rect x="504" y="394" width="136" height="80" rx="8"/>
+  </g>
+  <g font-size="10" fill="#5b6b8c">
+    <text x="66" y="406">GPU 0</text><text x="214" y="406">GPU 1</text>
+    <text x="362" y="406">GPU 2</text><text x="510" y="406">GPU 3</text>
+  </g>
+  <!-- GPU 0: 반씩 -->
+  <rect x="66" y="412" width="60" height="54" rx="6" fill="#4fd1a5"/>
+  <rect x="130" y="412" width="60" height="54" rx="6" fill="#4fd1a5"/>
+  <g font-size="11" font-weight="700" fill="#0f1b3d" text-anchor="middle">
+    <text x="96" y="436">추론 A</text><text x="96" y="453">0.5</text>
+    <text x="160" y="436">추론 B</text><text x="160" y="453">0.5</text>
+  </g>
+  <!-- GPU 1: 통째 -->
+  <rect x="214" y="412" width="124" height="54" rx="6" fill="#4fd1a5"/>
+  <text x="276" y="436" text-anchor="middle" font-size="11" font-weight="700" fill="#0f1b3d">학습</text>
+  <text x="276" y="453" text-anchor="middle" font-size="11" font-weight="700" fill="#0f1b3d">GPU 1개</text>
+  <!-- GPU 2-3: 묶음 -->
+  <rect x="362" y="412" width="124" height="54" rx="6" fill="#bcd3ff"/>
+  <rect x="510" y="412" width="124" height="54" rx="6" fill="#bcd3ff"/>
+  <rect x="352" y="408" width="292" height="62" rx="10" fill="none" stroke="#326ce5" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="498" y="436" text-anchor="middle" font-size="11" font-weight="700" fill="#0f1b3d">분산 학습 파드 2개</text>
+  <text x="498" y="453" text-anchor="middle" font-size="11" fill="#1d4fb8">다 같이 뜨거나, 하나도 안 뜨거나</text>
+
+  <!-- 다른 클러스터 -->
+  <rect x="692" y="266" width="240" height="236" rx="18" fill="none" stroke="#9fc0ff" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="812" y="368" text-anchor="middle" font-size="15" font-weight="800" fill="#5b6b8c">클러스터 2 · 3 …</text>
+  <text x="812" y="394" text-anchor="middle" font-size="12" fill="#5b6b8c">같은 구성이 클러스터마다</text>
+  <text x="812" y="414" text-anchor="middle" font-size="12" fill="#5b6b8c">KAI 만 따로 써도 된다</text>
+  <line x1="812" y1="264" x2="812" y2="234" stroke="#9fc0ff" stroke-width="2.5" marker-end="url(#arr)"/>
+</svg>
