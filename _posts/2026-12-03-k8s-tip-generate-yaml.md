@@ -14,7 +14,7 @@ image:
 쿠버네티스 일은 결국 YAML 을 만들고 `kubectl apply -f` 하는 일이다. 그런데 디플로이먼트 하나를 빈 화면에서 쓰려면 `apiVersion` 이 `apps/v1` 이었나 `v1` 이었나, `selector` 는 어디에 들어가나, 들여쓰기는 몇 칸인가에서 매번 막힌다.
 요령은 **손으로 처음부터 쓰지 않는 것**이다. kubectl 에게 뼈대를 받고, 모르는 칸은 kubectl 에게 묻고, 올리기 전에 kubectl 에게 검사받는다. 예시는 모두 K3s 1.32 에서 실제로 돌린 결과다.
 
-![YAML 만드는 순서: ① kubectl create --dry-run=client -o yaml 로 뼈대 ② kubectl explain 으로 칸 찾아 채우기 ③ apply --dry-run=server 로 검사 ④ kubectl diff 로 바뀔 것 보기 ⑤ apply](/assets/img/posts/k8s-tip-generate-yaml.svg){: w="960" h="300" }
+![YAML 만드는 순서: ① kubectl create --dry-run=client -o yaml 로 뼈대 ② kubectl explain 으로 칸 찾아 채우기 ③ apply --dry-run=server 로 검사 ④ kubectl diff 로 바뀔 것 보기 ⑤ apply](/assets/img/posts/k8s-tip-generate-yaml.svg){: w="960" h="504" }
 _뽑고, 채우고, 검사하고, 비교하고, 올린다_
 
 ## 따라 하기 전에
