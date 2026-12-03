@@ -20,3 +20,10 @@
   - {order: 1, title: "쿠버네티스 실습 1 — 롤링 업데이트 · 롤백, 잡 · 크론잡 직접 돌려 보기"}
   - {order: 2, title: "쿠버네티스 실습 2 — 일부러 망가뜨리기: Pending · CrashLoopBackOff · OOMKilled 만들고 고치기"}
   - {order: 3, title: "쿠버네티스 실습 3 — 스테이트풀셋 · PVC: 파드를 지우고, 노드를 비우고, 데이터가 남는지 보기"}
+
+쿠버네티스 팁:
+  - {order: 1, title: "쿠버네티스 팁 1 — YAML 을 손으로 쓰지 말자: create --dry-run · explain · diff"}
+  - {order: 2, title: "쿠버네티스 팁 2 — kubectl 손에 익히기: 줄임말 · 자동 완성 · 컨텍스트와 네임스페이스 바꾸기"}
+  - {order: 3, title: "쿠버네티스 팁 3 — 원하는 칸만 뽑기: custom-columns · jsonpath · jq · sort-by"}
+  - {order: 4, title: "쿠버네티스 팁 4 — 안 될 때 보는 순서: get · describe · events · logs --previous"}
+  - {order: 5, title: "쿠버네티스 팁 5 — 파드 안 들여다보기: exec · debug · port-forward · cp"}
