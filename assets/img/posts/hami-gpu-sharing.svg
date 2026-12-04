@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+
+  <text x="480" y="52" text-anchor="middle" font-size="24" font-weight="800" fill="#0f1b3d">HAMi: GPU 를 조각내고, 메모리는 실제로 막는다</text>
+
+  <!-- 위: 흐름 4단계 -->
+  <g filter="url(#sh)">
+    <rect x="40"  y="80" width="190" height="104" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="270" y="80" width="190" height="104" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="500" y="80" width="190" height="104" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="730" y="80" width="190" height="104" rx="14" fill="url(#cp)"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="135" y="112" font-size="13" font-weight="800" fill="#326ce5">①</text>
+    <text x="135" y="138" font-size="17" font-weight="800" fill="#0f1b3d">웹훅</text>
+    <text x="135" y="164" font-size="12" fill="#5b6b8c">gpumem 요청을 보면</text>
+    <text x="135" y="179" font-size="12" fill="#5b6b8c">HAMi 스케줄러로 보냄</text>
+
+    <text x="365" y="112" font-size="13" font-weight="800" fill="#326ce5">②</text>
+    <text x="365" y="138" font-size="17" font-weight="800" fill="#0f1b3d">스케줄러 익스텐더</text>
+    <text x="365" y="164" font-size="12" fill="#5b6b8c">GPU 별 남은 메모리 · 연산을</text>
+    <text x="365" y="179" font-size="12" fill="#5b6b8c">세어 GPU 를 고름</text>
+
+    <text x="595" y="112" font-size="13" font-weight="800" fill="#326ce5">③</text>
+    <text x="595" y="138" font-size="17" font-weight="800" fill="#0f1b3d">디바이스 플러그인</text>
+    <text x="595" y="164" font-size="12" fill="#5b6b8c">고른 GPU 와 한도를</text>
+    <text x="595" y="179" font-size="12" fill="#5b6b8c">컨테이너에 넣음</text>
+
+    <text x="825" y="112" font-size="13" font-weight="800" fill="#dbe6ff">④</text>
+    <text x="825" y="138" font-size="17" font-weight="800" fill="#fff">HAMi-core</text>
+    <text x="825" y="164" font-size="12" fill="#eaf1ff">CUDA 호출을 가로채</text>
+    <text x="825" y="179" font-size="12" fill="#eaf1ff">한도 넘으면 OOM 반환</text>
+  </g>
+  <g stroke="#326ce5" stroke-width="2.5">
+    <line x1="232" y1="132" x2="266" y2="132" marker-end="url(#arr)"/>
+    <line x1="462" y1="132" x2="496" y2="132" marker-end="url(#arr)"/>
+    <line x1="692" y1="132" x2="726" y2="132" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- 아래: GPU 한 장 안의 파드들 -->
+  <rect x="40" y="220" width="880" height="248" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  <text x="64" y="250" font-size="15" font-weight="800" fill="#0f1b3d">물리 GPU 한 장 (예: 24GB)</text>
+  <text x="896" y="250" text-anchor="end" font-size="12" fill="#5b6b8c">노드에는 nvidia.com/gpu × 10 으로 보임</text>
+
+  <g font-size="13" text-anchor="middle">
+    <!-- 파드 A -->
+    <rect x="64"  y="268" width="250" height="176" rx="12" fill="#e9fbf4" stroke="#4fd1a5" stroke-width="2"/>
+    <text x="189" y="294" font-weight="800" fill="#0f1b3d">파드 A</text>
+    <rect x="84" y="306" width="210" height="34" rx="8" fill="#326ce5"/>
+    <text x="189" y="328" fill="#fff" font-weight="700">HAMi-core (libvgpu.so)</text>
+    <text x="189" y="366" fill="#0f1b3d">gpumem 3000MiB · gpucores 30%</text>
+    <text x="189" y="392" fill="#5b6b8c">nvidia-smi 에 3000MiB 로 보임</text>
+    <text x="189" y="418" fill="#5b6b8c">넘기면 A 안에서만 OOM</text>
+
+    <!-- 파드 B -->
+    <rect x="335" y="268" width="250" height="176" rx="12" fill="#e9fbf4" stroke="#4fd1a5" stroke-width="2"/>
+    <text x="460" y="294" font-weight="800" fill="#0f1b3d">파드 B</text>
+    <rect x="355" y="306" width="210" height="34" rx="8" fill="#326ce5"/>
+    <text x="460" y="328" fill="#fff" font-weight="700">HAMi-core (libvgpu.so)</text>
+    <text x="460" y="366" fill="#0f1b3d">gpumem 8000MiB · gpucores 50%</text>
+    <text x="460" y="392" fill="#5b6b8c">A 가 넘쳐도 B 는 그대로</text>
+    <text x="460" y="418" fill="#5b6b8c">메모리 = 하드 한도</text>
+
+    <!-- 비교: 기본 나눠 쓰기 -->
+    <rect x="606" y="268" width="290" height="176" rx="12" fill="#fff4f4" stroke="#f2a7a7" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="751" y="294" font-weight="800" fill="#b42318">비교: time-slicing · KAI 기본</text>
+    <text x="751" y="330" fill="#0f1b3d">장부에서만 "반씩" 나눔</text>
+    <text x="751" y="356" fill="#0f1b3d">한 파드가 메모리를 다 잡으면</text>
+    <text x="751" y="382" fill="#b42318" font-weight="700">옆 파드가 OOM 으로 죽음</text>
+    <text x="751" y="418" fill="#5b6b8c">연산 한도는 HAMi 도 느슨함(속도 조절)</text>
+  </g>
+</svg>
