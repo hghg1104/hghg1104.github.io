@@ -167,3 +167,81 @@ div.highlighter-rouge .code-header { background: rgba(50, 108, 229, .08); }
   /* 밝은 바탕 SVG 그림이 눈부시지 않게 살짝 낮춤 */
   .content img[src$='.svg'], a.preview-img img[src$='.svg'], .preview-img img[src$='.svg'] { filter: brightness(.88); }
 }
+
+/* ── 첫 화면 대시보드 (_includes/dashboard.html) ───────────── */
+#dashboard {
+  padding: .5rem 0 2rem;
+  --dash-accent: #{$k8s};
+  --dash-line: rgba(50, 108, 229, .18);
+  --dash-soft: rgba(50, 108, 229, .06);
+  a { text-decoration: none; }
+
+  .dash-hero {
+    border-radius: 18px; padding: 1.4rem 1.6rem; margin-bottom: 1.8rem; color: #fff;
+    background: linear-gradient(120deg, #0f1b3d 0%, #1d4fb8 60%, #326ce5 100%);
+    box-shadow: 0 10px 30px rgba(29, 79, 184, .25);
+  }
+  .dash-hero-text { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.6; }
+  .dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-top: 1.1rem; }
+  .dash-stat {
+    background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); border-radius: 12px;
+    padding: .6rem .8rem; display: flex; flex-direction: column;
+    b { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+    span { font-size: .78rem; opacity: .85; }
+  }
+
+  .dash-title {
+    font-size: 1.1rem; font-weight: 800; margin: 0 0 .9rem; padding: 0; border: none !important;
+    i { color: var(--dash-accent); margin-right: .35rem; }
+  }
+
+  .dash-series { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .dash-card {
+    border: 1px solid var(--dash-line); border-radius: 14px; padding: 1rem 1.1rem;
+    background: var(--card-bg, transparent); transition: transform .15s ease, box-shadow .15s ease;
+    &:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(50, 108, 229, .14); }
+  }
+  .dash-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+  .dash-card-name { font-weight: 800; letter-spacing: -0.01em; }
+  .dash-card-count { font-size: .8rem; font-weight: 700; color: var(--dash-accent); white-space: nowrap; }
+  .dash-bar {
+    height: 7px; border-radius: 999px; background: var(--dash-soft); margin: .6rem 0 .75rem; overflow: hidden;
+    span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #326ce5, #4fd1a5); }
+  }
+  .dash-card.is-done .dash-bar span { background: #4fd1a5; }
+  .dash-card-links {
+    list-style: none; margin: 0; padding: 0; font-size: .86rem;
+    li { margin: .2rem 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    i { color: var(--dash-accent); opacity: .8; font-size: .75rem; }
+  }
+  .soon { color: var(--text-muted-color, #7a8aa8); }
+
+  .dash-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; }
+  .dash-recent ul, .dash-cats ul { list-style: none; margin: 0; padding: 0; }
+  .dash-recent li {
+    padding: .55rem 0; border-bottom: 1px dashed var(--dash-line);
+    a { font-weight: 600; display: block; }
+  }
+  .dash-meta { font-size: .76rem; color: var(--text-muted-color, #7a8aa8); }
+  .dash-more { display: inline-block; margin-top: .8rem; font-size: .88rem; font-weight: 700; }
+  .dash-cats li { display: flex; justify-content: space-between; align-items: center; padding: .45rem 0; border-bottom: 1px dashed var(--dash-line); }
+  .dash-pill {
+    font-size: .72rem; font-weight: 700; padding: .05rem .55rem; border-radius: 999px;
+    background: rgba(50, 108, 229, .12); color: var(--dash-accent);
+    &.soon { background: var(--dash-soft); color: var(--text-muted-color, #7a8aa8); }
+  }
+}
+[data-bs-theme='dark'] #dashboard {
+  --dash-accent: #7aa7ff;
+  --dash-line: rgba(122, 167, 255, .18);
+  --dash-soft: rgba(122, 167, 255, .08);
+  .dash-hero { background: linear-gradient(120deg, #0b1226 0%, #1a3f94 60%, #2f5fc7 100%); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+  .dash-card:hover { box-shadow: 0 8px 22px rgba(0, 0, 0, .45); }
+}
+@media all and (max-width: 767.98px) {
+  #dashboard {
+    .dash-series, .dash-cols { grid-template-columns: 1fr; }
+    .dash-stats { grid-template-columns: repeat(2, 1fr); }
+    .dash-hero { padding: 1.1rem 1.2rem; }
+  }
+}
