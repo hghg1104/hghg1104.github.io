@@ -1,7 +1,7 @@
 ---
 title: "HAMi: GPU 한 장을 나눠 쓰면서 메모리는 진짜로 막기"
 date: 2026-12-04 13:20:00 +0900
-categories: [개발 도구 · 환경, AI 인프라]
+categories: [잡담]
 tags: [hami, gpu, gpu-sharing, kubernetes, vgpu, cncf, mig, time-slicing, k3s]
 toc: true
 image:
@@ -9,7 +9,7 @@ image:
   alt: HAMi 의 구조. 파드가 들어오면 웹훅이 HAMi 스케줄러로 보내고, 스케줄러 익스텐더가 어느 GPU 에 얼마를 줄지 정해 어노테이션에 적는다. 디바이스 플러그인이 컨테이너에 HAMi-core 를 넣고, HAMi-core 가 CUDA 호출을 가로채 메모리와 연산 한도를 지킨다
 ---
 
-[지난 Run:ai 글]({% post_url 2026-12-03-nvidia-runai-open-source %})에서 걸리는 점이 하나 있었다. KAI 스케줄러의 GPU 나눠 쓰기는 기본값이 **메모리를 막지 않는다**는 것이다. "이 파드는 GPU 의 반"이라고 스케줄러가 약속만 하고, 파드가 그보다 많이 써도 아무도 말리지 않는다. 그리고 메모리를 막고 싶으면 고르라던 모드 이름이 `HamiCore` 였다.
+[지난 Run:ai 글]({% post_url chat/2026-12-03-nvidia-runai-open-source %})에서 걸리는 점이 하나 있었다. KAI 스케줄러의 GPU 나눠 쓰기는 기본값이 **메모리를 막지 않는다**는 것이다. "이 파드는 GPU 의 반"이라고 스케줄러가 약속만 하고, 파드가 그보다 많이 써도 아무도 말리지 않는다. 그리고 메모리를 막고 싶으면 고르라던 모드 이름이 `HamiCore` 였다.
 
 이 글은 그 **HAMi** 를 정리한다. 무엇이고, 어떻게 메모리를 막고, 어떻게 설치해서 쓰고, 어디까지 믿으면 되는지.
 

@@ -39,8 +39,8 @@ helm version --short
 
 ## 3. GPU 나눠 쓰기 도구들
 
-- **KAI 스케줄러 v0.19.1**(12.01): GPU 조각(fraction)을 요청할 때 `gpu-memory.limit` · `gpu-fraction.limit` 로 **상한**을 따로 줄 수 있게 됐다(NvFraction 모드에서). 그리고 kubelet 이 미뤄 둔 in-place 크기 변경을 위해 노드에서 자리를 비우는 기능(선택)도 들어갔다. → [Run:ai 오픈소스 글]({% post_url 2026-12-03-nvidia-runai-open-source %})에서 본 "요청만 하고 막지는 않는다" 문제와 이어서 볼 만하다. 저장소 주소가 `kai-scheduler/KAI-Scheduler` 로 옮겨졌다. [릴리스 노트](https://github.com/kai-scheduler/KAI-Scheduler/releases/tag/v0.19.1)
-- **HAMi v2.11.1**(12.01): 버그 수정 릴리스. [HAMi 글]({% post_url 2026-12-04-hami-gpu-sharing %})이 기준으로 삼은 버전이 이것이다. [릴리스 노트](https://github.com/Project-HAMi/HAMi/releases/tag/v2.11.1)
+- **KAI 스케줄러 v0.19.1**(12.01): GPU 조각(fraction)을 요청할 때 `gpu-memory.limit` · `gpu-fraction.limit` 로 **상한**을 따로 줄 수 있게 됐다(NvFraction 모드에서). 그리고 kubelet 이 미뤄 둔 in-place 크기 변경을 위해 노드에서 자리를 비우는 기능(선택)도 들어갔다. → [Run:ai 오픈소스 글]({% post_url chat/2026-12-03-nvidia-runai-open-source %})에서 본 "요청만 하고 막지는 않는다" 문제와 이어서 볼 만하다. 저장소 주소가 `kai-scheduler/KAI-Scheduler` 로 옮겨졌다. [릴리스 노트](https://github.com/kai-scheduler/KAI-Scheduler/releases/tag/v0.19.1)
+- **HAMi v2.11.1**(12.01): 버그 수정 릴리스. [HAMi 글]({% post_url chat/2026-12-04-hami-gpu-sharing %})이 기준으로 삼은 버전이 이것이다. [릴리스 노트](https://github.com/Project-HAMi/HAMi/releases/tag/v2.11.1)
 
 ## 4. Proxmox Datacenter Manager 1.2
 

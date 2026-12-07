@@ -1,7 +1,7 @@
 ---
 title: "NVIDIA Run:ai 가 오픈소스가 됐다: 쿠버네티스에서 GPU 를 나눠 쓰는 법"
 date: 2026-12-03 11:00:00 +0900
-categories: [개발 도구 · 환경, AI 인프라]
+categories: [잡담]
 tags: [nvidia, runai, kai-scheduler, gpu, kubernetes, gpu-sharing, gang-scheduling, open-source]
 toc: true
 image:
