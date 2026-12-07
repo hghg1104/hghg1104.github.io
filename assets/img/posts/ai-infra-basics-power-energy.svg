@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+
+  <text x="480" y="52" text-anchor="middle" font-size="24" font-weight="800" fill="#0f1b3d">전력(W)은 지금의 세기, 에너지(Wh)는 쌓인 양</text>
+
+  <!-- 왼쪽: 전력 그래프 -->
+  <g filter="url(#sh)">
+    <rect x="28" y="80" width="440" height="390" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <text x="248" y="112" text-anchor="middle" font-size="16" font-weight="800" fill="#326ce5">① 1초마다 잰 W 를 시간으로 쌓는다</text>
+
+  <!-- 축 -->
+  <g stroke="#0f1b3d" stroke-width="2">
+    <line x1="72" y1="400" x2="440" y2="400" marker-end="url(#arr)"/>
+    <line x1="72" y1="400" x2="72" y2="138" marker-end="url(#arr)"/>
+  </g>
+  <text x="60" y="150" text-anchor="end" font-size="13" font-weight="700" fill="#0f1b3d">W</text>
+  <text x="436" y="424" text-anchor="end" font-size="13" fill="#5b6b8c">시간(초)</text>
+
+  <!-- 넓이 = 에너지 -->
+  <polygon points="72,400 72,330 112,326 152,250 192,200 232,190 272,196 312,210 352,300 392,328 432,330 432,400"
+           fill="#326ce5" fill-opacity=".16"/>
+  <polyline points="72,330 112,326 152,250 192,200 232,190 272,196 312,210 352,300 392,328 432,330"
+            fill="none" stroke="#326ce5" stroke-width="3"/>
+  <g fill="#326ce5">
+    <circle cx="72" cy="330" r="4"/><circle cx="112" cy="326" r="4"/><circle cx="152" cy="250" r="4"/>
+    <circle cx="192" cy="200" r="4"/><circle cx="232" cy="190" r="4"/><circle cx="272" cy="196" r="4"/>
+    <circle cx="312" cy="210" r="4"/><circle cx="352" cy="300" r="4"/><circle cx="392" cy="328" r="4"/>
+    <circle cx="432" cy="330" r="4"/>
+  </g>
+
+  <!-- 놀 때 전력 -->
+  <line x1="72" y1="334" x2="432" y2="334" stroke="#4fd1a5" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="300" y="356" font-size="12" font-weight="700" fill="#1f9d78">놀 때도 나가는 전력(idle)</text>
+
+  <text x="250" y="292" text-anchor="middle" font-size="15" font-weight="800" fill="#1d4fb8">넓이 = 에너지</text>
+  <text x="250" y="312" text-anchor="middle" font-size="12" fill="#1d4fb8">W × 초 = J,  ÷ 3600 = Wh</text>
+
+  <text x="248" y="446" text-anchor="middle" font-size="12" fill="#5b6b8c">점 두 개의 평균 W × 걸린 초를 다 더하면 된다(사다리꼴)</text>
+
+  <!-- 오른쪽: 서버 전력 vs 장치 전력 -->
+  <g filter="url(#sh)">
+    <rect x="492" y="80" width="440" height="390" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <text x="712" y="112" text-anchor="middle" font-size="16" font-weight="800" fill="#326ce5">② 어디서 재느냐에 따라 다른 숫자</text>
+
+  <!-- 서버 상자 -->
+  <rect x="522" y="134" width="380" height="258" rx="12" fill="#f6f9ff" stroke="#326ce5" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="540" y="158" font-size="13" font-weight="800" fill="#0f1b3d">서버 전체 = 콘센트 쪽에서 잰 전력</text>
+  <text x="540" y="176" font-size="11" fill="#5b6b8c">스마트 PDU · IPMI(BMC) · 콘센트 전력계</text>
+
+  <rect x="540" y="192" width="200" height="86" rx="10" fill="url(#cp)"/>
+  <text x="640" y="226" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">GPU</text>
+  <text x="640" y="250" text-anchor="middle" font-size="11" fill="#dbe6ff">nvidia-smi · NVML 로 따로 잼</text>
+  <text x="640" y="266" text-anchor="middle" font-size="11" fill="#dbe6ff">= 장치 전력</text>
+
+  <rect x="752" y="192" width="132" height="40" rx="8" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  <text x="818" y="217" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1b3d">CPU (RAPL)</text>
+  <rect x="752" y="238" width="132" height="40" rx="8" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  <text x="818" y="263" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1b3d">메모리 · 디스크</text>
+  <rect x="540" y="290" width="166" height="40" rx="8" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  <text x="623" y="315" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1b3d">팬 · 메인보드</text>
+  <rect x="718" y="290" width="166" height="40" rx="8" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  <text x="801" y="315" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1b3d">전원 장치 손실</text>
+
+  <text x="712" y="362" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4fb8">서버 전력 안에 GPU 가 이미 들어 있다</text>
+  <text x="712" y="380" text-anchor="middle" font-size="12" fill="#5b6b8c">그래서 서버 W + GPU W 는 같은 것을 두 번 센 값</text>
+
+  <rect x="560" y="410" width="304" height="40" rx="20" fill="#0f1b3d"/>
+  <text x="712" y="436" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">서버 전력과 장치 전력은 더하지 않는다</text>
+</svg>

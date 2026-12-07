@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+
+  <text x="480" y="56" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">LLM 이 답을 만드는 두 단계</text>
+  <text x="480" y="86" text-anchor="middle" font-size="14" fill="#5b6b8c">질문은 한꺼번에 읽고(prefill), 답은 한 토큰씩 쓴다(decode)</text>
+
+  <!-- 요청 -->
+  <g filter="url(#sh)">
+    <rect x="36" y="140" width="150" height="110" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="236" y="140" width="220" height="110" rx="14" fill="url(#cp)"/>
+    <rect x="506" y="140" width="418" height="110" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <text x="111" y="182" text-anchor="middle" font-size="18" font-weight="800" fill="#0f1b3d">요청</text>
+  <text x="111" y="210" text-anchor="middle" font-size="13" fill="#5b6b8c">질문 (입력 토큰)</text>
+  <text x="111" y="230" text-anchor="middle" font-size="13" fill="#5b6b8c">"쿠버네티스가 뭐야?"</text>
+
+  <text x="346" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#dbe6ff">①</text>
+  <text x="346" y="204" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">prefill</text>
+  <text x="346" y="230" text-anchor="middle" font-size="13" fill="#dbe6ff">질문 전체를 한꺼번에 읽기</text>
+
+  <text x="715" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#326ce5">②</text>
+  <text x="715" y="196" text-anchor="middle" font-size="20" font-weight="800" fill="#0f1b3d">decode</text>
+  <!-- 출력 토큰 -->
+  <g font-size="13" font-weight="700" fill="#0f1b3d" text-anchor="middle">
+    <rect x="530" y="210" width="62" height="28" rx="8" fill="#4fd1a5"/><text x="561" y="229">토큰1</text>
+    <rect x="602" y="210" width="62" height="28" rx="8" fill="#4fd1a5"/><text x="633" y="229">토큰2</text>
+    <rect x="674" y="210" width="62" height="28" rx="8" fill="#4fd1a5"/><text x="705" y="229">토큰3</text>
+    <rect x="746" y="210" width="62" height="28" rx="8" fill="#4fd1a5"/><text x="777" y="229">토큰4</text>
+    <text x="852" y="229" fill="#5b6b8c">… 끝</text>
+  </g>
+
+  <g stroke="#326ce5" stroke-width="2.5">
+    <line x1="188" y1="195" x2="232" y2="195" marker-end="url(#arr)"/>
+    <line x1="458" y1="195" x2="502" y2="195" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- 시간 축 -->
+  <line x1="36" y1="300" x2="924" y2="300" stroke="#9fb4e0" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="924" y="324" text-anchor="end" font-size="12" fill="#5b6b8c">시간 →</text>
+
+  <!-- TTFT -->
+  <g stroke="#326ce5" stroke-width="2">
+    <line x1="111" y1="290" x2="111" y2="310"/>
+    <line x1="561" y1="290" x2="561" y2="310"/>
+    <line x1="111" y1="346" x2="561" y2="346"/>
+    <line x1="111" y1="338" x2="111" y2="354"/>
+    <line x1="561" y1="338" x2="561" y2="354"/>
+  </g>
+  <text x="336" y="372" text-anchor="middle" font-size="16" font-weight="800" fill="#326ce5">TTFT: 첫 토큰까지</text>
+  <text x="336" y="392" text-anchor="middle" font-size="12" fill="#5b6b8c">줄 서서 기다린 시간 + prefill + 네트워크</text>
+
+  <!-- TPOT -->
+  <g stroke="#1d4fb8" stroke-width="2">
+    <line x1="633" y1="290" x2="633" y2="310"/>
+    <line x1="561" y1="346" x2="633" y2="346"/>
+    <line x1="633" y1="338" x2="633" y2="354"/>
+  </g>
+  <text x="680" y="372" text-anchor="middle" font-size="16" font-weight="800" fill="#1d4fb8">TPOT · ITL</text>
+  <text x="680" y="392" text-anchor="middle" font-size="12" fill="#5b6b8c">토큰과 토큰 사이 간격</text>
+
+  <!-- KV 캐시 -->
+  <rect x="236" y="424" width="688" height="50" rx="12" fill="#fff" stroke="#4fd1a5" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="260" y="455" font-size="15" font-weight="800" fill="#0f1b3d">KV 캐시</text>
+  <text x="334" y="455" font-size="12" fill="#5b6b8c">읽은 내용의 메모장 · 요청마다 하나 · GPU 메모리를 차지해 동시 요청 수를 정한다</text>
+  <text x="36" y="455" font-size="13" fill="#5b6b8c">전체 응답 시간</text>
+  <text x="36" y="473" font-size="12" fill="#5b6b8c">= 요청 ~ 마지막 토큰</text>
+</svg>
