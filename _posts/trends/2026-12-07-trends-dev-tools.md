@@ -1,7 +1,8 @@
 ---
 title: "개발 도구 · 환경 최신 동향 — 2026.12.07"
 date: 2026-12-07 14:32:00 +0900
-categories: [개발 도구 · 환경, 최신 동향]
+categories: [최신 동향, 개발 도구]
+trend: true
 tags: [최신 동향, sglang, helm, containerd, kai-scheduler, hami, proxmox]
 ---
 

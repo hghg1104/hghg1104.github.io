@@ -2,8 +2,8 @@
 첫 화면 대시보드. 숫자 요약 → 시리즈 진행 카드(_data/series.yml 계획표 기준) → 최근 글 → 카테고리.
 {%- endcomment -%}
 {%- assign all_posts = site.posts | where_exp: 'item', 'item.hidden != true' -%}
-{%- assign main_posts = all_posts | where_exp: 'item', 'item.categories[1] != "최신 동향"' -%}
-{%- assign trend_posts = all_posts | where_exp: 'item', 'item.categories[1] == "최신 동향"' -%}
+{%- assign trend_posts = all_posts | where: 'trend', true -%}
+{%- assign main_posts = all_posts | where_exp: 'item', 'item.trend != true' -%}
 <div id="dashboard">
 
   <section class="dash-hero">
@@ -79,7 +79,7 @@
       <ul class="dash-trends">
         {%- assign shown = '' -%}
         {%- for p in trend_posts -%}
-          {%- assign c0 = p.categories[0] -%}
+          {%- assign c0 = p.categories[1] -%}
           {%- unless shown contains c0 -%}
             {%- assign shown = shown | append: '|' | append: c0 -%}
         <li>

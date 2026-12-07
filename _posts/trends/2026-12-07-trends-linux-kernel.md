@@ -1,7 +1,8 @@
 ---
 title: "리눅스 커널 최신 동향 — 2026.12.07"
 date: 2026-12-07 14:31:00 +0900
-categories: [리눅스 커널, 최신 동향]
+categories: [최신 동향, 커널]
+trend: true
 tags: [최신 동향, linux, kernel, lts, eol]
 ---
 
@@ -55,7 +56,7 @@ uname -r
 
 ## 다음 주에 볼 것
 
-LWN 유료 기사 두 편이 곧 무료로 풀린다. 풀리면 운영체제 › 최신 동향에서 다룰 예정이다.
+LWN 유료 기사 두 편이 곧 무료로 풀린다. 풀리면 최신 동향 › OS 에서 다룰 예정이다.
 
 - "Hardening system-call dispatch": 시스템 콜 번호로 커널 함수를 찾아가는 길목을 단단히 하는 작업(12.10 무료)
 - "A step toward scatterlist removal": 장치가 CPU 를 거치지 않고 메모리와 바로 주고받는(DMA) 때 쓰던 자료 구조를 걷어 내는 작업(12.17 무료)
