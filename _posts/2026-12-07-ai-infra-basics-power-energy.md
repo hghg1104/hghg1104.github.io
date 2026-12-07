@@ -15,7 +15,7 @@ image:
 이번 편에서는 단위부터 차근차근 짚고, 내 PC 의 GPU 전력을 직접 재서 에너지로 바꿔 봅니다.
 
 > 앞 편: [0편 공부 지도]({% post_url 2026-12-07-ai-infra-study-roadmap %}) · [1편 가속기]({% post_url 2026-12-07-ai-infra-basics-accelerators %}) · [2편 학습과 추론]({% post_url 2026-12-07-ai-infra-basics-inference-llm %}).
-> 아래 출력은 RTX 5080 이 달린 데스크톱(WSL2 우분투)에서 실제로 돌린 결과입니다.
+> 아래 출력은 내가 사용하고 있는 RTX 5080 PC(WSL2 우분투)에서 실제로 돌린 결과입니다.
 {: .prompt-info }
 
 ![전력 그래프 아래 넓이가 에너지이고, 서버 전체 전력에는 GPU 가 이미 들어 있다](/assets/img/posts/ai-infra-basics-power-energy.svg){: w="960" h="504" }
