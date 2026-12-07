@@ -2,6 +2,8 @@
 첫 화면 대시보드. 숫자 요약 → 시리즈 진행 카드(_data/series.yml 계획표 기준) → 최근 글 → 카테고리.
 {%- endcomment -%}
 {%- assign all_posts = site.posts | where_exp: 'item', 'item.hidden != true' -%}
+{%- assign main_posts = all_posts | where_exp: 'item', 'item.categories[1] != "최신 동향"' -%}
+{%- assign trend_posts = all_posts | where_exp: 'item', 'item.categories[1] == "최신 동향"' -%}
 <div id="dashboard">
 
   <section class="dash-hero">
@@ -61,7 +63,7 @@
     <section class="dash-recent">
       <h2 class="dash-title"><i class="fas fa-pen-nib"></i> 최근 글</h2>
       <ul>
-        {%- for p in all_posts limit: 8 %}
+        {%- for p in main_posts limit: 8 %}
         <li>
           <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
           <span class="dash-meta">{{ p.categories | join: ' › ' }} · {{ p.date | date: '%Y.%m.%d' }}</span>
@@ -72,6 +74,23 @@
     </section>
 
     <section class="dash-cats">
+      {%- if trend_posts.size > 0 %}
+      <h2 class="dash-title"><i class="fas fa-satellite-dish"></i> 최신 동향</h2>
+      <ul class="dash-trends">
+        {%- assign shown = '' -%}
+        {%- for p in trend_posts -%}
+          {%- assign c0 = p.categories[0] -%}
+          {%- unless shown contains c0 -%}
+            {%- assign shown = shown | append: '|' | append: c0 -%}
+        <li>
+          <a href="{{ p.url | relative_url }}">{{ c0 }}</a>
+          <span class="dash-meta">{{ p.date | date: '%m.%d' }}</span>
+        </li>
+          {%- endunless -%}
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+
       <h2 class="dash-title"><i class="fas fa-folder-open"></i> 분야</h2>
       <ul>
         {%- for entry in site.data.category_plan -%}
