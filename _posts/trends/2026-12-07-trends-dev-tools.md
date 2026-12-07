@@ -44,7 +44,7 @@ helm version --short
 
 ## 4. Proxmox Datacenter Manager 1.2
 
-- [Proxmox VE 글]({% post_url 2026-12-03-proxmox-ve-basics %})의 Proxmox 가 만든, **여러 Proxmox 클러스터를 한 화면에서 관리**하는 도구다.
+- [Proxmox VE 글]({% post_url chat/2026-12-03-proxmox-ve-basics %})의 Proxmox 가 만든, **여러 Proxmox 클러스터를 한 화면에서 관리**하는 도구다.
 - 1.2 에는 원격 VM · 컨테이너 콘솔 바로 열기, 여러 게스트 한꺼번에 조작, 업데이트 기록 모아 보기, Ceph 점검 모드 버튼 등이 들어갔다. Debian 13.8 기반, 기본 커널 7.0.
 - 장비가 한두 대면 필요 없고, 클러스터가 여러 개일 때 쓰는 도구라는 것만 알아 두면 된다.
 

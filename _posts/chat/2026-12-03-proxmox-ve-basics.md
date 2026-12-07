@@ -1,7 +1,7 @@
 ---
 title: "Proxmox VE 처음 써 보기: 설치부터 VM · LXC · 템플릿 · 클러스터까지"
 date: 2026-12-03 14:50:00 +0900
-categories: [개발 도구 · 환경, 가상화]
+categories: [잡담]
 tags: [proxmox, virtualization, kvm, qemu, lxc, cloud-init, homelab, k3s]
 toc: true
 image:
