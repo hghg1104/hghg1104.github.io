@@ -43,7 +43,7 @@
     <rect x="230" y="188" width="59" height="16" rx="5"/>
     <rect x="230" y="258" width="104" height="16" rx="5"/>
     <rect x="230" y="328" width="267" height="16" rx="5"/>
-    <rect x="230" y="398" width="9" height="16" rx="3"/>
+    <rect x="230" y="398" width="19" height="16" rx="4"/>
   </g>
 
   <g font-size="13" fill="#0f1b3d">
@@ -54,14 +54,14 @@
     <text x="760" y="321">700 W</text>
     <text x="506" y="341">360 W</text>
     <text x="760" y="391">약 8,400만 원</text>
-    <text x="248" y="411">약 150만 원</text>
+    <text x="258" y="411">약 300만 원</text>
   </g>
 
   <g font-size="12" font-weight="700" fill="#326ce5">
     <text x="880" y="196" text-anchor="end">약 9배</text>
     <text x="880" y="266" text-anchor="end">약 5배</text>
     <text x="880" y="336" text-anchor="end">약 2배</text>
-    <text x="880" y="406" text-anchor="end">약 50배+</text>
+    <text x="880" y="406" text-anchor="end">약 28배</text>
   </g>
 
   <text x="480" y="476" text-anchor="middle" font-size="13" fill="#326ce5" font-weight="700">가격 막대 하나 = 벤츠 E클래스 한 대</text>
