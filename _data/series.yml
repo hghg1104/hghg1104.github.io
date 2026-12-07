@@ -49,3 +49,15 @@
   - {order: 4, title: "엣지 컴퓨팅 기초 4 — 엣지용 쿠버네티스: K3s · KubeEdge · OpenYurt 비교"}
   - {order: 5, title: "엣지 컴퓨팅 기초 5 — 엣지 AI: 모델 줄이기 · NPU · 추론 나눠 맡기기(오프로딩)"}
   - {order: 6, title: "엣지 컴퓨팅 기초 6 — 엣지와 실시간: 지연 예산 · 결정성 · 실시간 스케줄링"}
+
+# AI 인프라 기초 (개발 도구 · 환경 > AI 인프라). 처음 보는 사람용. 0편 = 공부 지도
+AI 인프라 기초:
+  - {order: 0, title: "AI 인프라 기초 0 — 공부 지도: GPU · NPU 클러스터에서 AI 작업을 아껴 돌리는 시스템"}
+  - {order: 1, title: "AI 인프라 기초 1 — 가속기가 뭔가: CPU · GPU · NPU, AI 는 왜 GPU 를 쓰나"}
+  - {order: 2, title: "AI 인프라 기초 2 — AI 작업의 종류: 학습과 추론, LLM 이 답을 만드는 과정과 TTFT · p99 · SLO"}
+  - {order: 3, title: "AI 인프라 기초 3 — 전력과 에너지: W 와 Wh, 장치 전력과 서버 전력, 직접 재 보기"}
+  - {order: 4, title: "AI 인프라 기초 4 — 쿠버네티스에서 GPU 쓰기: 디바이스 플러그인 · 확장 자원 · 컨테이너 툴킷"}
+  - {order: 5, title: "AI 인프라 기초 5 — GPU 나눠 쓰기: 통째 할당 · time-slicing · MPS · MIG · HAMi"}
+  - {order: 6, title: "AI 인프라 기초 6 — 누가 장치를 정하나: 웹훅 · 오퍼레이터 · 스케줄러의 역할 나누기"}
+  - {order: 7, title: "AI 인프라 기초 7 — LLM 서빙 직접 해 보기: vLLM 으로 띄우고 TTFT 재기"}
+  - {order: 8, title: "AI 인프라 기초 8 — 비용과 실험 설계: 무엇과 비교해야 공정한가"}
