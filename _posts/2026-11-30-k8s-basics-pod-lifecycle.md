@@ -575,6 +575,6 @@ namespace "lab" deleted
 - init 은 차례로 돌고 끝나야 하고, 사이드카는 `initContainers` + `restartPolicy: Always`
 - 끝낼 때는 SIGTERM → 30초 → SIGKILL. **PID 1 이 SIGTERM 을 무시하면 매번 30초를 버린다**
 
-이번에 본 고장들을 처음부터 끝까지 따라 고쳐 보는 건 실습 3편에서 한다. 다음 4편에서는 이 파드를 대신 만들어 주는 것들(디플로이먼트 · 스테이트풀셋 · 데몬셋 · 잡)을 본다.
+이번에 본 고장들을 처음부터 끝까지 따라 고쳐 보는 건 [실습 3편]({% post_url 2026-12-08-k8s-lab-break-and-fix %})에서 한다. 다음 4편에서는 이 파드를 대신 만들어 주는 것들(디플로이먼트 · 스테이트풀셋 · 데몬셋 · 잡)을 본다.
 
 {% include series.html %}

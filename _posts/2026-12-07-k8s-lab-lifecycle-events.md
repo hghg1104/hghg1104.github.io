@@ -395,6 +395,6 @@ rm web.yaml
 1. **디플로이먼트는 요청서다.** 직접 움직이는 건 그걸 읽는 컨트롤러 · 스케줄러 · kubelet 이다.
 2. **안 될 때는 이벤트의 "누가" 칸부터 본다.** 어느 부품에서 줄이 끊겼는지가 바로 보인다. `SuccessfulCreate` 까지만 있고 `Scheduled` 가 없으면 스케줄러 단계(자원 · 노드 조건)에서 막힌 것이고, `Scheduled` 는 있는데 `Started` 가 없으면 kubelet 단계(이미지 · 설정)에서 막힌 것이다.
 
-다음 실습 3편에서는 이 두 번째를 제대로 써먹는다. 일부러 Pending · CrashLoopBackOff · OOMKilled 를 만들고, 이벤트에서 어디서 끊겼는지 찾아 고친다.
+다음 [실습 3편]({% post_url 2026-12-08-k8s-lab-break-and-fix %})에서는 이 두 번째를 제대로 써먹는다. 일부러 Pending · CrashLoopBackOff · OOMKilled 를 만들고, 이벤트에서 어디서 끊겼는지 찾아 고친다.
 
 {% include series.html %}

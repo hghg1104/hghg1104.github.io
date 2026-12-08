@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <title>파드가 1/1 Running 이 되기까지 거치는 다섯 관문과, 막혔을 때의 STATUS</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+
+  <text x="480" y="54" text-anchor="middle" font-size="25" font-weight="800" fill="#0f1b3d">STATUS 를 보면 어디서 막혔는지 보인다</text>
+  <text x="480" y="82" text-anchor="middle" font-size="14" fill="#5b6b8c">파드가 1/1 Running 이 되려면 다섯 관문을 차례로 지나야 한다. 막힌 관문마다 모습이 다르다</text>
+
+  <!-- 관문 5개 -->
+  <g filter="url(#sh)">
+    <rect x="26"  y="106" width="164" height="92" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="212" y="106" width="164" height="92" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="398" y="106" width="164" height="92" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="584" y="106" width="164" height="92" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="770" y="106" width="164" height="92" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <g font-size="13" font-weight="800" fill="#326ce5" text-anchor="middle">
+    <text x="108" y="132">①</text><text x="294" y="132">②</text><text x="480" y="132">③</text><text x="666" y="132">④</text><text x="852" y="132">⑤</text>
+  </g>
+  <g font-size="17" font-weight="800" fill="#0f1b3d" text-anchor="middle">
+    <text x="108" y="158">스케줄러</text>
+    <text x="294" y="158">kubelet</text>
+    <text x="480" y="158">컨테이너</text>
+    <text x="666" y="158">커널(cgroup)</text>
+    <text x="852" y="158">readiness</text>
+  </g>
+  <g font-size="12" fill="#5b6b8c" text-anchor="middle">
+    <text x="108" y="182">노드 고르기</text>
+    <text x="294" y="182">이미지 받기</text>
+    <text x="480" y="182">프로그램 실행</text>
+    <text x="666" y="182">메모리 상한 지키기</text>
+    <text x="852" y="182">손님 받을 준비 검사</text>
+  </g>
+  <g stroke="#326ce5" stroke-width="2.5">
+    <line x1="192" y1="152" x2="208" y2="152" marker-end="url(#arr)"/>
+    <line x1="378" y1="152" x2="394" y2="152" marker-end="url(#arr)"/>
+    <line x1="564" y1="152" x2="580" y2="152" marker-end="url(#arr)"/>
+    <line x1="750" y1="152" x2="766" y2="152" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- 막혔을 때 -->
+  <g stroke="#d64545" stroke-width="2" stroke-dasharray="4 4">
+    <line x1="108" y1="200" x2="108" y2="226"/>
+    <line x1="294" y1="200" x2="294" y2="226"/>
+    <line x1="480" y1="200" x2="480" y2="226"/>
+    <line x1="666" y1="200" x2="666" y2="226"/>
+    <line x1="852" y1="200" x2="852" y2="226"/>
+  </g>
+  <g>
+    <rect x="26"  y="228" width="164" height="138" rx="14" fill="#fdeaea" stroke="#ffc9c9" stroke-width="2"/>
+    <rect x="212" y="228" width="164" height="138" rx="14" fill="#fdeaea" stroke="#ffc9c9" stroke-width="2"/>
+    <rect x="398" y="228" width="164" height="138" rx="14" fill="#fdeaea" stroke="#ffc9c9" stroke-width="2"/>
+    <rect x="584" y="228" width="164" height="138" rx="14" fill="#fdeaea" stroke="#ffc9c9" stroke-width="2"/>
+    <rect x="770" y="228" width="164" height="138" rx="14" fill="#fdeaea" stroke="#ffc9c9" stroke-width="2"/>
+  </g>
+  <g font-size="14" font-weight="800" fill="#d64545" text-anchor="middle" font-family="'D2Coding', Consolas, monospace">
+    <text x="108" y="256">Pending</text>
+    <text x="294" y="256">ImagePullBackOff</text>
+    <text x="480" y="256">CrashLoopBackOff</text>
+    <text x="666" y="256">OOMKilled</text>
+    <text x="852" y="256">Running 0/1</text>
+  </g>
+  <g font-size="12" fill="#0f1b3d" text-anchor="middle">
+    <text x="108" y="280">NODE 칸이 &lt;none&gt;</text>
+    <text x="294" y="280">컨테이너가 안 생김</text>
+    <text x="480" y="280">RESTARTS 가 계속 늘어남</text>
+    <text x="666" y="280">Exit Code 137</text>
+    <text x="852" y="280">엔드포인트가 비어 있음</text>
+  </g>
+  <g font-size="11" fill="#5b6b8c" text-anchor="middle">
+    <text x="108" y="306">볼 곳</text><text x="294" y="306">볼 곳</text><text x="480" y="306">볼 곳</text><text x="666" y="306">볼 곳</text><text x="852" y="306">볼 곳</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#326ce5" text-anchor="middle" font-family="'D2Coding', Consolas, monospace">
+    <text x="108" y="328">kubectl describe</text>
+    <text x="108" y="348">→ FailedScheduling</text>
+    <text x="294" y="328">kubectl describe</text>
+    <text x="294" y="348">→ Failed (not found)</text>
+    <text x="480" y="328">kubectl logs</text>
+    <text x="480" y="348">--previous</text>
+    <text x="666" y="328">kubectl describe</text>
+    <text x="666" y="348">→ Last State</text>
+    <text x="852" y="328">kubectl describe</text>
+    <text x="852" y="348">→ Unhealthy</text>
+  </g>
+
+  <!-- 다 통과하면 -->
+  <rect x="26" y="388" width="908" height="46" rx="14" fill="#4fd1a5"/>
+  <text x="480" y="417" text-anchor="middle" font-size="15" font-weight="800" fill="#0f1b3d">다섯 관문을 다 지나면 1/1 Running · 서비스 엔드포인트에 IP 가 올라가고 손님을 받는다</text>
+
+  <text x="480" y="472" text-anchor="middle" font-size="14" font-weight="700" fill="#326ce5">고치는 순서는 늘 같다: get pods(STATUS) → describe(Events · Last State) → logs --previous</text>
+</svg>
