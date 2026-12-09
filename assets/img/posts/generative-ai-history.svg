@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1d4fb8" flood-opacity=".14"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+  <text x="480" y="50" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">생성형 AI 80년</text>
+  <text x="480" y="78" text-anchor="middle" font-size="14" fill="#5b6b8c">오래 조용하다가 2012년, GPU 를 만나고 갑자기 빨라진다</text>
+
+  <!-- 시대 띠 -->
+  <rect x="40"  y="236" width="260" height="34" rx="8" fill="#e8f0ff"/>
+  <rect x="300" y="236" width="130" height="34" rx="8" fill="#eef2f9"/>
+  <rect x="430" y="236" width="135" height="34" rx="8" fill="#d9f7ec"/>
+  <rect x="565" y="236" width="355" height="34" rx="8" fill="#326ce5"/>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <text x="170" y="258" fill="#326ce5">규칙과 확률로 흉내</text>
+    <text x="365" y="258" fill="#5b6b8c">겨울 · 버티기</text>
+    <text x="497" y="258" fill="#1f9e78">딥러닝 + GPU</text>
+    <text x="742" y="258" fill="#fff">트랜스포머 · 거대 모델</text>
+  </g>
+
+
+  <!-- 위쪽 카드 -->
+  <g filter="url(#sh)" fill="#fff" stroke="#c9d8ff" stroke-width="1.5">
+    <rect x="40"  y="108" width="140" height="96" rx="10"/>
+    <rect x="296" y="108" width="136" height="96" rx="10"/>
+    <rect x="442" y="108" width="120" height="96" rx="10"/>
+    <rect x="652" y="108" width="128" height="96" rx="10"/>
+    <rect x="792" y="108" width="128" height="96" rx="10"/>
+  </g>
+  <!-- 아래쪽 카드 -->
+  <g filter="url(#sh)" fill="#fff" stroke="#c9d8ff" stroke-width="1.5">
+    <rect x="170" y="302" width="140" height="96" rx="10"/>
+    <rect x="400" y="302" width="120" height="96" rx="10"/>
+    <rect x="532" y="302" width="120" height="96" rx="10"/>
+    <rect x="664" y="302" width="120" height="96" rx="10" stroke="#326ce5" stroke-width="2.5"/>
+    <rect x="796" y="302" width="124" height="96" rx="10"/>
+  </g>
+  <!-- 연결선 -->
+  <g stroke="#9db6ee" stroke-width="1.5" stroke-dasharray="4 4">
+    <line x1="110" y1="204" x2="110" y2="236"/><line x1="364" y1="204" x2="364" y2="236"/>
+    <line x1="502" y1="204" x2="502" y2="236"/><line x1="716" y1="204" x2="716" y2="236"/><line x1="856" y1="204" x2="856" y2="236"/>
+    <line x1="240" y1="270" x2="240" y2="302"/><line x1="460" y1="270" x2="460" y2="302"/>
+    <line x1="592" y1="270" x2="592" y2="302"/><line x1="724" y1="270" x2="724" y2="302"/><line x1="858" y1="270" x2="858" y2="302"/>
+  </g>
+
+  <g text-anchor="middle">
+    <g font-size="18" font-weight="800" fill="#326ce5">
+      <text x="110" y="136">1948</text><text x="364" y="136">1986 · 97</text><text x="502" y="136">2014</text><text x="716" y="136">2020</text><text x="856" y="136">2024</text>
+      <text x="240" y="330">1966</text><text x="460" y="330">2012</text><text x="592" y="330">2017</text><text x="724" y="330">2022</text><text x="858" y="330">2025</text>
+    </g>
+    <g font-size="14" font-weight="700" fill="#0f1b3d">
+      <text x="110" y="162">섀넌</text><text x="364" y="162">역전파 · LSTM</text><text x="502" y="162">GAN · 어텐션</text><text x="716" y="162">GPT-3</text><text x="856" y="162">노벨상 두 개</text>
+      <text x="240" y="356">ELIZA</text><text x="460" y="356">AlexNet</text><text x="592" y="356">트랜스포머</text><text x="724" y="356">ChatGPT</text><text x="858" y="356">오픈 추론 모델</text>
+    </g>
+    <g font-size="12" fill="#5b6b8c">
+      <text x="110" y="182">다음 글자를</text><text x="110" y="197">확률로 뽑기</text>
+      <text x="364" y="182">깊은 신경망을</text><text x="364" y="197">배우는 방법</text>
+      <text x="502" y="182">위조범 vs 감별사</text><text x="502" y="197">어디 볼지 고르기</text>
+      <text x="716" y="182">1,750억 파라미터</text><text x="716" y="197">키우면 된다</text>
+      <text x="856" y="182">물리 · 화학상</text><text x="856" y="197">생각하고 답하기</text>
+      <text x="240" y="376">규칙 묶음 챗봇</text><text x="240" y="391">사람들이 속마음을</text>
+      <text x="460" y="376">GTX 580 두 장</text><text x="460" y="391">GPU 의 등장</text>
+      <text x="592" y="376">한꺼번에 보기</text><text x="592" y="391">GPU 에서 병렬로</text>
+      <text x="724" y="376">누구나 쓰는</text><text x="724" y="391">대화창</text>
+      <text x="858" y="376">가중치 공개</text><text x="858" y="391">에이전트로</text>
+    </g>
+  </g>
+
+  <rect x="40" y="422" width="880" height="54" rx="12" fill="#0f1b3d"/>
+  <text x="480" y="446" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">아이디어는 오래전에 있었다 · 데이터가 쌓였다 · GPU 가 계산의 벽을 뚫었다</text>
+  <text x="480" y="466" text-anchor="middle" font-size="12" fill="#c9d8ff">세 바퀴가 2012년부터 같이 굴렀다</text>
+</svg>
