@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".14"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+  <text x="480" y="48" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">GPU 한 장 나눠 쓰기: 다섯 가지</text>
+  <text x="480" y="74" text-anchor="middle" font-size="14" fill="#5b6b8c">칸막이가 단단할수록 덜 방해하지만, 나누는 방식이 덜 자유롭다</text>
+
+  <g filter="url(#sh)" fill="#fff" stroke="#c9d8ff" stroke-width="1.5">
+    <rect x="30"  y="96" width="168" height="300" rx="14"/>
+    <rect x="212" y="96" width="168" height="300" rx="14" stroke="#326ce5" stroke-width="2.5"/>
+    <rect x="394" y="96" width="168" height="300" rx="14"/>
+    <rect x="576" y="96" width="168" height="300" rx="14"/>
+    <rect x="758" y="96" width="172" height="300" rx="14"/>
+  </g>
+  <g text-anchor="middle" font-size="17" font-weight="800" fill="#0f1b3d">
+    <text x="114" y="126">통째 할당</text><text x="296" y="126" fill="#326ce5">time-slicing</text><text x="478" y="126">MPS</text><text x="660" y="126">MIG</text><text x="844" y="126">HAMi</text>
+  </g>
+
+  <!-- 그림: GPU 상자 -->
+  <!-- 통째 -->
+  <rect x="54" y="142" width="120" height="90" rx="8" fill="#e8f0ff" stroke="#326ce5"/>
+  <rect x="64" y="152" width="100" height="70" rx="6" fill="#326ce5"/>
+  <text x="114" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">파드 A</text>
+  <!-- time-slicing -->
+  <rect x="236" y="142" width="120" height="90" rx="8" fill="#e8f0ff" stroke="#326ce5"/>
+  <g>
+    <rect x="244" y="152" width="22" height="70" rx="3" fill="#326ce5"/><rect x="270" y="152" width="22" height="70" rx="3" fill="#4fd1a5"/>
+    <rect x="296" y="152" width="22" height="70" rx="3" fill="#f0b429"/><rect x="322" y="152" width="22" height="70" rx="3" fill="#d64545"/>
+  </g>
+  <text x="296" y="248" text-anchor="middle" font-size="11" fill="#5b6b8c">→ 시간 (번갈아)</text>
+  <!-- MPS -->
+  <rect x="418" y="142" width="120" height="90" rx="8" fill="#e8f0ff" stroke="#326ce5"/>
+  <g>
+    <rect x="426" y="152" width="104" height="15" rx="3" fill="#326ce5"/><rect x="426" y="170" width="104" height="15" rx="3" fill="#4fd1a5"/>
+    <rect x="426" y="188" width="104" height="15" rx="3" fill="#f0b429"/><rect x="426" y="206" width="104" height="15" rx="3" fill="#d64545"/>
+  </g>
+  <text x="478" y="248" text-anchor="middle" font-size="11" fill="#5b6b8c">동시에, 칸막이 얇음</text>
+  <!-- MIG -->
+  <rect x="600" y="142" width="120" height="90" rx="8" fill="#0f1b3d"/>
+  <g>
+    <rect x="606" y="148" width="52" height="38" rx="4" fill="#326ce5"/><rect x="662" y="148" width="52" height="38" rx="4" fill="#4fd1a5"/>
+    <rect x="606" y="190" width="52" height="38" rx="4" fill="#f0b429"/><rect x="662" y="190" width="52" height="38" rx="4" fill="#d64545"/>
+  </g>
+  <text x="660" y="248" text-anchor="middle" font-size="11" fill="#5b6b8c">하드웨어 벽</text>
+  <!-- HAMi -->
+  <rect x="784" y="142" width="120" height="90" rx="8" fill="#e8f0ff" stroke="#326ce5"/>
+  <g>
+    <rect x="794" y="152" width="40" height="70" rx="4" fill="#326ce5"/><rect x="838" y="152" width="28" height="70" rx="4" fill="#4fd1a5"/><rect x="870" y="152" width="24" height="70" rx="4" fill="#f0b429"/>
+  </g>
+  <g stroke="#d64545" stroke-width="2" stroke-dasharray="4 3"><line x1="790" y1="168" x2="898" y2="168"/></g>
+  <text x="844" y="248" text-anchor="middle" font-size="11" fill="#5b6b8c">소프트웨어 한도선</text>
+
+  <g text-anchor="middle" font-size="13">
+    <g fill="#0f1b3d" font-weight="700">
+      <text x="114" y="282">회의실 한 팀 독점</text><text x="296" y="282">교대로 들어가기</text><text x="478" y="282">큰 책상 같이 쓰기</text><text x="660" y="282">작은 방 여러 개</text><text x="844" y="282">관리인이 한도 감시</text>
+    </g>
+    <g fill="#5b6b8c">
+      <text x="114" y="308">놀아도 못 빌려줌</text><text x="296" y="308">설정 가장 쉬움</text><text x="478" y="308">메모리 한도 가능</text><text x="660" y="308">격리 가장 확실</text><text x="844" y="308">MIG 없는 GPU 도</text>
+      <text x="114" y="330">—</text><text x="296" y="330" fill="#d64545" font-weight="700">메모리 한도 없음</text><text x="478" y="330">오류가 번질 수 있음</text><text x="660" y="330">데이터센터 GPU 만</text><text x="844" y="330">추가 설치</text>
+      <text x="114" y="352"></text><text x="296" y="352">실측: 4개 → 각자 4.5배</text><text x="478" y="352">WSL 에선 안 됨</text><text x="660" y="352">A30: 6GB × 4 등</text><text x="844" y="352">라이브러리 가로채기</text>
+    </g>
+  </g>
+  <text x="296" y="378" text-anchor="middle" font-size="12" font-weight="700" fill="#326ce5">이 글에서 직접 잼</text>
+
+  <rect x="30" y="414" width="900" height="66" rx="14" fill="#326ce5"/>
+  <text x="480" y="442" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">time-slicing 의 복제 수 = "몇 명이 들어가나" · "각자 얼마나 쓰나"가 아니다</text>
+  <text x="480" y="464" text-anchor="middle" font-size="13" fill="#dbe6ff">"1/4 장" 받은 파드가 14GiB 를 잡고, 다음 파드는 메모리 부족으로 실패했다</text>
+</svg>

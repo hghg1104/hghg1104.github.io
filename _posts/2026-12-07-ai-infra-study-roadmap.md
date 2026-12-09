@@ -62,8 +62,8 @@ _아래 층부터 쌓는다. 위 층은 아래 층을 알아야 읽힌다_
 | 1 | 가속기: CPU · GPU · NPU | 무엇을 나눠 주는지부터 알아야 한다 | [1편]({% post_url 2026-12-07-ai-infra-basics-accelerators %}) |
 | 2 | AI 작업의 종류와 품질 | "제때 답한다"가 무슨 뜻인지(TTFT · p99 · SLO) | [2편]({% post_url 2026-12-07-ai-infra-basics-inference-llm %}) |
 | 3 | 전력과 에너지 | "아꼈다"를 숫자로 보이려면 W · Wh 를 알아야 한다 | [3편]({% post_url 2026-12-07-ai-infra-basics-power-energy %}) |
-| 4 | 쿠버네티스에서 GPU 쓰기 | 칩이 쿠버네티스에 어떻게 보이나 | 4편(준비 중) |
-| 5 | GPU 나눠 쓰기 | 한 장을 여럿이 쓰면 싸지만 서로 방해한다 | 5편(준비 중), [HAMi 글]({% post_url chat/2026-12-04-hami-gpu-sharing %}), [Run:ai 글]({% post_url chat/2026-12-03-nvidia-runai-open-source %}) |
+| 4 | 쿠버네티스에서 GPU 쓰기 | 칩이 쿠버네티스에 어떻게 보이나 | [4편]({% post_url 2026-12-09-ai-infra-basics-gpu-on-kubernetes %}) |
+| 5 | GPU 나눠 쓰기 | 한 장을 여럿이 쓰면 싸지만 서로 방해한다 | [5편]({% post_url 2026-12-09-ai-infra-basics-gpu-sharing %}), [HAMi 글]({% post_url chat/2026-12-04-hami-gpu-sharing %}), [Run:ai 글]({% post_url chat/2026-12-03-nvidia-runai-open-source %}) |
 | 6 | 누가 장치를 정하나 | 스케줄러 앞에서 "무엇을 얼마나"를 정하는 부품 | 6편(준비 중), [기초 10편 CRD · 오퍼레이터]({% post_url 2026-12-03-k8s-basics-crd-operator %}) |
 | 7 | LLM 서빙 직접 해 보기 | 품질과 전기를 실제로 재 본다 | 7편(준비 중) |
 | 8 | 비용과 실험 설계 | 비교를 잘못 잡으면 숫자가 거짓말을 한다 | 8편(준비 중) |
@@ -89,11 +89,11 @@ W 와 Wh 의 차이, 칩 하나가 쓰는 전기와 서버 전체가 쓰는 전�
 
 ### 4. 쿠버네티스에서 GPU 쓰기
 
-쿠버네티스는 원래 GPU 를 모른다. 노드에서 컨테이너를 띄우는 kubelet 이 [어떻게 일하는지]({% post_url 2026-12-03-k8s-advanced-kubelet-runtime %})는 심화 3편에 있다. **디바이스 플러그인**이라는 부품이 "이 서버에 GPU 1장 있어요"라고 알려 줘야 Pod 가 GPU 를 요청할 수 있다. → 4편(준비 중)
+쿠버네티스는 원래 GPU 를 모른다. 노드에서 컨테이너를 띄우는 kubelet 이 [어떻게 일하는지]({% post_url 2026-12-03-k8s-advanced-kubelet-runtime %})는 심화 3편에 있다. **디바이스 플러그인**이라는 부품이 "이 서버에 GPU 1장 있어요"라고 알려 줘야 Pod 가 GPU 를 요청할 수 있다. → [4편]({% post_url 2026-12-09-ai-infra-basics-gpu-on-kubernetes %})
 
 ### 5. GPU 나눠 쓰기
 
-GPU 한 장을 작업 하나가 통째로 쓰면 놀리는 시간이 많다. 여럿이 나눠 쓰면 아끼지만, 메모리를 서로 빼앗을 수 있다. 나누는 방법들(time-slicing · MPS · MIG · HAMi)을 비교한다. → 5편(준비 중), [HAMi 글]({% post_url chat/2026-12-04-hami-gpu-sharing %})
+GPU 한 장을 작업 하나가 통째로 쓰면 놀리는 시간이 많다. 여럿이 나눠 쓰면 아끼지만, 메모리를 서로 빼앗을 수 있다. 나누는 방법들(time-slicing · MPS · MIG · HAMi)을 비교한다. → [5편]({% post_url 2026-12-09-ai-infra-basics-gpu-sharing %}), [HAMi 글]({% post_url chat/2026-12-04-hami-gpu-sharing %})
 
 ### 6. 누가 장치를 정하나
 
@@ -120,7 +120,7 @@ GPU 한 장을 작업 하나가 통째로 쓰면 놀리는 시간이 많다. 여
 
 ## 실습 환경
 
-실습은 **내가 사용하고 있는 GeForce RTX 5080(메모리 16GB)** 에서 WSL2 위 K3s 로 한다. 한 장이지만 나눠 쓰기 · 서빙 · 전력 재기를 해 보기에는 충분하다. 다만 GPU 를 하드웨어로 쪼개는 **MIG 는 GeForce 에서 안 된다.** MIG 는 데이터센터용 GPU(A100 · H100 · A30 등)의 기능이라 그 부분은 문서로만 다룬다.
+GPU 를 직접 재는 편(1 · 3편)은 **내가 사용하고 있는 GeForce RTX 5080(메모리 16GB)** 에서 했다. 쿠버네티스에 GPU 를 붙이는 편(4 · 5편)부터는 **데이터센터용 A30(메모리 24GB)이 달린 리눅스 서버** 안에 kind 로 만든 연습용 클러스터에서 한다. GPU 를 하드웨어로 쪼개는 **MIG 는 GeForce 에서 안 되고**, MPS 는 WSL2 에서 안 되기 때문이다. 클러스터 만드는 법은 [4편]({% post_url 2026-12-09-ai-infra-basics-gpu-on-kubernetes %})에 있다.
 
 ## 정리
 

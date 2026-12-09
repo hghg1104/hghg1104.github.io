@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".14"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+  <text x="480" y="48" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">GPU 파드가 뜨기까지: 네 층</text>
+  <text x="480" y="74" text-anchor="middle" font-size="14" fill="#5b6b8c">쿠버네티스는 원래 GPU 를 모른다 · 아래 층이 없으면 위 층은 아무것도 못 한다</text>
+
+  <g filter="url(#sh)">
+    <rect x="40" y="96"  width="560" height="74" rx="12" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+    <rect x="40" y="186" width="560" height="74" rx="12" fill="#fff" stroke="#4fd1a5" stroke-width="2.5"/>
+    <rect x="40" y="276" width="560" height="74" rx="12" fill="#fff" stroke="#4fd1a5" stroke-width="2.5"/>
+    <rect x="40" y="366" width="560" height="74" rx="12" fill="#0f1b3d"/>
+  </g>
+  <g font-size="13" font-weight="800" fill="#fff" text-anchor="middle">
+    <circle cx="76" cy="133" r="18" fill="#326ce5"/><text x="76" y="138">④</text>
+    <circle cx="76" cy="223" r="18" fill="#1f9e78"/><text x="76" y="228">③</text>
+    <circle cx="76" cy="313" r="18" fill="#1f9e78"/><text x="76" y="318">②</text>
+    <circle cx="76" cy="403" r="18" fill="#326ce5"/><text x="76" y="408">①</text>
+  </g>
+  <g font-size="18" font-weight="800" fill="#0f1b3d">
+    <text x="108" y="128">스케줄러 · kubelet</text>
+    <text x="108" y="218">디바이스 플러그인 (DaemonSet)</text>
+    <text x="108" y="308">컨테이너 툴킷 (nvidia 런타임)</text>
+    <text x="108" y="398" fill="#fff">GPU + 드라이버</text>
+  </g>
+  <g font-size="13" fill="#5b6b8c">
+    <text x="108" y="152">nvidia.com/gpu 가 남은 노드를 골라 파드를 보낸다</text>
+    <text x="108" y="242">"이 노드에 GPU 1장" 알림 · 파드에 줄 GPU 를 정하고 표시를 붙인다</text>
+    <text x="108" y="332">표시를 보고 컨테이너 안에 장치 파일 · 드라이버 라이브러리를 넣는다</text>
+    <text x="108" y="422" fill="#c9d8ff">리눅스가 GPU 를 쓸 수 있게 한다 (노드에 설치)</text>
+  </g>
+
+  <!-- 오른쪽: 실습에서 본 것 -->
+  <g filter="url(#sh)"><rect x="628" y="96" width="292" height="344" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="1.5"/></g>
+  <text x="774" y="126" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">실습에서 본 것</text>
+  <g font-size="13">
+    <rect x="646" y="142" width="256" height="58" rx="8" fill="#fdeaea" stroke="#ffc9c9"/>
+    <text x="660" y="165" font-weight="700" fill="#d64545">③ 없음 → Pending</text>
+    <text x="660" y="186" fill="#5b6b8c">Insufficient nvidia.com/gpu</text>
+    <rect x="646" y="210" width="256" height="58" rx="8" fill="#fdeaea" stroke="#ffc9c9"/>
+    <text x="660" y="233" font-weight="700" fill="#d64545">runtimeClassName 빠짐</text>
+    <text x="660" y="254" fill="#5b6b8c">GPU 는 배정됐는데 컨테이너엔 없음</text>
+    <rect x="646" y="278" width="256" height="58" rx="8" fill="#fdeaea" stroke="#ffc9c9"/>
+    <text x="660" y="301" font-weight="700" fill="#d64545">환경 변수 구멍</text>
+    <text x="660" y="322" fill="#5b6b8c">요청 없이 NVIDIA_VISIBLE_DEVICES=all</text>
+    <rect x="646" y="346" width="256" height="76" rx="8" fill="#d9f7ec" stroke="#4fd1a5"/>
+    <text x="660" y="369" font-weight="700" fill="#1f9e78">막기</text>
+    <text x="660" y="390" fill="#0f1b3d">툴킷: 비특권 환경 변수 무시</text>
+    <text x="660" y="410" fill="#0f1b3d">플러그인: volume-mounts · 특권</text>
+  </g>
+
+  <rect x="40" y="456" width="880" height="34" rx="10" fill="#326ce5"/>
+  <text x="480" y="478" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">GPU = 확장 자원 nvidia.com/gpu · 정수만 · requests = limits · 오버커밋 없음 → 장 단위로 통째로</text>
+</svg>
