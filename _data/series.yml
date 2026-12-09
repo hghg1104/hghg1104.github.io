@@ -62,3 +62,18 @@ AI 인프라 기초:
   - {order: 6, title: "AI 인프라 기초 6 — 누가 장치를 정하나: 웹훅 · 오퍼레이터 · 스케줄러의 역할 나누기"}
   - {order: 7, title: "AI 인프라 기초 7 — LLM 서빙 직접 해 보기: vLLM 으로 띄우고 TTFT 재기"}
   - {order: 8, title: "AI 인프라 기초 8 — 비용과 실험 설계: 무엇과 비교해야 공정한가"}
+
+# GPU 기초 (개발 도구 · 환경 > GPU). AI 인프라 기초가 "클러스터에서 GPU 를 어떻게 쓰나"라면, 이 시리즈는 "GPU 한 장 안에서 무슨 일이 일어나나".
+# 실습 장비: 5080(내 PC WSL, CUDA 기본 · 측정) / A30(edge_1 lab-gpu, MPS · MIG — MIG 는 그때 사용자에게 다시 묻기)
+GPU 기초:
+  - {order: 0,  title: "GPU 기초 0 — 공부 지도: GPU 한 장 안에서 일어나는 일을 어떤 순서로 볼까"}
+  - {order: 1,  title: "GPU 기초 1 — GPU 한 장 뜯어보기: SM · CUDA 코어 · 텐서 코어 · 메모리, A30 과 RTX 5080 비교"}
+  - {order: 2,  title: "GPU 기초 2 — CUDA 프로그래밍 모델: 커널 · 그리드 · 블록 · 스레드 · 워프"}
+  - {order: 3,  title: "GPU 기초 3 — GPU 메모리: 레지스터 · 공유 메모리 · 전역 메모리, 호스트와 오가는 복사"}
+  - {order: 4,  title: "GPU 기초 4 — 무엇이 속도를 정하나: 연산량 vs 메모리 대역폭, 루프라인 읽기"}
+  - {order: 5,  title: "GPU 기초 5 — 비동기와 스트림: 일을 겹치는 법, GPU 시간을 제대로 재는 법"}
+  - {order: 6,  title: "GPU 기초 6 — GPU 안의 스케줄링: 컨텍스트 · 작업 큐 · 블록 배치 · 선점"}
+  - {order: 7,  title: "GPU 기초 7 — 여럿이 한 장을 쓰면: time-slicing · MPS · MIG 는 안에서 어떻게 다른가"}
+  - {order: 8,  title: "GPU 기초 8 — 들여다보기: nvidia-smi · DCGM · Nsight Systems · Nsight Compute"}
+  - {order: 9,  title: "GPU 기초 9 — 추론 엔진은 GPU 를 어떻게 쓰나: PyTorch · CUDA Graph · TensorRT · 배치"}
+  - {order: 10, title: "GPU 기초 10 — 지연을 제대로 재기: 워밍업 · 클럭 · 꼬리 지연 · 지터"}
