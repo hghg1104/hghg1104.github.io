@@ -85,7 +85,17 @@ int main()
 EOF
 ```
 
-컴파일하고 실행한다. Docker 로 지금 폴더(`~/cuda-lab`)를 컨테이너 안 `/w` 에 붙여서 쓴다.
+파일이 `~/cuda-lab` 에 생겼는지 먼저 확인한다.
+
+```bash
+ls ~/cuda-lab
+```
+
+```text
+hello.cu
+```
+
+컴파일하고 실행한다. Docker 로 `~/cuda-lab` 폴더를 컨테이너 안 `/w` 에 붙여서 쓴다.
 
 ```bash
 docker run --rm --gpus all -v ~/cuda-lab:/w -w /w nvidia/cuda:13.2.0-devel-ubuntu24.04 \
@@ -107,6 +117,9 @@ A30 에서 나온 결과다.
 
 > **이렇게 나오면 맞다**: 8줄이 나오고 전체 번호 0~7 이 한 번씩 있다. **순서는 달라도 맞다.** 5080 에서는 블록 0 이 먼저 나왔다.
 {: .prompt-info }
+
+> `cc1plus: fatal error: hello.cu: No such file or directory` 가 나오면 `hello.cu` 가 `~/cuda-lab` 이 아닌 다른 폴더에 만들어진 것이다. `cat > hello.cu` 는 **지금 있는 폴더**에 파일을 만든다. `cd ~/cuda-lab` 한 뒤 다시 만들거나, `mv hello.cu ~/cuda-lab/` 로 옮긴다. 참고로 `-v` 에 적은 폴더가 없으면 Docker 가 **빈 폴더를 새로 만들어** 붙이기 때문에, 폴더 이름을 틀려도 오류 없이 넘어가고 컴파일 단계에서야 실패한다.
+{: .prompt-warning }
 
 ### 여기서 볼 것
 
