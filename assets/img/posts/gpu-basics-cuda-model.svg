@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".14"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+  <text x="480" y="48" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">CUDA 실행 구조: 그리드 → 블록 → 워프 → 스레드</text>
+  <text x="480" y="74" text-anchor="middle" font-size="14" fill="#5b6b8c">add&lt;&lt;&lt;블록 수, 블록당 스레드 수&gt;&gt;&gt;(…) 한 줄이 그리드 하나를 띄운다</text>
+
+  <!-- 그리드 -->
+  <g filter="url(#sh)"><rect x="30" y="100" width="300" height="300" rx="16" fill="#fff" stroke="#326ce5" stroke-width="2"/></g>
+  <text x="180" y="128" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">그리드 (커널 한 번)</text>
+  <g fill="#e8f0ff" stroke="#326ce5" stroke-width="1.5">
+    <rect x="52" y="146" width="80" height="50" rx="8"/><rect x="142" y="146" width="80" height="50" rx="8"/><rect x="232" y="146" width="80" height="50" rx="8"/>
+    <rect x="52" y="206" width="80" height="50" rx="8"/><rect x="142" y="206" width="80" height="50" rx="8"/><rect x="232" y="206" width="80" height="50" rx="8"/>
+  </g>
+  <rect x="142" y="146" width="80" height="50" rx="8" fill="#326ce5"/>
+  <g font-size="13" font-weight="700" text-anchor="middle" fill="#326ce5">
+    <text x="92" y="176">블록 0</text><text x="182" y="176" fill="#fff">블록 1</text><text x="272" y="176">블록 2</text>
+    <text x="92" y="236">블록 3</text><text x="182" y="236">…</text><text x="272" y="236">블록 N</text>
+  </g>
+  <g font-size="13" fill="#5b6b8c" text-anchor="middle">
+    <text x="180" y="290">blockIdx.x = 블록 번호</text>
+    <text x="180" y="314">블록 사이 순서는 보장 안 됨</text>
+    <text x="180" y="338">빈 SM 에 차례로 채워진다</text>
+    <text x="180" y="374" font-weight="700" fill="#0f1b3d">SM 56개든 84개든 그대로 돈다</text>
+  </g>
+
+  <path d="M222 171 L372 110" stroke="#326ce5" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+  <path d="M222 196 L372 400" stroke="#326ce5" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+
+  <!-- 블록 1 확대 -->
+  <g filter="url(#sh)"><rect x="372" y="100" width="558" height="300" rx="16" fill="#fff" stroke="#326ce5" stroke-width="2"/></g>
+  <text x="651" y="128" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">블록 1 = SM 하나에 통째로 (스레드 최대 1024개)</text>
+
+  <rect x="392" y="146" width="250" height="110" rx="10" fill="#f6f9ff" stroke="#4fd1a5" stroke-width="2"/>
+  <text x="517" y="170" text-anchor="middle" font-size="14" font-weight="800" fill="#1f9e78">워프 0 · 스레드 0 ~ 31</text>
+  <rect x="660" y="146" width="250" height="110" rx="10" fill="#f6f9ff" stroke="#4fd1a5" stroke-width="2"/>
+  <text x="785" y="170" text-anchor="middle" font-size="14" font-weight="800" fill="#1f9e78">워프 1 · 스레드 32 ~ 63</text>
+  <g fill="#4fd1a5">
+    <rect x="404" y="184" width="20" height="20" rx="4"/><rect x="430" y="184" width="20" height="20" rx="4"/><rect x="456" y="184" width="20" height="20" rx="4"/><rect x="482" y="184" width="20" height="20" rx="4"/>
+    <rect x="508" y="184" width="20" height="20" rx="4"/><rect x="534" y="184" width="20" height="20" rx="4"/><rect x="560" y="184" width="20" height="20" rx="4"/><rect x="606" y="184" width="20" height="20" rx="4"/>
+    <rect x="672" y="184" width="20" height="20" rx="4"/><rect x="698" y="184" width="20" height="20" rx="4"/><rect x="724" y="184" width="20" height="20" rx="4"/><rect x="750" y="184" width="20" height="20" rx="4"/>
+    <rect x="776" y="184" width="20" height="20" rx="4"/><rect x="802" y="184" width="20" height="20" rx="4"/><rect x="828" y="184" width="20" height="20" rx="4"/><rect x="874" y="184" width="20" height="20" rx="4"/>
+  </g>
+  <g font-size="13" fill="#5b6b8c" text-anchor="middle">
+    <text x="593" y="199">…</text><text x="861" y="199">…</text>
+    <text x="517" y="236">같은 명령을 32개가 동시에</text>
+    <text x="785" y="236">같은 명령을 32개가 동시에</text>
+  </g>
+
+  <rect x="392" y="272" width="518" height="52" rx="10" fill="#fdeaea" stroke="#ffc9c9" stroke-width="2"/>
+  <text x="651" y="294" text-anchor="middle" font-size="14" font-weight="800" fill="#d64545">워프 안에서 if 가 갈리면 → 두 길을 차례로 실행</text>
+  <text x="651" y="314" text-anchor="middle" font-size="12" fill="#5b6b8c">실측: A30 1.06 → 2.12ms · RTX 5080 0.21 → 0.40ms (약 2배)</text>
+
+  <text x="651" y="352" text-anchor="middle" font-size="13" fill="#0f1b3d">threadIdx.x = 블록 안 번호 · blockDim.x = 블록 크기</text>
+  <text x="651" y="378" text-anchor="middle" font-size="12" fill="#5b6b8c">워프는 하드웨어가 0~31, 32~63, … 순서로 자른다</text>
+
+  <rect x="30" y="420" width="900" height="56" rx="14" fill="#326ce5"/>
+  <text x="480" y="446" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">전체에서 내 번호 = blockIdx.x × blockDim.x + threadIdx.x</text>
+  <text x="480" y="466" text-anchor="middle" font-size="12" fill="#dbe6ff">아파트로 치면 동 번호 × 한 동의 세대 수 + 호수</text>
+</svg>

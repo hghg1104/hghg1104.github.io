@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".14"/>
+    </filter>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+  <text x="480" y="54" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">GPU 기초 공부 지도</text>
+  <text x="480" y="82" text-anchor="middle" font-size="14" fill="#5b6b8c">클러스터 쪽은 AI 인프라 기초 · 이 시리즈는 GPU 한 장의 안쪽</text>
+
+  <g filter="url(#sh)">
+    <rect x="30"  y="130" width="164" height="230" rx="14" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+    <rect x="216" y="130" width="164" height="230" rx="14" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+    <rect x="402" y="130" width="164" height="230" rx="14" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+    <rect x="588" y="130" width="164" height="230" rx="14" fill="#fff" stroke="#4fd1a5" stroke-width="2"/>
+    <rect x="774" y="130" width="164" height="230" rx="14" fill="#fff" stroke="#4fd1a5" stroke-width="2"/>
+  </g>
+  <g stroke="#326ce5" stroke-width="2.5" marker-end="url(#ar)">
+    <line x1="196" y1="245" x2="212" y2="245"/>
+    <line x1="382" y1="245" x2="398" y2="245"/>
+    <line x1="568" y1="245" x2="584" y2="245"/>
+    <line x1="754" y1="245" x2="770" y2="245"/>
+  </g>
+
+  <g text-anchor="middle">
+    <g font-size="13" font-weight="700" fill="#326ce5">
+      <text x="112" y="160">1편</text><text x="298" y="160">2 · 3편</text><text x="484" y="160">4 · 5편</text>
+      <text x="670" y="160" fill="#1f9e78">6 · 7편</text><text x="856" y="160" fill="#1f9e78">8 · 9 · 10편</text>
+    </g>
+    <g font-size="18" font-weight="800" fill="#0f1b3d">
+      <text x="112" y="192">한 장의 구조</text><text x="298" y="192">프로그램이</text><text x="484" y="192">속도를</text>
+      <text x="670" y="192">여럿이</text><text x="856" y="192">들여다보고</text>
+      <text x="298" y="214">도는 법</text><text x="484" y="214">정하는 것</text><text x="670" y="214">쓸 때</text><text x="856" y="214">재기</text>
+    </g>
+    <g font-size="13" fill="#5b6b8c">
+      <text x="112" y="250">SM · 워프</text><text x="112" y="272">CUDA · 텐서 코어</text><text x="112" y="294">메모리 층</text><text x="112" y="316">A30 vs 5080</text>
+      <text x="298" y="250">커널 · 그리드</text><text x="298" y="272">블록 · 스레드</text><text x="298" y="294">워프 갈라짐</text><text x="298" y="316">메모리 · 복사</text>
+      <text x="484" y="250">계산 vs 대역폭</text><text x="484" y="272">루프라인</text><text x="484" y="294">스트림 · 비동기</text><text x="484" y="316">GPU 시간 재기</text>
+      <text x="670" y="250">컨텍스트</text><text x="670" y="272">작업 큐 · 선점</text><text x="670" y="294">time-slicing</text><text x="670" y="316">MPS · MIG</text>
+      <text x="856" y="250">nvidia-smi · DCGM</text><text x="856" y="272">Nsight</text><text x="856" y="294">추론 엔진</text><text x="856" y="316">꼬리 지연 · 지터</text>
+    </g>
+  </g>
+
+  <rect x="30" y="396" width="908" height="64" rx="14" fill="#326ce5"/>
+  <text x="484" y="424" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">실습 장비 두 장: A30 (데이터센터, HBM2 24GB, MIG 됨) · RTX 5080 (내 PC WSL2, GDDR7 16GB)</text>
+  <text x="484" y="446" text-anchor="middle" font-size="13" fill="#dbe6ff">같은 예제를 둘 다에서 돌려 비교한다 · 출력은 전부 글에 싣는다</text>
+</svg>

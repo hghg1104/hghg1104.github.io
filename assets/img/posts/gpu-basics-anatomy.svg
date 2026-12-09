@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".14"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+  <text x="480" y="48" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">GPU 한 장 뜯어보기</text>
+  <text x="480" y="74" text-anchor="middle" font-size="14" fill="#5b6b8c">GPU = SM 여러 개 + 같이 쓰는 L2 + 바깥의 VRAM</text>
+
+  <!-- 왼쪽: GPU 전체 -->
+  <g filter="url(#sh)">
+    <rect x="30" y="96" width="400" height="370" rx="16" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+  </g>
+  <text x="230" y="124" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">GPU 칩</text>
+  <g fill="#e8f0ff" stroke="#326ce5" stroke-width="1.5">
+    <rect x="54" y="140" width="64" height="40" rx="6"/><rect x="128" y="140" width="64" height="40" rx="6"/><rect x="202" y="140" width="64" height="40" rx="6"/><rect x="276" y="140" width="64" height="40" rx="6"/><rect x="350" y="140" width="56" height="40" rx="6"/>
+    <rect x="54" y="190" width="64" height="40" rx="6"/><rect x="128" y="190" width="64" height="40" rx="6"/><rect x="202" y="190" width="64" height="40" rx="6"/><rect x="276" y="190" width="64" height="40" rx="6"/><rect x="350" y="190" width="56" height="40" rx="6"/>
+    <rect x="54" y="240" width="64" height="40" rx="6"/><rect x="128" y="240" width="64" height="40" rx="6"/><rect x="202" y="240" width="64" height="40" rx="6"/><rect x="276" y="240" width="64" height="40" rx="6"/><rect x="350" y="240" width="56" height="40" rx="6"/>
+  </g>
+  <rect x="54" y="140" width="64" height="40" rx="6" fill="#326ce5"/>
+  <g font-size="13" font-weight="700" fill="#326ce5" text-anchor="middle">
+    <text x="86" y="165" fill="#fff">SM</text><text x="160" y="165">SM</text><text x="234" y="165">SM</text><text x="308" y="165">SM</text><text x="378" y="165">…</text>
+    <text x="86" y="215">SM</text><text x="160" y="215">SM</text><text x="234" y="215">SM</text><text x="308" y="215">SM</text><text x="378" y="215">…</text>
+    <text x="86" y="265">SM</text><text x="160" y="265">SM</text><text x="234" y="265">SM</text><text x="308" y="265">SM</text><text x="378" y="265">…</text>
+  </g>
+  <rect x="54" y="296" width="352" height="40" rx="8" fill="#4fd1a5"/>
+  <text x="230" y="321" text-anchor="middle" font-size="14" font-weight="800" fill="#0f1b3d">L2 캐시 (모든 SM 이 같이 씀)</text>
+  <rect x="54" y="346" width="352" height="30" rx="8" fill="#eef2f9" stroke="#c9d8ff"/>
+  <text x="230" y="366" text-anchor="middle" font-size="13" fill="#5b6b8c">메모리 컨트롤러</text>
+  <rect x="54" y="396" width="352" height="50" rx="8" fill="#0f1b3d"/>
+  <text x="230" y="419" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">VRAM (전역 메모리)</text>
+  <text x="230" y="437" text-anchor="middle" font-size="12" fill="#c9d8ff">A30 HBM2 24GB · 5080 GDDR7 16GB</text>
+
+  <!-- 확대 선 -->
+  <path d="M118 140 L470 96 M118 180 L470 466" stroke="#326ce5" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+
+  <!-- 오른쪽: SM 하나 확대 -->
+  <g filter="url(#sh)">
+    <rect x="470" y="96" width="460" height="370" rx="16" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+  </g>
+  <text x="700" y="124" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">SM 하나 확대 (작업장 한 칸)</text>
+  <g>
+    <rect x="490" y="138" width="102" height="200" rx="10" fill="#f6f9ff" stroke="#c9d8ff"/>
+    <rect x="600" y="138" width="102" height="200" rx="10" fill="#f6f9ff" stroke="#c9d8ff"/>
+    <rect x="710" y="138" width="102" height="200" rx="10" fill="#f6f9ff" stroke="#c9d8ff"/>
+    <rect x="820" y="138" width="90" height="200" rx="10" fill="#f6f9ff" stroke="#c9d8ff"/>
+  </g>
+  <g font-size="12" text-anchor="middle">
+    <g fill="#326ce5" font-weight="700">
+      <rect x="498" y="146" width="86" height="30" rx="6"/><rect x="608" y="146" width="86" height="30" rx="6"/><rect x="718" y="146" width="86" height="30" rx="6"/><rect x="826" y="146" width="78" height="30" rx="6"/>
+    </g>
+    <g fill="#fff" font-weight="700">
+      <text x="541" y="166">워프 스케줄러</text><text x="651" y="166">워프 스케줄러</text><text x="761" y="166">워프 스케줄러</text><text x="865" y="166">스케줄러</text>
+    </g>
+    <g fill="#e8f0ff" stroke="#326ce5">
+      <rect x="498" y="184" width="86" height="58" rx="6"/><rect x="608" y="184" width="86" height="58" rx="6"/><rect x="718" y="184" width="86" height="58" rx="6"/><rect x="826" y="184" width="78" height="58" rx="6"/>
+    </g>
+    <g fill="#0f1b3d" font-weight="700">
+      <text x="541" y="208">CUDA 코어</text><text x="651" y="208">CUDA 코어</text><text x="761" y="208">CUDA 코어</text><text x="865" y="208">CUDA 코어</text>
+    </g>
+    <g fill="#5b6b8c">
+      <text x="541" y="228">FP32 계산 칸</text><text x="651" y="228">FP32 계산 칸</text><text x="761" y="228">FP32 계산 칸</text><text x="865" y="228">FP32 칸</text>
+    </g>
+    <g fill="#d9f7ec" stroke="#4fd1a5">
+      <rect x="498" y="250" width="86" height="34" rx="6"/><rect x="608" y="250" width="86" height="34" rx="6"/><rect x="718" y="250" width="86" height="34" rx="6"/><rect x="826" y="250" width="78" height="34" rx="6"/>
+    </g>
+    <g fill="#0f1b3d" font-weight="700">
+      <text x="541" y="272">텐서 코어</text><text x="651" y="272">텐서 코어</text><text x="761" y="272">텐서 코어</text><text x="865" y="272">텐서 코어</text>
+    </g>
+    <g fill="#fff3d6" stroke="#f0b429">
+      <rect x="498" y="292" width="86" height="38" rx="6"/><rect x="608" y="292" width="86" height="38" rx="6"/><rect x="718" y="292" width="86" height="38" rx="6"/><rect x="826" y="292" width="78" height="38" rx="6"/>
+    </g>
+    <g fill="#0f1b3d" font-weight="700">
+      <text x="541" y="316">레지스터</text><text x="651" y="316">레지스터</text><text x="761" y="316">레지스터</text><text x="865" y="316">레지스터</text>
+    </g>
+  </g>
+  <rect x="490" y="348" width="420" height="40" rx="10" fill="#fff3d6" stroke="#f0b429"/>
+  <text x="700" y="373" text-anchor="middle" font-size="14" font-weight="800" fill="#0f1b3d">공유 메모리 · L1 (같은 SM 안에서 나눠 씀)</text>
+  <text x="700" y="414" text-anchor="middle" font-size="13" fill="#0f1b3d">반장(워프 스케줄러)이 명령 하나 → 스레드 32개(워프)가 동시에 실행</text>
+  <text x="700" y="438" text-anchor="middle" font-size="12" fill="#5b6b8c">SM 개수: A30 56개 · RTX 5080 84개 · SM 당 CUDA 코어 64 · 128개</text>
+</svg>
