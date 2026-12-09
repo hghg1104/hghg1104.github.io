@@ -24,6 +24,9 @@ image:
 
 전체 순서는 [0편 공부 지도]({% post_url 2026-12-09-gpu-basics-study-map %})에 있다.
 
+> 이 글에는 "CUDA 코어"(하드웨어)와 "CUDA 드라이버"(소프트웨어)가 같이 나온다. 이름만 같고 다른 것이다. CUDA 가 처음이라면 [CUDA 가 대체 뭔데]({% post_url chat/2026-12-09-what-is-cuda %}) 에 정리해 두었다.
+{: .prompt-tip }
+
 ## 1. 큰 그림: GPU 는 작업장(SM) 수십 개의 묶음
 
 GPU 를 **큰 공장**이라고 하자.

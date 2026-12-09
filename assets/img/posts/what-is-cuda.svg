@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 504" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".14"/>
+    </filter>
+  </defs>
+  <rect width="960" height="504" rx="20" fill="#f6f9ff"/>
+  <text x="480" y="48" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">CUDA 가 대체 뭔데</text>
+  <text x="480" y="74" text-anchor="middle" font-size="14" fill="#5b6b8c">NVIDIA GPU 에 그림 말고 계산을 시키는 도구 한 벌 · 대부분은 쓰지만 짜지는 않는다</text>
+
+  <!-- 왼쪽: 층 -->
+  <text x="300" y="104" text-anchor="middle" font-size="15" font-weight="800" fill="#326ce5">소프트웨어 CUDA (층)</text>
+  <g filter="url(#sh)">
+    <rect x="40" y="116" width="520" height="56" rx="10" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="40" y="180" width="520" height="56" rx="10" fill="#fff" stroke="#4fd1a5" stroke-width="2"/>
+    <rect x="40" y="244" width="520" height="56" rx="10" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+    <rect x="40" y="308" width="520" height="56" rx="10" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+    <rect x="40" y="372" width="520" height="56" rx="10" fill="#0f1b3d"/>
+  </g>
+  <g font-size="16" font-weight="800" fill="#0f1b3d">
+    <text x="60" y="141">PyTorch · vLLM · TensorRT</text>
+    <text x="60" y="205">cuBLAS · cuDNN · NCCL</text>
+    <text x="60" y="269">CUDA 런타임 (libcudart)</text>
+    <text x="60" y="333">CUDA 드라이버 (libcuda)</text>
+    <text x="60" y="397" fill="#fff">GPU</text>
+  </g>
+  <g font-size="12" fill="#5b6b8c">
+    <text x="60" y="161">model.to("cuda") · 대부분 여기까지만 본다</text>
+    <text x="60" y="225">행렬 곱 · 신경망 · GPU 끼리 통신을 미리 잘 짜 둔 것</text>
+    <text x="60" y="289">cudaMalloc · cudaMemcpy · 커널&lt;&lt;&lt;블록, 스레드&gt;&gt;&gt;</text>
+    <text x="60" y="353">GPU 와 직접 대화 · 드라이버만 깔아도 딸려 온다</text>
+    <text x="60" y="417" fill="#c9d8ff">SM · 워프 · 메모리</text>
+  </g>
+  <g font-size="12" font-weight="700" text-anchor="end">
+    <rect x="430" y="186" width="120" height="22" rx="11" fill="#d9f7ec"/><text x="540" y="202" fill="#1f9e78">pip 가 챙겨 옴</text>
+    <rect x="430" y="250" width="120" height="22" rx="11" fill="#e8f0ff"/><text x="540" y="266" fill="#326ce5">툴킷 (nvcc)</text>
+    <rect x="430" y="314" width="120" height="22" rx="11" fill="#e8f0ff"/><text x="540" y="330" fill="#326ce5">드라이버에 포함</text>
+  </g>
+
+  <!-- 오른쪽 위: 이름만 같은 것 -->
+  <g filter="url(#sh)"><rect x="590" y="116" width="330" height="120" rx="12" fill="#fff3d6" stroke="#f0b429" stroke-width="2"/></g>
+  <text x="755" y="146" text-anchor="middle" font-size="15" font-weight="800" fill="#0f1b3d">이름만 같은 하드웨어: CUDA 코어</text>
+  <text x="755" y="174" text-anchor="middle" font-size="13" fill="#5b6b8c">SM 안의 FP32 계산 칸 (A30 3,584 · 5080 10,752)</text>
+  <text x="755" y="198" text-anchor="middle" font-size="13" fill="#5b6b8c">툴킷을 올려도 안 늘어난다</text>
+  <text x="755" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#b7791f">늘리려면 카드를 새로 사야 한다</text>
+
+  <!-- 오른쪽 아래: 숫자 세 개 -->
+  <g filter="url(#sh)"><rect x="590" y="252" width="330" height="176" rx="12" fill="#fff" stroke="#c9d8ff" stroke-width="2"/></g>
+  <text x="755" y="280" text-anchor="middle" font-size="15" font-weight="800" fill="#0f1b3d">헷갈리는 숫자 세 개</text>
+  <g font-size="13">
+    <text x="608" y="310" font-weight="700" fill="#326ce5">① nvidia-smi 의 CUDA 버전</text>
+    <text x="620" y="328" fill="#5b6b8c">드라이버가 지원하는 최대 버전 (예 13.2)</text>
+    <text x="608" y="354" font-weight="700" fill="#326ce5">② nvcc --version</text>
+    <text x="620" y="372" fill="#5b6b8c">깔린 툴킷 버전 · ② ≤ ① 이면 안전</text>
+    <text x="608" y="398" font-weight="700" fill="#326ce5">③ compute_cap</text>
+    <text x="620" y="416" fill="#5b6b8c">칩 세대 (A30 8.0 · 5080 12.0)</text>
+  </g>
+
+  <rect x="40" y="444" width="880" height="42" rx="12" fill="#326ce5"/>
+  <text x="480" y="471" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">2007년 등장 · 20년 쌓인 라이브러리와 사람 = NVIDIA 의 진짜 경쟁력</text>
+</svg>

@@ -31,7 +31,7 @@ image:
 | 예 | 디바이스 플러그인, GPU 나눠 쓰기 설정, vLLM 띄우기 | SM, 워프, 메모리 계층, 스트림, GPU 안의 스케줄링 |
 | 도구 | kubectl, Helm, nvidia-smi | CUDA, nvcc, Nsight |
 
-GPU 가 무엇이고 AI 가 왜 GPU 를 쓰는지, VRAM · 대역폭 · FP16 · TFLOPS 같은 기본 말은 [AI 인프라 기초 1편 — 가속기]({% post_url 2026-12-07-ai-infra-basics-accelerators %})에서 이미 다뤘다. 이 시리즈는 **그 글을 읽었다고 보고** 시작한다. 처음이라면 그 글을 먼저 읽고 오자.
+GPU 가 무엇이고 AI 가 왜 GPU 를 쓰는지, VRAM · 대역폭 · FP16 · TFLOPS 같은 기본 말은 [AI 인프라 기초 1편 — 가속기]({% post_url 2026-12-07-ai-infra-basics-accelerators %})에서 이미 다뤘다. 이 시리즈는 **그 글을 읽었다고 보고** 시작한다. 처음이라면 그 글을 먼저 읽고 오자. "CUDA" 라는 말 자체가 낯설다면 [CUDA 가 대체 뭔데]({% post_url chat/2026-12-09-what-is-cuda %}) 를 먼저 보면 이 시리즈에서 CUDA 코어 · CUDA 드라이버 · CUDA 버전이 각각 무슨 뜻인지 헷갈리지 않는다.
 
 ## 처음 보는 말 미리 보기
 
