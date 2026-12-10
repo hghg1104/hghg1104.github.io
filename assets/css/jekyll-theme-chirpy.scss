@@ -169,7 +169,7 @@ div.highlighter-rouge .code-header { background: rgba(50, 108, 229, .08); }
     background: linear-gradient(120deg, #0f1b3d 0%, #1d4fb8 60%, #326ce5 100%);
     box-shadow: 0 10px 30px rgba(29, 79, 184, .25);
   }
-  .dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+  .dash-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
   .dash-stat {
     background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); border-radius: 12px;
     padding: .6rem .8rem; display: flex; flex-direction: column;
@@ -184,12 +184,13 @@ div.highlighter-rouge .code-header { background: rgba(50, 108, 229, .08); }
 
   .dash-series { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
   .dash-card {
+    min-width: 0;
     border: 1px solid var(--dash-line); border-radius: 14px; padding: 1rem 1.1rem;
     background: var(--card-bg, transparent); transition: transform .15s ease, box-shadow .15s ease;
     &:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(50, 108, 229, .14); }
   }
   .dash-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
-  .dash-card-name { font-weight: 800; letter-spacing: -0.01em; }
+  .dash-card-name { font-weight: 800; letter-spacing: -0.01em; min-width: 0; overflow-wrap: anywhere; }
   .dash-card-count { font-size: .8rem; font-weight: 700; color: var(--dash-accent); white-space: nowrap; }
   .dash-bar {
     height: 7px; border-radius: 999px; background: var(--dash-soft); margin: .6rem 0 .75rem; overflow: hidden;
@@ -228,8 +229,9 @@ div.highlighter-rouge .code-header { background: rgba(50, 108, 229, .08); }
 }
 @media all and (max-width: 767.98px) {
   #dashboard {
-    .dash-series, .dash-cols { grid-template-columns: 1fr; }
-    .dash-stats { grid-template-columns: repeat(2, 1fr); }
+    .dash-series, .dash-cols { grid-template-columns: minmax(0, 1fr); }
+    .dash-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dash-card { padding: .85rem .95rem; }
     .dash-hero { padding: 1.1rem 1.2rem; }
   }
 }
