@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e5484d"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="500" rx="20" fill="#f6f9ff"/>
+
+  <text x="480" y="50" text-anchor="middle" font-size="24" font-weight="800" fill="#0f1b3d">파드를 내보내는 두 길: 선점과 노드 압박 퇴출</text>
+  <text x="480" y="78" text-anchor="middle" font-size="14" fill="#5b6b8c">선점은 스케줄러가 "자리"를 만들려고, 퇴출은 kubelet 이 "노드"를 살리려고 한다</text>
+
+  <!-- 왼쪽: 선점 -->
+  <g filter="url(#sh)">
+    <rect x="40" y="100" width="430" height="370" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <rect x="40" y="100" width="430" height="46" rx="16" fill="url(#cp)"/>
+  <rect x="40" y="130" width="430" height="16" fill="url(#cp)"/>
+  <text x="255" y="130" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">선점 · 스케줄러(PostFilter)</text>
+
+  <text x="64" y="176" font-size="13" fill="#0f1b3d">worker (20코어) · 남은 자리 3.9코어</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="64" y="190" width="80" height="54" rx="10" fill="#dbe6ff"/>
+    <rect x="152" y="190" width="80" height="54" rx="10" fill="#dbe6ff"/>
+    <rect x="240" y="190" width="80" height="54" rx="10" fill="#dbe6ff"/>
+    <rect x="328" y="190" width="80" height="54" rx="10" fill="#fde2e2" stroke="#e5484d" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="104" y="214" fill="#0f1b3d" font-weight="700">low</text><text x="104" y="232" fill="#5b6b8c">4코어 · 100</text>
+    <text x="192" y="214" fill="#0f1b3d" font-weight="700">low</text><text x="192" y="232" fill="#5b6b8c">4코어 · 100</text>
+    <text x="280" y="214" fill="#0f1b3d" font-weight="700">low</text><text x="280" y="232" fill="#5b6b8c">4코어 · 100</text>
+    <text x="368" y="214" fill="#e5484d" font-weight="700">low</text><text x="368" y="232" fill="#e5484d">밀려남</text>
+  </g>
+
+  <g filter="url(#sh)">
+    <rect x="64" y="290" width="150" height="58" rx="12" fill="#4fd1a5"/>
+  </g>
+  <text x="139" y="315" text-anchor="middle" font-size="14" font-weight="800" fill="#0f1b3d">high</text>
+  <text x="139" y="335" text-anchor="middle" font-size="12" fill="#0f1b3d">6코어 · 100000</text>
+  <path d="M214,318 C300,318 340,290 360,252" stroke="#e5484d" stroke-width="2.5" fill="none" marker-end="url(#arro)"/>
+
+  <g font-size="13" fill="#0f1b3d">
+    <text x="64" y="384">① 거를 노드가 0개 → 낮은 우선순위 파드를 빼면 되는 노드를 찾음</text>
+    <text x="64" y="406">② 희생 파드를 지우고, high 에 nominatedNodeName 적기</text>
+    <text x="64" y="428">③ 자리가 나면 high 를 묶음. 밀려난 파드는 Pending</text>
+    <text x="64" y="452" fill="#5b6b8c">preemptionPolicy: Never 면 ①에서 멈추고 기다린다</text>
+  </g>
+
+  <!-- 오른쪽: 퇴출 -->
+  <g filter="url(#sh)">
+    <rect x="490" y="100" width="430" height="370" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <rect x="490" y="100" width="430" height="46" rx="16" fill="#f5a524"/>
+  <rect x="490" y="130" width="430" height="16" fill="#f5a524"/>
+  <text x="705" y="130" text-anchor="middle" font-size="17" font-weight="800" fill="#0f1b3d">노드 압박 퇴출 · kubelet</text>
+
+  <text x="514" y="176" font-size="13" fill="#0f1b3d">worker2 · 남은 메모리가 기준(evictionHard) 아래로</text>
+  <!-- 메모리 막대 -->
+  <rect x="514" y="190" width="382" height="26" rx="8" fill="#eef3ff" stroke="#9db6ee"/>
+  <rect x="514" y="190" width="300" height="26" rx="8" fill="#dbe6ff"/>
+  <rect x="770" y="190" width="44" height="26" fill="#fde2e2"/>
+  <line x1="790" y1="184" x2="790" y2="222" stroke="#e5484d" stroke-width="2.5"/>
+  <text x="790" y="236" text-anchor="middle" font-size="11" fill="#e5484d">기준선</text>
+
+  <g font-size="12" text-anchor="middle">
+    <rect x="514" y="250" width="116" height="54" rx="10" fill="#e9fbf4" stroke="#4fd1a5" stroke-width="2"/>
+    <rect x="644" y="250" width="116" height="54" rx="10" fill="#e9fbf4" stroke="#4fd1a5" stroke-width="2"/>
+    <rect x="774" y="250" width="122" height="54" rx="10" fill="#fde2e2" stroke="#e5484d" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="572" y="274" fill="#0f1b3d" font-weight="700">Guaranteed</text><text x="572" y="292" fill="#5b6b8c">남음</text>
+    <text x="702" y="274" fill="#0f1b3d" font-weight="700">Burstable</text><text x="702" y="292" fill="#5b6b8c">requests 안 · 남음</text>
+    <text x="835" y="274" fill="#e5484d" font-weight="700">BestEffort 4GiB</text><text x="835" y="292" fill="#e5484d">Evicted</text>
+  </g>
+
+  <g font-size="13" fill="#0f1b3d">
+    <text x="514" y="342">① 10초마다 남은 메모리 확인, 기준 밑이면 MemoryPressure</text>
+    <text x="514" y="364">② requests 를 넘겨 쓰는 파드부터, 우선순위 낮은 순으로 하나씩</text>
+    <text x="514" y="386">③ hard 기준이면 기다림 없이 종료. PDB 도 안 본다</text>
+    <text x="514" y="408">④ 노드에 memory-pressure taint → 새 파드 못 옴</text>
+    <text x="514" y="430">⑤ 풀린 뒤 5분(기본) 지나야 condition · taint 해제</text>
+    <text x="514" y="452" fill="#5b6b8c">더 늦으면 커널 OOM 킬러가 oom_score_adj 순으로</text>
+  </g>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="540" rx="20" fill="#f6f9ff"/>
+
+  <text x="480" y="50" text-anchor="middle" font-size="24" font-weight="800" fill="#0f1b3d">노드의 cgroup 트리와 CPU 매니저</text>
+  <text x="480" y="78" text-anchor="middle" font-size="14" fill="#5b6b8c">파드 YAML 의 숫자는 이 트리의 파일 값이 된다. static 정책이면 정수 CPU 파드는 코어를 따로 받는다</text>
+
+  <!-- 트리 -->
+  <g filter="url(#sh)">
+    <rect x="40" y="104" width="420" height="52" rx="12" fill="url(#cp)"/>
+    <rect x="80" y="176" width="380" height="52" rx="12" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="80" y="248" width="380" height="52" rx="12" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="80" y="320" width="380" height="52" rx="12" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="130" y="392" width="330" height="52" rx="12" fill="#e9fbf4" stroke="#4fd1a5" stroke-width="2"/>
+    <rect x="130" y="464" width="155" height="48" rx="12" fill="#fff" stroke="#c9d8ff" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="305" y="464" width="155" height="48" rx="12" fill="#fff" stroke="#4fd1a5" stroke-width="2"/>
+  </g>
+  <g fill="#326ce5" stroke="none">
+    <rect x="58" y="156" width="3" height="292"/>
+    <rect x="58" y="200" width="22" height="3"/>
+    <rect x="58" y="272" width="22" height="3"/>
+    <rect x="58" y="344" width="22" height="3"/>
+    <rect x="106" y="372" width="3" height="116"/>
+    <rect x="106" y="416" width="24" height="3"/>
+    <rect x="106" y="486" width="24" height="3"/>
+  </g>
+  <text x="60" y="136" font-size="16" font-weight="800" fill="#fff">kubepods.slice</text>
+  <text x="440" y="136" text-anchor="end" font-size="12" fill="#dbe6ff">cpu.weight = allocatable CPU 몫</text>
+
+  <text x="98" y="207" font-size="15" font-weight="800" fill="#0f1b3d">Guaranteed 파드 slice</text>
+  <text x="442" y="207" text-anchor="end" font-size="12" fill="#5b6b8c">QoS 층 없이 바로 아래</text>
+  <text x="98" y="279" font-size="15" font-weight="800" fill="#0f1b3d">kubepods-burstable.slice</text>
+  <text x="442" y="279" text-anchor="end" font-size="12" fill="#5b6b8c">requests 합만큼 weight</text>
+  <text x="98" y="351" font-size="15" font-weight="800" fill="#0f1b3d">kubepods-besteffort.slice</text>
+  <text x="442" y="351" text-anchor="end" font-size="12" fill="#5b6b8c">weight 1(가장 낮음)</text>
+
+  <text x="148" y="415" font-size="15" font-weight="800" fill="#0f1b3d">파드 slice</text>
+  <text x="148" y="434" font-size="12" fill="#5b6b8c">cpu.max · memory.max = limits 합</text>
+  <text x="207" y="493" text-anchor="middle" font-size="14" font-weight="700" fill="#0f1b3d">pause scope</text>
+  <text x="382" y="493" text-anchor="middle" font-size="14" font-weight="700" fill="#0f1b3d">컨테이너 scope</text>
+
+  <!-- 오른쪽: CPU 매니저 -->
+  <g filter="url(#sh)">
+    <rect x="500" y="104" width="420" height="408" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <text x="710" y="136" text-anchor="middle" font-size="17" font-weight="800" fill="#0f1b3d">CPU 매니저 static (코어 20개)</text>
+  <text x="710" y="158" text-anchor="middle" font-size="12" fill="#5b6b8c">Guaranteed + 정수 CPU 컨테이너만 코어를 따로 받는다</text>
+
+  <!-- 코어 20칸: x=524.., 칸 37 폭, 간격 2 -->
+  <g font-size="11" text-anchor="middle">
+    <rect x="524" y="182" width="35" height="40" rx="6" fill="#eef3ff" stroke="#9db6ee"/>
+    <rect x="561" y="182" width="35" height="40" rx="6" fill="#eef3ff" stroke="#9db6ee"/>
+    <rect x="598" y="182" width="35" height="40" rx="6" fill="#4fd1a5"/>
+    <rect x="635" y="182" width="35" height="40" rx="6" fill="#4fd1a5"/>
+    <rect x="672" y="182" width="35" height="40" rx="6" fill="#dbe6ff"/>
+    <rect x="709" y="182" width="35" height="40" rx="6" fill="#dbe6ff"/>
+    <rect x="746" y="182" width="35" height="40" rx="6" fill="#dbe6ff"/>
+    <rect x="783" y="182" width="35" height="40" rx="6" fill="#dbe6ff"/>
+    <rect x="820" y="182" width="35" height="40" rx="6" fill="#dbe6ff"/>
+    <rect x="857" y="182" width="35" height="40" rx="6" fill="#dbe6ff"/>
+    <text x="541" y="207" fill="#326ce5">0</text>
+    <text x="578" y="207" fill="#326ce5">1</text>
+    <text x="615" y="207" fill="#0f1b3d" font-weight="700">2</text>
+    <text x="652" y="207" fill="#0f1b3d" font-weight="700">3</text>
+    <text x="689" y="207" fill="#326ce5">4</text>
+    <text x="726" y="207" fill="#326ce5">5</text>
+    <text x="763" y="207" fill="#326ce5">6</text>
+    <text x="800" y="207" fill="#326ce5">7</text>
+    <text x="837" y="207" fill="#326ce5">…</text>
+    <text x="874" y="207" fill="#326ce5">19</text>
+  </g>
+  <rect x="524" y="240" width="16" height="16" rx="4" fill="#eef3ff" stroke="#9db6ee"/>
+  <text x="548" y="253" font-size="13" fill="#0f1b3d">0 · 1 = 시스템 몫(reservedSystemCPUs), 공유 풀에도 들어 있음</text>
+  <rect x="524" y="266" width="16" height="16" rx="4" fill="#4fd1a5"/>
+  <text x="548" y="279" font-size="13" fill="#0f1b3d">2 · 3 = cpu: "2" Guaranteed 파드 전용</text>
+  <rect x="524" y="292" width="16" height="16" rx="4" fill="#dbe6ff"/>
+  <text x="548" y="305" font-size="13" fill="#0f1b3d">나머지 = 공유 풀(0-1, 4-19)</text>
+
+  <g font-size="13">
+    <rect x="524" y="330" width="372" height="40" rx="10" fill="#e9fbf4"/>
+    <text x="540" y="355" fill="#0f1b3d"><tspan font-weight="800">pinned</tspan> (Guaranteed, cpu 2) → cpuset 2-3</text>
+    <rect x="524" y="378" width="372" height="40" rx="10" fill="#eef3ff"/>
+    <text x="540" y="403" fill="#0f1b3d"><tspan font-weight="800">not-integer</tspan> (Guaranteed, 1500m) → 공유 풀</text>
+    <rect x="524" y="426" width="372" height="40" rx="10" fill="#eef3ff"/>
+    <text x="540" y="451" fill="#0f1b3d"><tspan font-weight="800">shared</tspan> (Burstable, 500m) → 공유 풀</text>
+  </g>
+  <text x="710" y="492" text-anchor="middle" font-size="12" fill="#5b6b8c">기록: /var/lib/kubelet/cpu_manager_state</text>
+</svg>

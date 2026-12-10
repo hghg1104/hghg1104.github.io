@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a86f0"/><stop offset="1" stop-color="#1d4fb8"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="500" rx="20" fill="#f6f9ff"/>
+
+  <text x="480" y="50" text-anchor="middle" font-size="24" font-weight="800" fill="#0f1b3d">스케줄러 프레임워크: 파드 하나가 지나가는 지점들</text>
+  <text x="480" y="78" text-anchor="middle" font-size="14" fill="#5b6b8c">지점마다 플러그인이 꽂혀 있다. 설정(프로필)으로 플러그인을 켜고 끄고, 점수 가중치와 인자를 바꾼다</text>
+
+  <!-- 큐 -->
+  <g filter="url(#sh)">
+    <rect x="40" y="110" width="150" height="74" rx="12" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <text x="115" y="140" text-anchor="middle" font-size="15" font-weight="800" fill="#0f1b3d">스케줄링 큐</text>
+  <text x="115" y="162" text-anchor="middle" font-size="11" fill="#5b6b8c">PreEnqueue · QueueSort</text>
+
+  <!-- 스케줄링 사이클 -->
+  <rect x="220" y="100" width="470" height="196" rx="16" fill="#eef3ff" stroke="#9db6ee" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="236" y="122" font-size="12" font-weight="700" fill="#326ce5">스케줄링 사이클 · 한 번에 파드 하나</text>
+
+  <g filter="url(#sh)">
+    <rect x="236" y="134" width="134" height="64" rx="12" fill="url(#cp)"/>
+    <rect x="388" y="134" width="134" height="64" rx="12" fill="url(#cp)"/>
+    <rect x="540" y="134" width="134" height="64" rx="12" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <text x="303" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">거르기</text>
+  <text x="303" y="182" text-anchor="middle" font-size="11" fill="#dbe6ff">PreFilter · Filter</text>
+  <text x="455" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">점수</text>
+  <text x="455" y="182" text-anchor="middle" font-size="11" fill="#dbe6ff">PreScore · Score</text>
+  <text x="607" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">자리 잡기</text>
+  <text x="607" y="182" text-anchor="middle" font-size="11" fill="#5b6b8c">Reserve · Permit</text>
+
+  <g stroke="#326ce5" stroke-width="2.5" fill="none">
+    <line x1="190" y1="166" x2="232" y2="166" marker-end="url(#arr)"/>
+    <line x1="370" y1="166" x2="384" y2="166" marker-end="url(#arr)"/>
+    <line x1="522" y1="166" x2="536" y2="166" marker-end="url(#arr)"/>
+    <line x1="674" y1="166" x2="734" y2="166" marker-end="url(#arr)"/>
+    <path d="M303,198 L303,232" marker-end="url(#arr)"/>
+  </g>
+
+  <g filter="url(#sh)">
+    <rect x="236" y="236" width="270" height="48" rx="12" fill="#fff4e6" stroke="#f5a524" stroke-width="2"/>
+  </g>
+  <text x="371" y="258" text-anchor="middle" font-size="14" font-weight="800" fill="#0f1b3d">PostFilter = 선점</text>
+  <text x="371" y="276" text-anchor="middle" font-size="11" fill="#5b6b8c">남은 노드 0개일 때만. 6편에서</text>
+
+  <!-- 바인딩 사이클 -->
+  <rect x="720" y="100" width="200" height="196" rx="16" fill="#e9fbf4" stroke="#4fd1a5" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="736" y="122" font-size="12" font-weight="700" fill="#1f9d72">바인딩 사이클 · 따로 돈다</text>
+  <g filter="url(#sh)">
+    <rect x="738" y="134" width="164" height="64" rx="12" fill="#fff" stroke="#4fd1a5" stroke-width="2"/>
+  </g>
+  <text x="820" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">묶기</text>
+  <text x="820" y="182" text-anchor="middle" font-size="11" fill="#5b6b8c">PreBind · Bind · PostBind</text>
+  <text x="820" y="230" text-anchor="middle" font-size="12" fill="#0f1b3d">nodeName 을 API 서버에 적음</text>
+  <text x="820" y="250" text-anchor="middle" font-size="12" fill="#0f1b3d">(볼륨 준비가 길어도</text>
+  <text x="820" y="268" text-anchor="middle" font-size="12" fill="#0f1b3d">다음 파드는 안 기다림)</text>
+
+  <!-- 아래: 같은 파드 4개 비교 -->
+  <g filter="url(#sh)">
+    <rect x="40" y="320" width="430" height="150" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="490" y="320" width="430" height="150" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <text x="255" y="350" text-anchor="middle" font-size="15" font-weight="800" fill="#0f1b3d">default-scheduler · LeastAllocated</text>
+  <text x="705" y="350" text-anchor="middle" font-size="15" font-weight="800" fill="#0f1b3d">packer · MostAllocated</text>
+
+  <g font-size="12" text-anchor="middle">
+    <rect x="70" y="368" width="170" height="84" rx="10" fill="#f6f9ff" stroke="#9db6ee"/>
+    <rect x="270" y="368" width="170" height="84" rx="10" fill="#f6f9ff" stroke="#9db6ee"/>
+    <text x="155" y="386" fill="#326ce5">worker</text>
+    <text x="355" y="386" fill="#326ce5">worker2</text>
+    <rect x="84" y="396" width="66" height="40" rx="8" fill="#4fd1a5"/>
+    <rect x="160" y="396" width="66" height="40" rx="8" fill="#4fd1a5"/>
+    <rect x="284" y="396" width="66" height="40" rx="8" fill="#4fd1a5"/>
+    <rect x="360" y="396" width="66" height="40" rx="8" fill="#4fd1a5"/>
+    <text x="117" y="421" fill="#0f1b3d">파드</text><text x="193" y="421" fill="#0f1b3d">파드</text>
+    <text x="317" y="421" fill="#0f1b3d">파드</text><text x="393" y="421" fill="#0f1b3d">파드</text>
+
+    <rect x="520" y="368" width="170" height="84" rx="10" fill="#f6f9ff" stroke="#9db6ee"/>
+    <rect x="720" y="368" width="170" height="84" rx="10" fill="#f6f9ff" stroke="#9db6ee"/>
+    <text x="605" y="386" fill="#326ce5">worker</text>
+    <text x="805" y="386" fill="#326ce5">worker2</text>
+    <text x="605" y="421" fill="#5b6b8c">(비어 있음)</text>
+    <rect x="728" y="396" width="36" height="40" rx="8" fill="#326ce5"/>
+    <rect x="768" y="396" width="36" height="40" rx="8" fill="#326ce5"/>
+    <rect x="808" y="396" width="36" height="40" rx="8" fill="#326ce5"/>
+    <rect x="848" y="396" width="36" height="40" rx="8" fill="#326ce5"/>
+  </g>
+  <text x="255" y="462" text-anchor="middle" font-size="11" fill="#5b6b8c">빈 노드에 점수를 더 준다 → 고르게 퍼짐</text>
+  <text x="705" y="462" text-anchor="middle" font-size="11" fill="#5b6b8c">찬 노드에 점수를 더 준다 → 한 노드에 몰림</text>
+</svg>
