@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+<rect width="960" height="600" rx="20" fill="#f6f9ff"/>
+<text x="480" y="44" text-anchor="middle" font-size="24" font-weight="800" fill="#0f1b3d">스트림 4개로 복사와 계산 겹치기: 실측 시간표</text>
+<text x="480" y="70" text-anchor="middle" font-size="14" fill="#5b6b8c">256 MiB 를 4조각으로. 막대 안 숫자 = 스트림(조각) 번호. 끝난 시각은 이벤트로 잰 값, 시작은 앞 일이 끝난 때로 그림</text>
+<rect x="250" y="86" width="18" height="14" rx="3" fill="#326ce5"/><text x="274" y="98" font-size="13" fill="#0f1b3d">복사 CPU→GPU</text>
+<rect x="410" y="86" width="18" height="14" rx="3" fill="#4fd1a5"/><text x="434" y="98" font-size="13" fill="#0f1b3d">계산(커널)</text>
+<rect x="570" y="86" width="18" height="14" rx="3" fill="#f39c4a"/><text x="594" y="98" font-size="13" fill="#0f1b3d">복사 GPU→CPU</text>
+<text x="40" y="140" font-size="16" font-weight="700" fill="#0f1b3d">RTX 5080 (복사 엔진 1개) · 스트림별로 넣기 ③</text>
+<text x="695.5384615384614" y="196.0" font-size="14" font-weight="700" fill="#326ce5">18.4 ms</text>
+<text x="170" y="172" text-anchor="end" font-size="13" fill="#5b6b8c">복사 엔진</text>
+<rect x="180" y="152" width="720" height="28" fill="#fff" stroke="#e3ebff"/>
+<rect x="180.0" y="155" width="36.0" height="22" rx="3" fill="#326ce5" stroke="#fff"/>
+<text x="198.0" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0</text>
+<rect x="257.5" y="155" width="52.6" height="22" rx="3" fill="#f39c4a" stroke="#fff"/>
+<text x="283.8" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0</text>
+<rect x="310.2" y="155" width="36.0" height="22" rx="3" fill="#326ce5" stroke="#fff"/>
+<text x="328.2" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+<rect x="382.2" y="155" width="52.6" height="22" rx="3" fill="#f39c4a" stroke="#fff"/>
+<text x="408.5" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+<rect x="434.8" y="155" width="36.0" height="22" rx="3" fill="#326ce5" stroke="#fff"/>
+<text x="452.8" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+<rect x="509.5" y="155" width="55.4" height="22" rx="3" fill="#f39c4a" stroke="#fff"/>
+<text x="537.2" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+<rect x="564.9" y="155" width="36.0" height="22" rx="3" fill="#326ce5" stroke="#fff"/>
+<text x="582.9" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+<rect x="639.7" y="155" width="49.8" height="22" rx="3" fill="#f39c4a" stroke="#fff"/>
+<text x="664.6" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+<text x="170" y="206" text-anchor="end" font-size="13" fill="#5b6b8c">계산</text>
+<rect x="180" y="186" width="720" height="28" fill="#fff" stroke="#e3ebff"/>
+<rect x="216.0" y="189" width="41.5" height="22" rx="3" fill="#4fd1a5" stroke="#fff"/>
+<text x="236.8" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0</text>
+<rect x="346.2" y="189" width="36.0" height="22" rx="3" fill="#4fd1a5" stroke="#fff"/>
+<text x="364.2" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+<rect x="470.8" y="189" width="38.8" height="22" rx="3" fill="#4fd1a5" stroke="#fff"/>
+<text x="490.2" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+<rect x="600.9" y="189" width="38.8" height="22" rx="3" fill="#4fd1a5" stroke="#fff"/>
+<text x="620.3" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+<line x1="689.5" y1="148" x2="689.5" y2="220" stroke="#326ce5" stroke-dasharray="4 3"/>
+<text x="180" y="236" font-size="12" fill="#5b6b8c">0번 GPU→CPU 복사가 1번 CPU→GPU 복사보다 먼저 줄에 서 있어서, 하나도 안 겹친다(스트림 1개와 같은 시간)</text>
+<text x="40" y="276" font-size="16" font-weight="700" fill="#0f1b3d">RTX 5080 (복사 엔진 1개) · 단계별로 넣기 ⑥</text>
+<text x="540.4615384615385" y="332.0" font-size="14" font-weight="700" fill="#326ce5">12.8 ms</text>
+<text x="170" y="308" text-anchor="end" font-size="13" fill="#5b6b8c">복사 엔진</text>
+<rect x="180" y="288" width="720" height="28" fill="#fff" stroke="#e3ebff"/>
+<rect x="180.0" y="291" width="36.0" height="22" rx="3" fill="#326ce5" stroke="#fff"/>
+<text x="198.0" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0</text>
+<rect x="216.0" y="291" width="36.0" height="22" rx="3" fill="#326ce5" stroke="#fff"/>
+<text x="234.0" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+<rect x="252.0" y="291" width="41.5" height="22" rx="3" fill="#326ce5" stroke="#fff"/>
+<text x="272.8" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+<rect x="293.5" y="291" width="36.0" height="22" rx="3" fill="#326ce5" stroke="#fff"/>
+<text x="311.5" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+<rect x="329.5" y="291" width="49.8" height="22" rx="3" fill="#f39c4a" stroke="#fff"/>
+<text x="354.5" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0</text>
+<rect x="379.4" y="291" width="49.8" height="22" rx="3" fill="#f39c4a" stroke="#fff"/>
+<text x="404.3" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+<rect x="429.2" y="291" width="52.6" height="22" rx="3" fill="#f39c4a" stroke="#fff"/>
+<text x="455.5" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+<rect x="481.8" y="291" width="52.6" height="22" rx="3" fill="#f39c4a" stroke="#fff"/>
+<text x="508.2" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+<text x="170" y="342" text-anchor="end" font-size="13" fill="#5b6b8c">계산</text>
+<rect x="180" y="322" width="720" height="28" fill="#fff" stroke="#e3ebff"/>
+<rect x="216.0" y="325" width="38.8" height="22" rx="3" fill="#4fd1a5" stroke="#fff"/>
+<text x="235.4" y="341" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0</text>
+<rect x="254.8" y="325" width="44.3" height="22" rx="3" fill="#4fd1a5" stroke="#fff"/>
+<text x="276.9" y="341" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+<rect x="299.1" y="325" width="36.0" height="22" rx="3" fill="#4fd1a5" stroke="#fff"/>
+<text x="317.1" y="341" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+<rect x="335.1" y="325" width="38.8" height="22" rx="3" fill="#4fd1a5" stroke="#fff"/>
+<text x="354.5" y="341" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+<line x1="534.5" y1="284" x2="534.5" y2="356" stroke="#326ce5" stroke-dasharray="4 3"/>
+<text x="180" y="372" font-size="12" fill="#5b6b8c">복사를 먼저 다 넣으니 계산이 복사 뒤에 숨는다. 남는 시간 = 복사 엔진 하나가 두 방향을 다 하는 시간</text>
+<text x="40" y="412" font-size="16" font-weight="700" fill="#0f1b3d">A30 (복사 엔진 3개) · 스트림별로 넣기 ③</text>
+<text x="856.1538461538462" y="485.0" font-size="14" font-weight="700" fill="#326ce5">24.2 ms</text>
+<text x="170" y="444" text-anchor="end" font-size="13" fill="#5b6b8c">복사 CPU→GPU</text>
+<rect x="180" y="424" width="720" height="28" fill="#fff" stroke="#e3ebff"/>
+<rect x="180.0" y="427" width="74.8" height="22" rx="3" fill="#326ce5" stroke="#fff"/>
+<text x="217.4" y="443" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0</text>
+<rect x="254.8" y="427" width="74.8" height="22" rx="3" fill="#326ce5" stroke="#fff"/>
+<text x="292.2" y="443" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+<rect x="329.5" y="427" width="141.2" height="22" rx="3" fill="#326ce5" stroke="#fff"/>
+<text x="400.2" y="443" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+<rect x="470.8" y="427" width="141.2" height="22" rx="3" fill="#326ce5" stroke="#fff"/>
+<text x="541.4" y="443" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+<text x="170" y="478" text-anchor="end" font-size="13" fill="#5b6b8c">계산</text>
+<rect x="180" y="458" width="720" height="28" fill="#fff" stroke="#e3ebff"/>
+<rect x="254.8" y="461" width="72.0" height="22" rx="3" fill="#4fd1a5" stroke="#fff"/>
+<text x="290.8" y="477" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0</text>
+<rect x="329.5" y="461" width="72.0" height="22" rx="3" fill="#4fd1a5" stroke="#fff"/>
+<text x="365.5" y="477" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+<rect x="470.8" y="461" width="74.8" height="22" rx="3" fill="#4fd1a5" stroke="#fff"/>
+<text x="508.2" y="477" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+<rect x="612.0" y="461" width="74.8" height="22" rx="3" fill="#4fd1a5" stroke="#fff"/>
+<text x="649.4" y="477" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+<text x="170" y="512" text-anchor="end" font-size="13" fill="#5b6b8c">복사 GPU→CPU</text>
+<rect x="180" y="492" width="720" height="28" fill="#fff" stroke="#e3ebff"/>
+<rect x="326.8" y="495" width="160.6" height="22" rx="3" fill="#f39c4a" stroke="#fff"/>
+<text x="407.1" y="511" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0</text>
+<rect x="487.4" y="495" width="144.0" height="22" rx="3" fill="#f39c4a" stroke="#fff"/>
+<text x="559.4" y="511" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+<rect x="631.4" y="495" width="110.8" height="22" rx="3" fill="#f39c4a" stroke="#fff"/>
+<text x="686.8" y="511" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+<rect x="742.2" y="495" width="108.0" height="22" rx="3" fill="#f39c4a" stroke="#fff"/>
+<text x="796.2" y="511" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+<line x1="850.2" y1="420" x2="850.2" y2="526" stroke="#326ce5" stroke-dasharray="4 3"/>
+<text x="180" y="542" font-size="12" fill="#5b6b8c">방향마다 엔진이 따로라 넣는 순서와 상관없이 셋이 겹친다. 스트림 1개면 36 ms</text>
+<line x1="180" y1="560" x2="900" y2="560" stroke="#9fb3d9"/>
+<line x1="180.0" y1="560" x2="180.0" y2="565" stroke="#9fb3d9"/><text x="180.0" y="580" text-anchor="middle" font-size="12" fill="#5b6b8c">0 ms</text>
+<line x1="290.8" y1="560" x2="290.8" y2="565" stroke="#9fb3d9"/><text x="290.8" y="580" text-anchor="middle" font-size="12" fill="#5b6b8c">4 ms</text>
+<line x1="401.5" y1="560" x2="401.5" y2="565" stroke="#9fb3d9"/><text x="401.5" y="580" text-anchor="middle" font-size="12" fill="#5b6b8c">8 ms</text>
+<line x1="512.3" y1="560" x2="512.3" y2="565" stroke="#9fb3d9"/><text x="512.3" y="580" text-anchor="middle" font-size="12" fill="#5b6b8c">12 ms</text>
+<line x1="623.1" y1="560" x2="623.1" y2="565" stroke="#9fb3d9"/><text x="623.1" y="580" text-anchor="middle" font-size="12" fill="#5b6b8c">16 ms</text>
+<line x1="733.8" y1="560" x2="733.8" y2="565" stroke="#9fb3d9"/><text x="733.8" y="580" text-anchor="middle" font-size="12" fill="#5b6b8c">20 ms</text>
+<line x1="844.6" y1="560" x2="844.6" y2="565" stroke="#9fb3d9"/><text x="844.6" y="580" text-anchor="middle" font-size="12" fill="#5b6b8c">24 ms</text>
+</svg>
