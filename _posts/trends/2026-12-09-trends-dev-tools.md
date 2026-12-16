@@ -3,6 +3,7 @@ title: "개발 도구 · 환경 최신 동향 — 2026.12.09"
 date: 2026-12-09 17:32:00 +0900
 categories: [최신 동향, 개발 도구]
 trend: true
+permalink: /posts/2026-12-09-trends-dev-tools/
 tags: [최신 동향, vllm, llm-serving, cuda, health-check, readiness-probe]
 ---
 

@@ -3,6 +3,7 @@ title: "쿠버네티스 최신 동향 — 2026.12.15"
 date: 2026-12-15 08:00:00 +0900
 categories: [최신 동향, K8s]
 trend: true
+permalink: /posts/2026-12-15-trends-kubernetes/
 tags: [최신 동향, kubernetes, gateway-api, ingress, nginx, inference]
 ---
 

@@ -3,6 +3,7 @@ title: "리눅스 커널 최신 동향 — 2026.12.17"
 date: 2026-12-17 08:05:00 +0900
 categories: [최신 동향, 커널]
 trend: true
+permalink: /posts/2026-12-17-trends-linux-kernel/
 tags: [최신 동향, linux, kernel, realtime, xenomai, preempt-rt, interrupt, latency]
 ---
 

@@ -3,6 +3,7 @@ title: "쿠버네티스 최신 동향 — 2026.12.09"
 date: 2026-12-09 17:30:00 +0900
 categories: [최신 동향, K8s]
 trend: true
+permalink: /posts/2026-12-09-trends-kubernetes/
 tags: [최신 동향, kubernetes, kueue, karpenter, capacitybuffer, gpu, batch, autoscaling]
 ---
 

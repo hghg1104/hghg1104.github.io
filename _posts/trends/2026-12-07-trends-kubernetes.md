@@ -3,6 +3,7 @@ title: "쿠버네티스 최신 동향 — 2026.12.07"
 date: 2026-12-07 14:30:00 +0900
 categories: [최신 동향, K8s]
 trend: true
+permalink: /posts/2026-12-07-trends-kubernetes/
 tags: [최신 동향, kubernetes, psi, v1.38, cri-o, k3s, kueue]
 ---
 
