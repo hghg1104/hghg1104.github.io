@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fb3d9"/></marker></defs>
+<rect width="960" height="540" rx="20" fill="#f6f9ff"/>
+<text x="480" y="46" text-anchor="middle" font-size="25" font-weight="800" fill="#0f1b3d">엣지에서 AI 를 돌리는 세 갈래</text>
+<text x="480" y="74" text-anchor="middle" font-size="14" font-weight="400" fill="#5b6b8c">줄이고, 맞는 칩에 올리고, 그래도 안 되면 맡긴다</text>
+<rect x="40" y="98" width="280" height="154" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+<circle cx="76" cy="132" r="17" fill="#326ce5"/>
+<text x="76" y="138" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">1</text>
+<text x="104" y="139" text-anchor="start" font-size="18" font-weight="800" fill="#0f1b3d">모델을 줄인다</text>
+<text x="68" y="174" text-anchor="start" font-size="14" font-weight="400" fill="#5b6b8c">작은 모델 고르기</text>
+<text x="68" y="200" text-anchor="start" font-size="14" font-weight="400" fill="#5b6b8c">양자화 FP32 → INT8</text>
+<text x="68" y="226" text-anchor="start" font-size="14" font-weight="400" fill="#5b6b8c">증류 · 가지치기</text>
+<rect x="340" y="98" width="280" height="154" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+<circle cx="376" cy="132" r="17" fill="#326ce5"/>
+<text x="376" y="138" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">2</text>
+<text x="404" y="139" text-anchor="start" font-size="18" font-weight="800" fill="#0f1b3d">맞는 칩에서 돌린다</text>
+<text x="368" y="174" text-anchor="start" font-size="14" font-weight="400" fill="#5b6b8c">CPU · GPU · NPU</text>
+<text x="368" y="200" text-anchor="start" font-size="14" font-weight="400" fill="#5b6b8c">모델이 통째로 올라가나</text>
+<text x="368" y="226" text-anchor="start" font-size="14" font-weight="400" fill="#5b6b8c">런타임: ONNX · TensorRT</text>
+<rect x="640" y="98" width="280" height="154" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+<circle cx="676" cy="132" r="17" fill="#326ce5"/>
+<text x="676" y="138" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">3</text>
+<text x="704" y="139" text-anchor="start" font-size="18" font-weight="800" fill="#0f1b3d">나눠 맡긴다</text>
+<text x="668" y="174" text-anchor="start" font-size="14" font-weight="400" fill="#5b6b8c">옆 서버에 오프로딩</text>
+<text x="668" y="200" text-anchor="start" font-size="14" font-weight="400" fill="#5b6b8c">보내는 시간이 대부분</text>
+<text x="668" y="226" text-anchor="start" font-size="14" font-weight="400" fill="#5b6b8c">끊길 때 대비책 필수</text>
+<text x="40" y="292" text-anchor="start" font-size="16" font-weight="800" fill="#0f1b3d">직접 잰 결과: 같은 모델, FP32 와 INT8 (CPU 스레드 1개)</text>
+<text x="150" y="322" text-anchor="start" font-size="13" font-weight="700" fill="#5b6b8c">크기(MB)</text>
+<text x="580" y="322" text-anchor="start" font-size="13" font-weight="700" fill="#5b6b8c">한 장에 걸린 시간(ms)</text>
+<text x="140" y="352" text-anchor="end" font-size="13" font-weight="700" fill="#0f1b3d">ResNet FP32</text>
+<rect x="150" y="336" width="250" height="22" rx="5" fill="#9fb3d9"/>
+<text x="408.0" y="352" text-anchor="start" font-size="13" font-weight="700" fill="#0f1b3d">102.6</text>
+<text x="570" y="352" text-anchor="end" font-size="13" font-weight="700" fill="#0f1b3d"></text>
+<rect x="580" y="336" width="270" height="22" rx="5" fill="#9fb3d9"/>
+<text x="858.0" y="352" text-anchor="start" font-size="13" font-weight="700" fill="#0f1b3d">52.86</text>
+<text x="140" y="386" text-anchor="end" font-size="13" font-weight="700" fill="#0f1b3d">ResNet INT8</text>
+<rect x="150" y="370" width="63" height="22" rx="5" fill="#4fd1a5"/>
+<text x="220.86549707602342" y="386" text-anchor="start" font-size="13" font-weight="700" fill="#0f1b3d">25.8</text>
+<text x="570" y="386" text-anchor="end" font-size="13" font-weight="700" fill="#0f1b3d"></text>
+<rect x="580" y="370" width="79" height="22" rx="5" fill="#4fd1a5"/>
+<text x="667.1203178206583" y="386" text-anchor="start" font-size="13" font-weight="700" fill="#0f1b3d">15.49</text>
+<text x="140" y="432" text-anchor="end" font-size="13" font-weight="700" fill="#0f1b3d">MobileNet FP32</text>
+<rect x="150" y="416" width="34" height="22" rx="5" fill="#9fb3d9"/>
+<text x="192.1130604288499" y="432" text-anchor="start" font-size="13" font-weight="700" fill="#0f1b3d">14.0</text>
+<text x="570" y="432" text-anchor="end" font-size="13" font-weight="700" fill="#0f1b3d"></text>
+<rect x="580" y="416" width="26" height="22" rx="5" fill="#9fb3d9"/>
+<text x="613.8967082860386" y="432" text-anchor="start" font-size="13" font-weight="700" fill="#0f1b3d">5.07</text>
+<text x="140" y="466" text-anchor="end" font-size="13" font-weight="700" fill="#0f1b3d">MobileNet INT8</text>
+<rect x="150" y="450" width="9" height="22" rx="5" fill="#4fd1a5"/>
+<text x="167.01559454191033" y="466" text-anchor="start" font-size="13" font-weight="700" fill="#0f1b3d">3.7</text>
+<text x="570" y="466" text-anchor="end" font-size="13" font-weight="700" fill="#0f1b3d"></text>
+<rect x="580" y="450" width="11" height="22" rx="5" fill="#4fd1a5"/>
+<text x="599.4926220204313" y="466" text-anchor="start" font-size="13" font-weight="700" fill="#0f1b3d">2.25</text>
+<line x1="750" y1="328" x2="750" y2="490" stroke="#f39c4a" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="750" y="510" text-anchor="middle" font-size="13" font-weight="700" fill="#b8641a">30 fps 마감 33 ms</text>
+</svg>

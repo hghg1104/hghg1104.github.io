@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fb3d9"/></marker></defs>
+<rect width="960" height="540" rx="20" fill="#f6f9ff"/>
+<text x="480" y="46" text-anchor="middle" font-size="25" font-weight="800" fill="#0f1b3d">같은 일, 같은 CPU 80%, 다른 순서</text>
+<text x="480" y="74" text-anchor="middle" font-size="14" font-weight="400" fill="#5b6b8c">A = 10 ms 마다 3 ms,  B = 40 ms 마다 20 ms,  코어 하나</text>
+<rect x="40" y="96" width="880" height="196" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+<text x="64" y="128" text-anchor="start" font-size="17" font-weight="800" fill="#0f1b3d">주기가 짧은 A 를 높게</text>
+<text x="896" y="128" text-anchor="end" font-size="16" font-weight="800" fill="#1a9c70">마감 놓침 0 / 1000</text>
+<line x1="120" y1="148" x2="120" y2="248" stroke="#dbe5fb" stroke-width="1.5"/>
+<text x="120" y="268" text-anchor="middle" font-size="12" font-weight="400" fill="#5b6b8c">0 ms</text>
+<line x1="315" y1="148" x2="315" y2="248" stroke="#dbe5fb" stroke-width="1.5"/>
+<text x="315" y="268" text-anchor="middle" font-size="12" font-weight="400" fill="#5b6b8c">10 ms</text>
+<line x1="510" y1="148" x2="510" y2="248" stroke="#dbe5fb" stroke-width="1.5"/>
+<text x="510" y="268" text-anchor="middle" font-size="12" font-weight="400" fill="#5b6b8c">20 ms</text>
+<line x1="705" y1="148" x2="705" y2="248" stroke="#dbe5fb" stroke-width="1.5"/>
+<text x="705" y="268" text-anchor="middle" font-size="12" font-weight="400" fill="#5b6b8c">30 ms</text>
+<line x1="900" y1="148" x2="900" y2="248" stroke="#dbe5fb" stroke-width="1.5"/>
+<text x="900" y="268" text-anchor="middle" font-size="12" font-weight="400" fill="#5b6b8c">40 ms</text>
+<text x="90" y="176" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">A</text>
+<text x="90" y="226" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">B</text>
+<rect x="120.0" y="156" width="58.5" height="30" rx="5" fill="#4fd1a5"/>
+<rect x="178.5" y="206" width="136.5" height="30" rx="5" fill="#4a86f0"/>
+<rect x="315.0" y="156" width="58.5" height="30" rx="5" fill="#4fd1a5"/>
+<rect x="373.5" y="206" width="136.5" height="30" rx="5" fill="#4a86f0"/>
+<rect x="510.0" y="156" width="58.5" height="30" rx="5" fill="#4fd1a5"/>
+<rect x="568.5" y="206" width="117.0" height="30" rx="5" fill="#4a86f0"/>
+<rect x="705.0" y="156" width="58.5" height="30" rx="5" fill="#4fd1a5"/>
+<rect x="40" y="304" width="880" height="196" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+<text x="64" y="336" text-anchor="start" font-size="17" font-weight="800" fill="#0f1b3d">거꾸로 B 를 높게</text>
+<text x="896" y="336" text-anchor="end" font-size="16" font-weight="800" fill="#d64545">A 마감 놓침 500 / 1000</text>
+<line x1="120" y1="356" x2="120" y2="456" stroke="#dbe5fb" stroke-width="1.5"/>
+<text x="120" y="476" text-anchor="middle" font-size="12" font-weight="400" fill="#5b6b8c">0 ms</text>
+<line x1="315" y1="356" x2="315" y2="456" stroke="#dbe5fb" stroke-width="1.5"/>
+<text x="315" y="476" text-anchor="middle" font-size="12" font-weight="400" fill="#5b6b8c">10 ms</text>
+<line x1="510" y1="356" x2="510" y2="456" stroke="#dbe5fb" stroke-width="1.5"/>
+<text x="510" y="476" text-anchor="middle" font-size="12" font-weight="400" fill="#5b6b8c">20 ms</text>
+<line x1="705" y1="356" x2="705" y2="456" stroke="#dbe5fb" stroke-width="1.5"/>
+<text x="705" y="476" text-anchor="middle" font-size="12" font-weight="400" fill="#5b6b8c">30 ms</text>
+<line x1="900" y1="356" x2="900" y2="456" stroke="#dbe5fb" stroke-width="1.5"/>
+<text x="900" y="476" text-anchor="middle" font-size="12" font-weight="400" fill="#5b6b8c">40 ms</text>
+<text x="90" y="384" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">A</text>
+<text x="90" y="434" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">B</text>
+<rect x="120.0" y="414" width="390.0" height="30" rx="5" fill="#4a86f0"/>
+<rect x="510.0" y="364" width="58.5" height="30" rx="5" fill="#f28b82"/>
+<rect x="570.5" y="364" width="56.5" height="30" rx="5" fill="#f28b82"/>
+<rect x="629.0" y="364" width="56.5" height="30" rx="5" fill="#4fd1a5"/>
+<rect x="705.0" y="364" width="58.5" height="30" rx="5" fill="#4fd1a5"/>
+<text x="315" y="384" text-anchor="middle" font-size="12" font-weight="700" fill="#d64545">A 는 기다리는 중: 두 번을 놓친다</text>
+<text x="480" y="524" text-anchor="middle" font-size="13" font-weight="400" fill="#5b6b8c">빨강 = 마감을 넘겨 끝난 A</text>
+</svg>
