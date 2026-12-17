@@ -108,8 +108,69 @@ kubectl annotate node my-edge-node node.openyurt.io/autonomy-duration="24h"
 | `edge-a` | 엣지 노드. K3s 에이전트(일반 kubelet) |
 | `edge-b` | 엣지 노드. KubeEdge 의 EdgeCore |
 
-**준비물**: x86 리눅스와 [Docker](https://docs.docker.com/engine/install/), 빈 메모리 4GB 정도. `docker` 가 권한 오류를 내면 앞에 `sudo` 를 붙인다. `--privileged` 컨테이너를 쓰므로 **남들과 같이 쓰는 서버가 아니라 내 장비**에서 한다.
+**준비물**: x86 리눅스와 Docker(설치는 바로 아래 6-0), 빈 메모리 4GB 정도. `--privileged` 컨테이너를 쓰므로 **남들과 같이 쓰는 서버가 아니라 내 장비**에서 한다.
 원래 쓰던 클러스터나 `~/.kube/config` 는 건드리지 않는다.
+
+### 6-0. Docker 준비하기
+
+먼저 지금 있는 `docker` 가 진짜 Docker 인지 본다.
+
+```bash
+docker --version
+```
+
+- `Docker version ...` 이 나오면 6-1 로 넘어간다
+- `command not found` 면 아래대로 설치한다
+- `Emulate Docker CLI using podman` 이나 `podman version ...` 이 나오면 이름만 `docker` 인 **podman** 이다. 이 실습은 podman 으로 안 된다. 짧은 이미지 이름을 못 찾고(`short-name ... did not resolve`), 이름을 다 적어 줘도 일반 사용자 podman 에서는 K3s 가 `failed to find cpuset cgroup (v2)` 를 내며 죽었다. 역시 아래대로 설치한다
+
+우분투(WSL 의 우분투 포함) 기준이고, [공식 설치 문서](https://docs.docker.com/engine/install/ubuntu/)의 순서를 따른다.
+
+```bash
+# 1. 겹치는 패키지 지우기. podman 자체는 그대로 남는다
+sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc docker-buildx podman-docker containerd runc 2>/dev/null | cut -f1)
+
+# 2. Docker 저장소 등록
+sudo apt update
+sudo apt install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+# 3. 설치
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+# 4. sudo 없이 쓰기
+sudo usermod -aG docker $USER
+newgrp docker
+```
+
+1번이 지울 목록을 보여 주며 물으면 읽어 보고 `y` 를 누른다. 지울 것이 없으면 그냥 넘어간다.
+
+```bash
+docker run --rm hello-world
+```
+
+`Hello from Docker!` 가 나오면 맞다. 권한 오류가 나면 터미널을 닫았다 다시 연다. WSL 에서 `Cannot connect to the Docker daemon` 이 나오면 `/etc/wsl.conf` 에 `[boot]` 와 `systemd=true` 가 있는지 보고, PowerShell 에서 `wsl --shutdown` 한 뒤 다시 연다.
+
+> 이 PC 에 [기초 1편]({% post_url 2026-11-27-k8s-basics-what-is-kubernetes %})의 K3s 가 깔려 있다면 **3번 설치 전에** 아래를 먼저 한다. Docker 가 켜지면서 남의 패킷 전달을 막는(FORWARD DROP) 일이 있는데, 그러면 K3s 파드끼리 통신이 끊길 수 있다. `/etc/docker/daemon.json` 이 이미 있으면 덮어쓰지 말고 그 안에 한 줄만 더한다.
+>
+> ```bash
+> sudo mkdir -p /etc/docker
+> echo '{ "ip-forward-no-drop": true }' | sudo tee /etc/docker/daemon.json
+> ```
+{: .prompt-warning }
+
+> `docker` 그룹에 들어간 사용자는 사실상 root 와 같은 권한을 갖는다. 내 PC 가 아니면 그룹에 넣지 말고 `sudo docker` 로 쓴다.
+{: .prompt-info }
 
 ### 6-1. 중앙 만들기
 

@@ -102,7 +102,7 @@ ONNX 가 공개해 둔 [모델 모음](https://github.com/onnx/models)에는 같
 
 ### 4-1. 준비
 
-[Docker](https://docs.docker.com/engine/install/) 가 있는 리눅스 · WSL 기준이다. 모두 합쳐 150MB 쯤 받는다.
+Docker 가 있는 리눅스 · WSL 기준이다. 없으면 [4편의 6-0]({% post_url 2026-12-17-edge-basics-kubernetes-distros %}#6-0-docker-준비하기)대로 먼저 설치한다. 모두 합쳐 150MB 쯤 받는다.
 
 ```bash
 mkdir -p ~/edge-ai && cd ~/edge-ai
