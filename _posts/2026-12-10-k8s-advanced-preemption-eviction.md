@@ -617,6 +617,6 @@ kubectl config use-context default     # K3s 로 돌아가기
 - `evictionHard` 는 하나만 적어도 나머지 기본값이 사라진다. 바꿀 때는 전부 적는다
 - 결국 기초 8편의 결론과 같다. **requests 를 실제 사용량만큼 적은 파드는 퇴출 대상에서 가장 뒤**다
 
-다음 7편에서는 [기초 6편]({% post_url 2026-11-30-k8s-basics-network %})의 네트워크를 한 겹 더 들어간다. 파드 IP 가 노드 사이를 어떻게 건너는지(CNI · VXLAN), 서비스 IP 가 iptables · IPVS 에서 어떻게 바뀌는지 본다.
+다음 [7편]({% post_url 2026-12-21-k8s-advanced-network %})에서는 [기초 6편]({% post_url 2026-11-30-k8s-basics-network %})의 네트워크를 한 겹 더 들어간다. 파드 IP 가 노드 사이를 어떻게 건너는지(CNI · VXLAN), 서비스 IP 가 iptables · IPVS 에서 어떻게 바뀌는지 본다.
 
 {% include series.html %}

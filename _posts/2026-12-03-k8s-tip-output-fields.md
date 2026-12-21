@@ -726,6 +726,6 @@ namespace "lab" deleted
 
 외워 둘 것은 두 가지다. **표의 STATUS 는 phase 가 아니다**(고장 난 파드는 Ready 로 찾는다). **경로 오타는 오류 없이 빈칸**이다.
 
-다음 팁에서는 파드가 안 뜰 때 무엇부터 보는지(get · describe · events · logs --previous) 순서를 잡아 본다.
+다음 [팁 4편]({% post_url 2026-12-21-k8s-tip-debug-order %})에서는 파드가 안 뜰 때 무엇부터 보는지(get · describe · events · logs --previous) 순서를 잡아 본다.
 
 {% include series.html %}

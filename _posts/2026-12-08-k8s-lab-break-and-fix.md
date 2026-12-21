@@ -846,6 +846,6 @@ rm -f pull.yaml big.yaml crash.yaml oom.yaml ready.yaml
 2. **RESTARTS 를 본다.** 0 이면 컨테이너를 못 만들었거나(이미지 · 스케줄) 재시작할 일이 아닌 것(readiness)이고, 늘어나면 컨테이너는 뜨는데 **안에서 죽는** 것이다.
 3. **Running 이 곧 정상은 아니다.** READY 칸과 엔드포인트까지 봐야 손님을 받는지 안다.
 
-다음 실습 4편에서는 스테이트풀셋과 PVC 로 **파드를 지워도 데이터가 남는지** 확인한다.
+다음 실습 4편에서는 스테이트풀셋과 PVC 로 **파드를 지워도 데이터가 남는지** 확인한다. 이 글의 세 줄이 헛돌 때(파드가 아예 없음 · init · 컨테이너 여럿 · 안 지워짐)는 [팁 4편]({% post_url 2026-12-21-k8s-tip-debug-order %})에 있다.
 
 {% include series.html %}
