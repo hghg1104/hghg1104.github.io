@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".14"/>
+    </filter>
+  </defs>
+  <rect width="960" height="540" rx="20" fill="#f6f9ff"/>
+  <text x="480" y="46" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">IP 주소 = 동네 번호 + 집 번호</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#5b6b8c">/ 뒤 숫자는 "앞에서 몇 비트가 동네 번호인가". 각자 자기 마스크로 동네를 판단한다</text>
+
+  <!-- 위: 32비트 -->
+  <g filter="url(#sh)"><rect x="36" y="92" width="888" height="190" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="1.5"/></g>
+  <text x="56" y="122" font-size="16" font-weight="800" fill="#326ce5">192.168.10.130 은 32비트다</text>
+
+  <g font-size="15" font-weight="800" text-anchor="middle" fill="#0f1b3d">
+    <text x="190" y="152">192</text><text x="390" y="152">168</text><text x="590" y="152">10</text><text x="790" y="152">130</text>
+  </g>
+  <g font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">
+    <rect x="96"  y="162" width="188" height="30" rx="6" fill="#326ce5"/><text x="190" y="182" fill="#fff">11000000</text>
+    <rect x="296" y="162" width="188" height="30" rx="6" fill="#326ce5"/><text x="390" y="182" fill="#fff">10101000</text>
+    <rect x="496" y="162" width="188" height="30" rx="6" fill="#326ce5"/><text x="590" y="182" fill="#fff">00001010</text>
+    <rect x="696" y="162" width="188" height="30" rx="6" fill="#4fd1a5"/><text x="790" y="182" fill="#0f1b3d">10000010</text>
+  </g>
+  <!-- /24 경계 -->
+  <line x1="690" y1="152" x2="690" y2="232" stroke="#0f1b3d" stroke-width="2.5"/>
+  <text x="690" y="250" text-anchor="middle" font-size="13" font-weight="800" fill="#0f1b3d">/24 경계</text>
+  <!-- /25 경계 -->
+  <line x1="720" y1="196" x2="720" y2="262" stroke="#d68a00" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <text x="726" y="274" font-size="13" font-weight="800" fill="#d68a00">/25 경계 (1비트 더)</text>
+  <text x="100" y="222" font-size="13" fill="#3a4a6b">파랑 = 동네 번호(네트워크 부분) · 초록 = 집 번호(호스트 부분)</text>
+  <text x="100" y="244" font-size="13" fill="#3a4a6b">/24 면 동네 192.168.10.0, 집 254채 · /25 면 동네 192.168.10.128, 집 126채</text>
+
+  <!-- 아래: 마스크가 다를 때 -->
+  <g filter="url(#sh)"><rect x="36" y="300" width="888" height="200" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="1.5"/></g>
+  <text x="56" y="330" font-size="16" font-weight="800" fill="#326ce5">마스크가 서로 다르면: a 는 /24, b 는 /25</text>
+
+  <!-- 수직선 0~255 -->
+  <text x="96" y="364" font-size="12" fill="#5b6b8c">192.168.10.</text>
+  <line x1="176" y1="372" x2="876" y2="372" stroke="#9aa8c4" stroke-width="2"/>
+  <g font-size="12" fill="#5b6b8c" text-anchor="middle">
+    <text x="176" y="392">0</text><text x="526" y="392">128</text><text x="876" y="392">255</text>
+  </g>
+  <line x1="526" y1="366" x2="526" y2="378" stroke="#9aa8c4" stroke-width="2"/>
+
+  <!-- a 의 동네 -->
+  <rect x="176" y="402" width="700" height="24" rx="6" fill="#326ce5" opacity=".85"/>
+  <text x="190" y="419" font-size="13" font-weight="700" fill="#fff">a 가 생각하는 동네: .0 ~ .255 (/24)</text>
+  <!-- b 의 동네 -->
+  <rect x="526" y="434" width="350" height="24" rx="6" fill="#4fd1a5"/>
+  <text x="540" y="451" font-size="13" font-weight="700" fill="#0f1b3d">b 가 생각하는 동네: .128 ~ .255 (/25)</text>
+
+  <!-- 점 -->
+  <circle cx="178.7" cy="372" r="8" fill="#326ce5"/><text x="178" y="356" text-anchor="middle" font-size="13" font-weight="800" fill="#326ce5">a .1</text>
+  <circle cx="531.6" cy="372" r="8" fill="#1f8a63"/><text x="560" y="356" text-anchor="middle" font-size="13" font-weight="800" fill="#1f8a63">b .130</text>
+
+  <g font-size="13">
+    <text x="56" y="484" fill="#0f1b3d"><tspan font-weight="800">a → b</tspan>: ".130 은 내 동네" → ARP 로 묻는다 → <tspan fill="#d64545" font-weight="800">b 는 대답 안 함</tspan> (b 가 보기에 .1 은 동네 밖)</text>
+    <text x="620" y="484" fill="#0f1b3d"><tspan font-weight="800">b → a</tspan>: <tspan fill="#d64545" font-weight="800">Network is unreachable</tspan></text>
+  </g>
+
+  <text x="480" y="526" text-anchor="middle" font-size="13" fill="#5b6b8c">같은 스위치에 붙어 있어도, 한쪽 마스크가 틀리면 양쪽 다 못 쓴다</text>
+</svg>

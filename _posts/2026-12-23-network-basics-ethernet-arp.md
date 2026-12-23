@@ -421,7 +421,7 @@ exit
 - `Destination Host Unreachable` 이 자기 주소에서 오면 ARP 에 대답이 없는 것이다. `Network is unreachable` 이면 갈 길 자체가 없는 것이다.
 - 컨테이너 안에서 `ip netns` · `veth` · `bridge` 로 컴퓨터 여러 대를 흉내 낼 수 있다. 쿠버네티스 파드 네트워크가 바로 이 재료로 만들어진다.
 
-다음 2편에서는 이 편 끝에서 본 **"동네"** 를 정하는 IP 주소와 서브넷(`/24`)을 본다.
+다음 [2편]({% post_url 2026-12-23-network-basics-ip-subnet %})에서는 이 편 끝에서 본 **"동네"** 를 정하는 IP 주소와 서브넷(`/24`)을 본다.
 
 {% include series.html %}
 
