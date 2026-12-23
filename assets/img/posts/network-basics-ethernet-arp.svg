@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".14"/>
+    </filter>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f8a63"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d68a00"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" rx="20" fill="#f6f9ff"/>
+  <text x="480" y="46" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">같은 선 위의 컴퓨터: ARP 와 스위치</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#5b6b8c">a 가 c(192.168.10.3)에게 ping 할 때. 묻는 건 모두에게, 대답과 본 내용은 당사자에게만</text>
+
+  <!-- 스위치 -->
+  <g filter="url(#sh)">
+    <rect x="300" y="110" width="360" height="150" rx="16" fill="#fff" stroke="#326ce5" stroke-width="2.5"/>
+  </g>
+  <text x="480" y="140" text-anchor="middle" font-size="18" font-weight="800" fill="#326ce5">스위치 (리눅스 브리지 br0)</text>
+  <text x="480" y="162" text-anchor="middle" font-size="12" fill="#5b6b8c">MAC 표(fdb): 이 MAC 은 몇 번 구멍에 있다</text>
+  <rect x="340" y="174" width="280" height="72" rx="8" fill="#e8f0ff" stroke="#c9d8ff"/>
+  <g font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f1b3d">
+    <text x="356" y="196">2a:2f:..:ae:fc  →  br-a</text>
+    <text x="356" y="216">96:85:..:42:7f  →  br-c</text>
+    <text x="356" y="236" fill="#9aa8c4">(b 는 아직 말한 적 없음)</text>
+  </g>
+
+  <!-- 세 컴퓨터 -->
+  <g filter="url(#sh)" fill="#fff" stroke="#c9d8ff" stroke-width="1.5">
+    <rect x="60"  y="340" width="230" height="150" rx="14"/>
+    <rect x="365" y="340" width="230" height="150" rx="14"/>
+    <rect x="670" y="340" width="230" height="150" rx="14"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="175" y="372" font-size="18" font-weight="800" fill="#0f1b3d">a</text>
+    <text x="175" y="396" font-size="13" fill="#3a4a6b">192.168.10.1</text>
+    <text x="175" y="416" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5b6b8c">2a:2f:29:dd:ae:fc</text>
+    <text x="480" y="372" font-size="18" font-weight="800" fill="#0f1b3d">b</text>
+    <text x="480" y="396" font-size="13" fill="#3a4a6b">192.168.10.2</text>
+    <text x="480" y="416" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5b6b8c">aa:23:76:eb:42:49</text>
+    <text x="785" y="372" font-size="18" font-weight="800" fill="#0f1b3d">c</text>
+    <text x="785" y="396" font-size="13" fill="#3a4a6b">192.168.10.3</text>
+    <text x="785" y="416" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5b6b8c">96:85:20:88:42:7f</text>
+  </g>
+  <g text-anchor="middle" font-size="12">
+    <text x="175" y="446" fill="#3a4a6b">ARP 표: .3 = 96:85:..</text>
+    <text x="480" y="446" fill="#d68a00" font-weight="700">ARP 물음만 봤다</text>
+    <text x="480" y="466" fill="#3a4a6b">ping 은 못 봤다</text>
+    <text x="785" y="446" fill="#1f8a63" font-weight="700">물음 · 대답 · ping 다 봤다</text>
+  </g>
+
+  <!-- 선 -->
+  <line x1="175" y1="340" x2="360" y2="260" stroke="#9aa8c4" stroke-width="3"/>
+  <line x1="480" y1="340" x2="480" y2="260" stroke="#9aa8c4" stroke-width="3"/>
+  <line x1="785" y1="340" x2="600" y2="260" stroke="#9aa8c4" stroke-width="3"/>
+  <g font-size="11" fill="#5b6b8c" text-anchor="middle">
+    <text x="282" y="322">br-a</text><text x="498" y="304">br-b</text><text x="680" y="322">br-c</text>
+  </g>
+
+  <!-- 화살표 설명 -->
+  <g filter="url(#sh)">
+    <rect x="36" y="96" width="236" height="200" rx="12" fill="#fff" stroke="#c9d8ff"/>
+    <rect x="688" y="96" width="236" height="200" rx="12" fill="#fff" stroke="#c9d8ff"/>
+  </g>
+  <g font-size="13">
+    <line x1="52" y1="124" x2="92" y2="124" stroke="#d68a00" stroke-width="3" marker-end="url(#ao)"/>
+    <text x="100" y="128" font-weight="800" fill="#0f1b3d">① ARP 물음</text>
+    <text x="52" y="150" fill="#3a4a6b">"192.168.10.3 누구야?"</text>
+    <text x="52" y="170" fill="#3a4a6b">받는 MAC = ff:ff:ff:ff:ff:ff</text>
+    <text x="52" y="190" fill="#3a4a6b">→ 스위치가 모두에게 뿌림</text>
+    <line x1="52" y1="222" x2="92" y2="222" stroke="#1f8a63" stroke-width="3" marker-end="url(#ag)"/>
+    <text x="100" y="226" font-weight="800" fill="#0f1b3d">② ARP 대답</text>
+    <text x="52" y="248" fill="#3a4a6b">"나야, 96:85:20:88:42:7f"</text>
+    <text x="52" y="268" fill="#3a4a6b">→ a 에게만</text>
+
+    <line x1="704" y1="124" x2="744" y2="124" stroke="#326ce5" stroke-width="3" marker-end="url(#ar)"/>
+    <text x="752" y="128" font-weight="800" fill="#0f1b3d">③ ping</text>
+    <text x="704" y="150" fill="#3a4a6b">받는 MAC = c 의 MAC</text>
+    <text x="704" y="170" fill="#3a4a6b">스위치가 MAC 표를 보고</text>
+    <text x="704" y="190" fill="#3a4a6b">br-c 로만 보냄</text>
+    <text x="704" y="226" font-weight="800" fill="#0f1b3d">스위치는 배운다</text>
+    <text x="704" y="248" fill="#3a4a6b">들어온 틀의 보낸 MAC 을</text>
+    <text x="704" y="268" fill="#3a4a6b">들어온 구멍과 함께 적어 둠</text>
+  </g>
+
+  <text x="480" y="522" text-anchor="middle" font-size="13" fill="#5b6b8c">실습 컨테이너 안에서 네임스페이스 세 개 + 브리지로 만들어 tcpdump 로 확인한 결과</text>
+</svg>

@@ -77,3 +77,19 @@ GPU 기초:
   - {order: 8,  title: "GPU 기초 8 — 들여다보기: nvidia-smi · DCGM · Nsight Systems · Nsight Compute"}
   - {order: 9,  title: "GPU 기초 9 — 추론 엔진은 GPU 를 어떻게 쓰나: PyTorch · CUDA Graph · TensorRT · 배치"}
   - {order: 10, title: "GPU 기초 10 — 지연을 제대로 재기: 워밍업 · 클럭 · 꼬리 지연 · 지터"}
+
+# 네트워크 기초 (네트워크 > 입문 — 소분류를 "기초"로 하면 쿠버네티스 기초와 합쳐져서 이름을 바꿈, 12-23 사용자 요청). 네트워크 수업을 안 들은 개발자가 바닥부터.
+# 실습 = Docker 컨테이너 하나(--privileged)를 실습용 리눅스로 쓰고, 그 안에서 ip netns 로 "컴퓨터 여러 대"를 만든다.
+네트워크 기초:
+  - {order: 0,  title: "네트워크 기초 0 — 공부 지도: 주소창에 주소를 치면 무슨 일이 일어나나"}
+  - {order: 1,  title: "네트워크 기초 1 — 같은 선 위의 컴퓨터: 이더넷 · MAC 주소 · ARP · 스위치"}
+  - {order: 2,  title: "네트워크 기초 2 — IP 주소와 서브넷: CIDR · 사설 대역 · 내 주소 읽기"}
+  - {order: 3,  title: "네트워크 기초 3 — 라우팅: 게이트웨이 · 라우팅 테이블 · TTL · traceroute"}
+  - {order: 4,  title: "네트워크 기초 4 — 포트와 TCP · UDP: 소켓 · 3-way handshake · ss"}
+  - {order: 5,  title: "네트워크 기초 5 — TCP 더 깊이: 재전송 · 흐름 · 혼잡 제어 · TIME_WAIT · MTU"}
+  - {order: 6,  title: "네트워크 기초 6 — DNS: 이름이 주소가 되기까지"}
+  - {order: 7,  title: "네트워크 기초 7 — NAT 와 방화벽: iptables · nftables · conntrack"}
+  - {order: 8,  title: "네트워크 기초 8 — HTTP 와 TLS: curl -v 로 한 줄씩 읽기"}
+  - {order: 9,  title: "네트워크 기초 9 — 로드 밸런서와 프록시: L4 · L7"}
+  - {order: 10, title: "네트워크 기초 10 — 가상 네트워크: 브리지 · VLAN · VXLAN · WireGuard"}
+  - {order: 11, title: "네트워크 기초 11 — 안 될 때 보는 순서: ping · ip · ss · dig · curl · tcpdump"}
