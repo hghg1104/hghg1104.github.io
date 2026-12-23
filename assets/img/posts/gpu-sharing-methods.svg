@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".14"/>
+    </filter>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" rx="20" fill="#f6f9ff"/>
+  <text x="480" y="46" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1b3d">GPU 나눠 쓰기는 두 층으로 보면 풀린다</text>
+  <text x="480" y="72" text-anchor="middle" font-size="14" fill="#5b6b8c">위층 = 쿠버네티스에 어떻게 알리나(장부) · 아래층 = GPU 의 어디에 칸을 치나(실제)</text>
+
+  <!-- 위층 -->
+  <text x="40" y="112" font-size="15" font-weight="800" fill="#326ce5">위층 · 누가 나눠 주나</text>
+  <g filter="url(#sh)" fill="#fff" stroke="#c9d8ff" stroke-width="1.5">
+    <rect x="40"  y="124" width="280" height="96" rx="14"/>
+    <rect x="340" y="124" width="280" height="96" rx="14"/>
+    <rect x="640" y="124" width="280" height="96" rx="14" stroke="#326ce5" stroke-width="2.5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="180" y="154" font-size="17" font-weight="800" fill="#0f1b3d">device plugin</text>
+    <text x="180" y="180" font-size="13" fill="#3a4a6b">nvidia.com/gpu: 1 — 개수만 센다</text>
+    <text x="180" y="202" font-size="13" fill="#3a4a6b">time-slicing 은 "4장인 척" 복제</text>
+    <text x="480" y="154" font-size="17" font-weight="800" fill="#0f1b3d">스케줄러 확장</text>
+    <text x="480" y="180" font-size="13" fill="#3a4a6b">KAI gpu-fraction · HAMi 스케줄러</text>
+    <text x="480" y="202" font-size="13" fill="#3a4a6b">"0.5장" 을 어노테이션 · 장부로</text>
+    <text x="780" y="154" font-size="17" font-weight="800" fill="#326ce5">DRA</text>
+    <text x="780" y="180" font-size="13" fill="#3a4a6b">ResourceClaim = 장치 주문서</text>
+    <text x="780" y="202" font-size="13" fill="#3a4a6b">속성 · 용량 · 나눠 쓰기 설정까지</text>
+  </g>
+
+  <!-- 화살표 -->
+  <line x1="480" y1="232" x2="480" y2="270" stroke="#326ce5" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="496" y="256" font-size="13" fill="#5b6b8c">위층이 무엇이든, 실제로 나뉘는 건 아래층에서</text>
+
+  <!-- 아래층 -->
+  <text x="40" y="300" font-size="15" font-weight="800" fill="#326ce5">아래층 · 칸을 어디에 치나 (바깥 → 안쪽)</text>
+  <g filter="url(#sh)" stroke-width="1.5">
+    <rect x="40"  y="314" width="140" height="170" rx="12" fill="#fff" stroke="#c9d8ff"/>
+    <rect x="190" y="314" width="140" height="170" rx="12" fill="#fff" stroke="#c9d8ff"/>
+    <rect x="340" y="314" width="140" height="170" rx="12" fill="#fff" stroke="#c9d8ff"/>
+    <rect x="490" y="314" width="140" height="170" rx="12" fill="#fff" stroke="#c9d8ff"/>
+    <rect x="640" y="314" width="140" height="170" rx="12" fill="#fff" stroke="#c9d8ff"/>
+    <rect x="790" y="314" width="130" height="170" rx="12" fill="#fff" stroke="#c9d8ff"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="110" y="342" font-size="15" font-weight="800" fill="#0f1b3d">VM 단위</text>
+    <text x="110" y="364" font-size="12" fill="#3a4a6b">vGPU · passthrough</text>
+    <text x="260" y="342" font-size="15" font-weight="800" fill="#0f1b3d">하드웨어</text>
+    <text x="260" y="364" font-size="12" fill="#3a4a6b">MIG</text>
+    <text x="410" y="342" font-size="15" font-weight="800" fill="#0f1b3d">드라이버 · 시간</text>
+    <text x="410" y="364" font-size="12" fill="#3a4a6b">time-slicing</text>
+    <text x="560" y="342" font-size="15" font-weight="800" fill="#0f1b3d">MPS 서버</text>
+    <text x="560" y="364" font-size="12" fill="#3a4a6b">여러 프로세스를 하나로</text>
+    <text x="710" y="342" font-size="15" font-weight="800" fill="#0f1b3d">라이브러리</text>
+    <text x="710" y="364" font-size="12" fill="#3a4a6b">HAMi-core 가로채기</text>
+    <text x="855" y="342" font-size="15" font-weight="800" fill="#0f1b3d">프로세스 안</text>
+    <text x="855" y="364" font-size="12" fill="#3a4a6b">Green Context</text>
+    <text x="855" y="380" font-size="12" fill="#3a4a6b">멀티 모델 서버</text>
+  </g>
+
+  <!-- 작은 그림 -->
+  <!-- VM -->
+  <rect x="60" y="392" width="46" height="56" rx="6" fill="#326ce5"/><rect x="114" y="392" width="46" height="56" rx="6" fill="#4fd1a5"/>
+  <text x="83" y="425" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">VM1</text><text x="137" y="425" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">VM2</text>
+  <!-- MIG -->
+  <rect x="206" y="392" width="108" height="56" rx="6" fill="#e8f0ff" stroke="#326ce5"/>
+  <rect x="212" y="398" width="46" height="44" rx="4" fill="#326ce5"/><rect x="262" y="398" width="22" height="44" rx="4" fill="#4fd1a5"/><rect x="288" y="398" width="20" height="44" rx="4" fill="#f0b429"/>
+  <!-- time-slicing -->
+  <rect x="356" y="392" width="108" height="56" rx="6" fill="#e8f0ff" stroke="#326ce5"/>
+  <rect x="362" y="398" width="22" height="44" rx="3" fill="#326ce5"/><rect x="388" y="398" width="22" height="44" rx="3" fill="#4fd1a5"/><rect x="414" y="398" width="22" height="44" rx="3" fill="#326ce5"/><rect x="440" y="398" width="18" height="44" rx="3" fill="#4fd1a5"/>
+  <!-- MPS -->
+  <rect x="506" y="392" width="108" height="56" rx="6" fill="#e8f0ff" stroke="#326ce5"/>
+  <rect x="512" y="398" width="96" height="12" rx="3" fill="#326ce5"/><rect x="512" y="414" width="96" height="12" rx="3" fill="#4fd1a5"/><rect x="512" y="430" width="96" height="12" rx="3" fill="#f0b429"/>
+  <!-- HAMi -->
+  <rect x="656" y="392" width="108" height="56" rx="6" fill="#e8f0ff" stroke="#326ce5"/>
+  <rect x="662" y="398" width="44" height="44" rx="4" fill="#326ce5"/><rect x="712" y="398" width="46" height="44" rx="4" fill="#4fd1a5"/>
+  <line x1="709" y1="394" x2="709" y2="446" stroke="#d64545" stroke-width="2" stroke-dasharray="4 3"/>
+  <!-- 프로세스 안 -->
+  <rect x="802" y="392" width="106" height="56" rx="6" fill="#e8f0ff" stroke="#326ce5"/>
+  <rect x="808" y="398" width="94" height="44" rx="4" fill="none" stroke="#326ce5" stroke-dasharray="4 3"/>
+  <rect x="814" y="404" width="38" height="32" rx="3" fill="#326ce5"/><rect x="858" y="404" width="38" height="32" rx="3" fill="#4fd1a5"/>
+
+  <g text-anchor="middle" font-size="12" font-weight="700">
+    <text x="110" y="470" fill="#1f8a63">VM 끼리 분리</text>
+    <text x="260" y="470" fill="#1f8a63">하드웨어 칸막이</text>
+    <text x="410" y="470" fill="#d64545">메모리 칸막이 없음</text>
+    <text x="560" y="470" fill="#b7791f">한도 O · 오류는 번짐</text>
+    <text x="710" y="470" fill="#b7791f">소프트웨어 한도</text>
+    <text x="855" y="470" fill="#5b6b8c">한 프로그램 안 일</text>
+  </g>
+
+  <text x="480" y="526" text-anchor="middle" font-size="13" fill="#5b6b8c">왼쪽일수록 칸막이가 단단하고, 오른쪽일수록 잘게 · 자유롭게 나뉜다. DRA 는 이 칸들을 "주문서"로 고르는 위층의 방식이다</text>
+</svg>
