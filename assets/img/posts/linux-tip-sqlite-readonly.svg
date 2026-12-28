@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<rect width="960" height="560" rx="20" fill="#f6f9ff"/>
+<text x="480" y="46" text-anchor="middle" font-size="26" font-weight="700" fill="#1a2b4c">mode=ro 와 immutable=1 은 하는 일이 다르다</text>
+<text x="480" y="74" text-anchor="middle" font-size="14" fill="#5b6b8c">둘 다 쓰지는 않는다. 다른 점은 "남이 이 파일을 바꾸는지 신경 쓰느냐"</text>
+
+<rect x="320" y="94" width="290" height="44" rx="10" fill="#326ce5"/>
+<text x="465" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">mode=ro</text>
+<rect x="630" y="94" width="290" height="44" rx="10" fill="#1a2b4c"/>
+<text x="775" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">mode=ro&amp;immutable=1</text>
+
+<g font-size="13.5">
+<text x="50" y="171" font-weight="700" fill="#1a2b4c">내가 쓰기</text>
+<rect x="320" y="150" width="290" height="34" rx="8" fill="#e6f8f1"/><text x="336" y="172" fill="#0f3d2e">막는다</text>
+<rect x="630" y="150" width="290" height="34" rx="8" fill="#e6f8f1"/><text x="646" y="172" fill="#0f3d2e">막는다</text>
+
+<text x="50" y="215" font-weight="700" fill="#1a2b4c">잠금</text>
+<rect x="320" y="194" width="290" height="34" rx="8" fill="#fff1dc"/><text x="336" y="216" fill="#7a4b00">건다 · 긴 읽기가 쓰는 쪽을 막을 수 있다</text>
+<rect x="630" y="194" width="290" height="34" rx="8" fill="#e6f8f1"/><text x="646" y="216" fill="#0f3d2e">안 건다 · 쓰는 쪽을 안 막는다</text>
+
+<text x="50" y="259" font-weight="700" fill="#1a2b4c">남이 바꾼 내용</text>
+<rect x="320" y="238" width="290" height="34" rx="8" fill="#e6f8f1"/><text x="336" y="260" fill="#0f3d2e">본다</text>
+<rect x="630" y="238" width="290" height="34" rx="8" fill="#fff1dc"/><text x="646" y="260" fill="#7a4b00">연결을 연 뒤에는 못 본다</text>
+
+<text x="50" y="303" font-weight="700" fill="#1a2b4c">-wal 파일 안의 내용</text>
+<rect x="320" y="282" width="290" height="34" rx="8" fill="#e6f8f1"/><text x="336" y="304" fill="#0f3d2e">읽는다</text>
+<rect x="630" y="282" width="290" height="34" rx="8" fill="#fff1dc"/><text x="646" y="304" fill="#7a4b00">무시한다 · 커밋된 것도 안 보인다</text>
+
+<text x="50" y="347" font-weight="700" fill="#1a2b4c">남이 쓰는 도중에 읽으면</text>
+<rect x="320" y="326" width="290" height="34" rx="8" fill="#e6f8f1"/><text x="336" y="348" fill="#0f3d2e">끝날 때까지 기다렸다가 바른 값</text>
+<rect x="630" y="326" width="290" height="34" rx="8" fill="#fde2e2"/><text x="646" y="348" fill="#8a1c1c">반쯤 쓴 파일을 그대로 · 깨진 값</text>
+
+<text x="50" y="391" font-weight="700" fill="#1a2b4c">읽기 전용 폴더의 WAL 파일</text>
+<rect x="320" y="370" width="290" height="34" rx="8" fill="#fff1dc"/><text x="336" y="392" fill="#7a4b00">못 연다(-shm 을 못 만들어서)</text>
+<rect x="630" y="370" width="290" height="34" rx="8" fill="#e6f8f1"/><text x="646" y="392" fill="#0f3d2e">연다</text>
+</g>
+
+<rect x="40" y="428" width="880" height="108" rx="14" fill="#fff" stroke="#326ce5" stroke-width="1.5"/>
+<text x="64" y="458" font-size="15" font-weight="700" fill="#326ce5">언제 쓰나</text>
+<text x="336" y="458" font-size="14" font-weight="700" fill="#1a2b4c">돌고 있는 DB 를 들여다볼 때</text>
+<text x="336" y="482" font-size="12.5" fill="#5b6b8c">읽기는 짧게 끝낸다</text>
+<text x="646" y="458" font-size="14" font-weight="700" fill="#1a2b4c">절대 안 바뀌는 파일일 때</text>
+<text x="646" y="482" font-size="12.5" fill="#5b6b8c">떠 둔 사본 · 읽기 전용 매체 · 끝난 기록</text>
+<text x="64" y="516" font-size="12.5" fill="#5b6b8c">돌고 있는 DB 를 오래 붙잡고 볼 때: .backup 이나 VACUUM INTO 로 사본을 뜬 뒤, 그 사본을 immutable=1 로 연다</text>
+</svg>
