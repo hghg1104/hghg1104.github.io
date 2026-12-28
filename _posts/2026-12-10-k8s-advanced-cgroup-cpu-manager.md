@@ -275,7 +275,7 @@ scope 이름(`cri-containerd-<컨테이너 ID>.scope`)은 길어서 프로세스
 | kubelet (파드 · QoS slice) | 옛 직선 식 `1 + (shares − 2) × 9999 / 262142` | 20 |
 | runc 1.3.2 부터 (컨테이너) | 새 식 `⌈10^(L²/612 + 125L/612 − 7/34)⌉`, L = log₂(shares) | 59 |
 
-옛 식은 1코어(1024 shares)를 weight 39 로 바꾼다. cgroup v2 의 기본값은 100 이라서, **1코어를 요청한 컨테이너가 쿠버네티스 밖의 아무 프로세스보다도 CPU 를 덜 받는** 꼴이 됐다. 새 식은 1코어를 102 로 바꿔서 이 문제를 고친다. 이 변경은 쿠버네티스가 아니라 런타임(runc · crun) 쪽에 들어갔다([쿠버네티스 블로그, 2026.01](https://kubernetes.io/blog/2026/01/30/new-cgroup-v1-to-v2-cpu-conversion-formula/)). 이 노드의 runc 는 1.4.3 이다.
+옛 식은 1코어(1024 shares)를 weight 39 로 바꾼다. cgroup v2 의 기본값은 100 이라서, **1코어를 요청한 컨테이너가 쿠버네티스 밖의 아무 프로세스보다도 CPU 를 덜 받는** 꼴이 됐다. 새 식은 1코어를 기본값과 같은 100 으로 바꿔서 이 문제를 고친다. 이 변경은 쿠버네티스가 아니라 런타임(runc · crun) 쪽에 들어갔다([쿠버네티스 블로그, 2026.01](https://kubernetes.io/blog/2026/01/30/new-cgroup-v1-to-v2-cpu-conversion-formula/)). 이 노드의 runc 는 1.4.3 이다.
 
 ```bash
 docker exec lab-k8s-worker runc --version | head -1

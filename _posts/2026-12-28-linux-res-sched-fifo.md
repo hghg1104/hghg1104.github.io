@@ -406,12 +406,13 @@ FIFO 끝    2.02s (실제로 돈 시간 2.00s)
 ```bash
 cd /sys/fs/cgroup
 cat lab/a/cpu.max
-rm -f /root/spin /root/spin.c /root/lat /root/lat.c
 ```
 
 ```text
 max 100000
 ```
+
+상한이 `max` 로 풀려 있으면 된다. `/root` 의 `spin` · `lat` 은 다음 편에서도 쓰니 남겨 둔다.
 
 ## 9. 정리
 
