@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<rect width="960" height="520" rx="20" fill="#f6f9ff"/>
+<text x="480" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#1a2b4c">같은 상황, 세 눈금</text>
+<text x="480" y="76" text-anchor="middle" font-size="14" fill="#5b6b8c">그룹 lab/a 의 스레드 셋: 코어 4 에 둘(다툼), 코어 5 에 하나(혼자)</text>
+<rect x="190" y="100" width="240" height="120" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+<text x="310" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2b4c">코어 4</text>
+<rect x="210" y="144" width="100" height="24" rx="5" fill="#4fd1a5"/>
+<rect x="310" y="144" width="100" height="24" rx="5" fill="#f5a524"/>
+<text x="218" y="161" font-size="12.5" font-weight="700" fill="#0f3d2e">스레드 A</text>
+<rect x="210" y="178" width="100" height="24" rx="5" fill="#4fd1a5"/>
+<rect x="310" y="178" width="100" height="24" rx="5" fill="#f5a524"/>
+<text x="218" y="195" font-size="12.5" font-weight="700" fill="#0f3d2e">스레드 B</text>
+<rect x="530" y="100" width="240" height="120" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+<text x="650" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2b4c">코어 5</text>
+<rect x="550" y="144" width="200" height="24" rx="5" fill="#4fd1a5"/>
+<text x="558" y="161" font-size="12.5" font-weight="700" fill="#0f3d2e">스레드 C</text>
+<rect x="300" y="232" width="18" height="12" rx="3" fill="#4fd1a5"/><text x="324" y="243" font-size="12.5" fill="#1a2b4c">돈 시간</text>
+<rect x="400" y="232" width="18" height="12" rx="3" fill="#f5a524"/><text x="424" y="243" font-size="12.5" fill="#1a2b4c">줄 서서 기다린 시간</text>
+<rect x="60" y="262" width="840" height="70" rx="14" fill="#fff" stroke="#326ce5" stroke-width="1.5"/>
+<text x="84" y="292" font-size="16" font-weight="700" fill="#326ce5">스레드 눈금 · run_delay</text>
+<text x="84" y="315" font-size="12.5" fill="#5b6b8c">/proc/&lt;pid&gt;/task/&lt;tid&gt;/schedstat</text>
+<text x="470" y="292" font-size="15" font-weight="700" fill="#1a2b4c">A 50% · B 50% · C 0%</text>
+<text x="470" y="315" font-size="12.5" fill="#5b6b8c">누가 기다렸나</text>
+<rect x="60" y="346" width="840" height="70" rx="14" fill="#fff" stroke="#326ce5" stroke-width="1.5"/>
+<text x="84" y="376" font-size="16" font-weight="700" fill="#326ce5">코어 눈금</text>
+<text x="84" y="399" font-size="12.5" fill="#5b6b8c">/proc/schedstat 의 cpu&lt;N&gt; 줄</text>
+<text x="470" y="376" font-size="15" font-weight="700" fill="#1a2b4c">코어 4 합 100% · 코어 5 0%</text>
+<text x="470" y="399" font-size="12.5" fill="#5b6b8c">어디서 줄이 섰나 (기계 전체, 주인 안 가림)</text>
+<rect x="60" y="430" width="840" height="70" rx="14" fill="#fff" stroke="#326ce5" stroke-width="1.5"/>
+<text x="84" y="460" font-size="16" font-weight="700" fill="#326ce5">그룹 눈금 · PSI</text>
+<text x="84" y="483" font-size="12.5" fill="#5b6b8c">&lt;cgroup&gt;/cpu.pressure</text>
+<text x="470" y="460" font-size="15" font-weight="700" fill="#1a2b4c">some 50% · full 0%</text>
+<text x="470" y="483" font-size="12.5" fill="#5b6b8c">그룹이 놓친 몫 = 일하던 코어들의 평균</text>
+</svg>
