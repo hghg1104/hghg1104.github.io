@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<rect width="960" height="540" rx="20" fill="#f6f9ff"/>
+<text x="480" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#1a2b4c">코어 하나에서 실시간 작업이 도는 순서</text>
+<text x="480" y="76" text-anchor="middle" font-size="14" fill="#5b6b8c">가로 = 시간(초). 칠한 칸 = 그 작업이 CPU 를 쓰는 중</text>
+<rect x="40" y="96" width="880" height="360" rx="16" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+<line x1="230" y1="112" x2="230" y2="430" stroke="#e3e9f7" stroke-width="1"/>
+<text x="230" y="448" text-anchor="middle" font-size="13" fill="#5b6b8c">0s</text>
+<line x1="390" y1="112" x2="390" y2="430" stroke="#e3e9f7" stroke-width="1"/>
+<text x="390" y="448" text-anchor="middle" font-size="13" fill="#5b6b8c">1s</text>
+<line x1="550" y1="112" x2="550" y2="430" stroke="#e3e9f7" stroke-width="1"/>
+<text x="550" y="448" text-anchor="middle" font-size="13" fill="#5b6b8c">2s</text>
+<line x1="710" y1="112" x2="710" y2="430" stroke="#e3e9f7" stroke-width="1"/>
+<text x="710" y="448" text-anchor="middle" font-size="13" fill="#5b6b8c">3s</text>
+<line x1="870" y1="112" x2="870" y2="430" stroke="#e3e9f7" stroke-width="1"/>
+<text x="870" y="448" text-anchor="middle" font-size="13" fill="#5b6b8c">4s</text>
+<text x="60" y="146" font-size="14.5" font-weight="700" fill="#1a2b4c">FIFO 2 · 2</text>
+<text x="60" y="164" font-size="12" fill="#5b6b8c">같은 우선순위</text>
+<rect x="230.0" y="130" width="320.0" height="34" rx="4" fill="#326ce5"/>
+<text x="390.0" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">A</text>
+<rect x="550.0" y="130" width="320.0" height="34" rx="4" fill="#4fd1a5"/>
+<text x="710.0" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">B</text>
+<path d="M246.0,118 L246.0,128" stroke="#d9480f" stroke-width="2"/>
+<path d="M242.0,123 L246.0,129 L250.0,123" fill="none" stroke="#d9480f" stroke-width="2"/>
+<text x="252.0" y="125" font-size="11.5" fill="#d9480f">B 도착(0.1s) — A 가 끝날 때까지 기다림</text>
+<text x="60" y="226" font-size="14.5" font-weight="700" fill="#1a2b4c">RR 2 · 2</text>
+<text x="60" y="244" font-size="12" fill="#5b6b8c">100ms 씩 번갈아</text>
+<rect x="230.0" y="210" width="32.0" height="34" rx="4" fill="#326ce5"/>
+<rect x="262.0" y="210" width="16.0" height="34" rx="4" fill="#4fd1a5"/>
+<rect x="278.0" y="210" width="16.0" height="34" rx="4" fill="#326ce5"/>
+<rect x="294.0" y="210" width="16.0" height="34" rx="4" fill="#4fd1a5"/>
+<rect x="310.0" y="210" width="16.0" height="34" rx="4" fill="#326ce5"/>
+<rect x="326.0" y="210" width="16.0" height="34" rx="4" fill="#4fd1a5"/>
+<rect x="342.0" y="210" width="16.0" height="34" rx="4" fill="#326ce5"/>
+<rect x="358.0" y="210" width="16.0" height="34" rx="4" fill="#4fd1a5"/>
+<rect x="374.0" y="210" width="16.0" height="34" rx="4" fill="#326ce5"/>
+<rect x="390.0" y="210" width="16.0" height="34" rx="4" fill="#4fd1a5"/>
+<rect x="406.0" y="210" width="16.0" height="34" rx="4" fill="#326ce5"/>
+<rect x="422.0" y="210" width="16.0" height="34" rx="4" fill="#4fd1a5"/>
+<rect x="438.0" y="210" width="16.0" height="34" rx="4" fill="#326ce5"/>
+<rect x="454.0" y="210" width="16.0" height="34" rx="4" fill="#4fd1a5"/>
+<rect x="470.0" y="210" width="16.0" height="34" rx="4" fill="#326ce5"/>
+<rect x="486.0" y="210" width="16.0" height="34" rx="4" fill="#4fd1a5"/>
+<rect x="502.0" y="210" width="16.0" height="34" rx="4" fill="#326ce5"/>
+<rect x="518.0" y="210" width="16.0" height="34" rx="4" fill="#4fd1a5"/>
+<rect x="534.0" y="210" width="16.0" height="34" rx="4" fill="#326ce5"/>
+<rect x="550.0" y="210" width="16.0" height="34" rx="4" fill="#4fd1a5"/>
+<rect x="566.0" y="210" width="16.0" height="34" rx="4" fill="#326ce5"/>
+<text x="590.0" y="232" font-size="12.5" fill="#5b6b8c">둘 다 1.1초씩</text>
+<text x="60" y="306" font-size="14.5" font-weight="700" fill="#1a2b4c">FIFO 2 + FIFO 3</text>
+<text x="60" y="324" font-size="12" fill="#5b6b8c">높은 쪽이 끼어듦</text>
+<rect x="230.0" y="290" width="160.0" height="34" rx="4" fill="#326ce5"/>
+<text x="310.0" y="312" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">A</text>
+<rect x="390.0" y="290" width="160.0" height="34" rx="4" fill="#f08c00"/>
+<text x="470.0" y="312" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">C (3)</text>
+<rect x="550.0" y="290" width="160.0" height="34" rx="4" fill="#326ce5"/>
+<text x="630.0" y="312" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">A</text>
+<path d="M390.0,278 L390.0,288" stroke="#d9480f" stroke-width="2"/>
+<path d="M386.0,283 L390.0,289 L394.0,283" fill="none" stroke="#d9480f" stroke-width="2"/>
+<text x="396.0" y="285" font-size="11.5" fill="#d9480f">C 도착 → 즉시</text>
+<text x="60" y="386" font-size="14.5" font-weight="700" fill="#1a2b4c">FIFO 2 + 보통</text>
+<text x="60" y="404" font-size="12" fill="#5b6b8c">보통 작업은 1초에 50ms</text>
+<rect x="230.0" y="370" width="152.0" height="34" rx="4" fill="#326ce5"/>
+<rect x="382.0" y="370" width="8.0" height="34" rx="4" fill="#adb5bd"/>
+<rect x="390.0" y="370" width="152.0" height="34" rx="4" fill="#326ce5"/>
+<text x="466.0" y="392" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">A</text>
+<rect x="542.0" y="370" width="8.0" height="34" rx="4" fill="#adb5bd"/>
+<rect x="550.0" y="370" width="152.0" height="34" rx="4" fill="#326ce5"/>
+<rect x="702.0" y="370" width="8.0" height="34" rx="4" fill="#adb5bd"/>
+<text x="718.0" y="392" font-size="12.5" fill="#5b6b8c">A 는 3초 중 2.85초</text>
+<rect x="150" y="486" width="22" height="16" rx="3" fill="#326ce5"/>
+<text x="180" y="499" font-size="13" fill="#1a2b4c">A · FIFO/RR 2</text>
+<rect x="325" y="486" width="22" height="16" rx="3" fill="#4fd1a5"/>
+<text x="355" y="499" font-size="13" fill="#1a2b4c">B · FIFO/RR 2</text>
+<rect x="500" y="486" width="22" height="16" rx="3" fill="#f08c00"/>
+<text x="530" y="499" font-size="13" fill="#1a2b4c">C · FIFO 3</text>
+<rect x="675" y="486" width="22" height="16" rx="3" fill="#adb5bd"/>
+<text x="705" y="499" font-size="13" fill="#1a2b4c">보통 작업(SCHED_OTHER)</text>
+</svg>
