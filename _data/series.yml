@@ -93,3 +93,20 @@ GPU 기초:
   - {order: 9,  title: "네트워크 기초 9 — 로드 밸런서와 프록시: L4 · L7"}
   - {order: 10, title: "네트워크 기초 10 — 가상 네트워크: 브리지 · VLAN · VXLAN · WireGuard"}
   - {order: 11, title: "네트워크 기초 11 — 안 될 때 보는 순서: ping · ip · ss · dig · curl · tcpdump"}
+
+# 리눅스 자원 · 스케줄링 (운영체제 > 자원 · 스케줄링, 12-28 사용자 요청 — 공부하다 나온 리눅스 질문 정리). 앞 편이 뒤 편의 바탕.
+# 실습 = Docker 컨테이너 하나(--privileged --cgroupns=private --cpuset-cpus 4-7)를 실습용 리눅스로 쓰고, 그 안의 cgroup 에서 논다.
+리눅스 자원 · 스케줄링:
+  - {order: 1, title: "리눅스 자원 · 스케줄링 1 — PSI: 기다린 시간으로 보는 압박 (some · full · avg · total)"}
+  - {order: 2, title: "리눅스 자원 · 스케줄링 2 — cgroup v2 로 프로세스 묶음 다루기: freeze · cpu.max · cpu.weight · cpu.stat · memory.current"}
+  - {order: 3, title: "리눅스 자원 · 스케줄링 3 — nice 와 cpu.weight 는 왜 다르게 듣나: 가중치 1~4 인 작은 파드"}
+  - {order: 4, title: "리눅스 자원 · 스케줄링 4 — 실시간 스케줄링 SCHED_FIFO: 우선순위 · 선점 · 먼저 온 순서 · 스레드마다"}
+  - {order: 5, title: "리눅스 자원 · 스케줄링 5 — CPU 격리: isolcpus · nohz_full · taskset 과 affinity mask"}
+  - {order: 6, title: "리눅스 자원 · 스케줄링 6 — PREEMPT_RT 커널: IRQ 스레드 · sched_rt_runtime_us · RCU stall"}
+  - {order: 7, title: "리눅스 자원 · 스케줄링 7 — 줄 선 시간 재기: run_delay(schedstat) 와 PSI, 스레드 증거와 그룹 증거"}
+  - {order: 8, title: "리눅스 자원 · 스케줄링 8 — /proc 을 싸게 읽기: /proc/stat 로 CPU 사용률 · MemAvailable · pread"}
+
+# 리눅스 서버 팁 (운영체제 > 서버 운영). 공용 서버를 다룰 때 바로 쓰는 것. 더 생기면 뒤에 붙임
+리눅스 서버 팁:
+  - {order: 1, title: "리눅스 서버 팁 1 — 자동 업데이트 끄기: unattended-upgrades 와 apt 타이머"}
+  - {order: 2, title: "리눅스 서버 팁 2 — SQLite 파일을 읽기만 하기: mode=ro 와 immutable=1"}

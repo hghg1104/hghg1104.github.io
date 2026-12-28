@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <title>실습 컨테이너 안의 cgroup 트리와, 각 그룹에서 쓰는 파일</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#326ce5"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d4fb8" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="520" rx="20" fill="#f6f9ff"/>
+
+  <text x="480" y="48" text-anchor="middle" font-size="25" font-weight="800" fill="#0f1b3d">cgroup v2: 폴더 하나 = 프로세스 묶음 하나</text>
+  <text x="480" y="76" text-anchor="middle" font-size="14" fill="#5b6b8c">위 그룹이 subtree_control 로 켜 준 자원만, 아래 그룹이 나눠 가질 수 있다</text>
+
+  <!-- 맨 위 -->
+  <g filter="url(#sh)">
+    <rect x="290" y="96" width="380" height="86" rx="14" fill="#fff" stroke="#326ce5" stroke-width="2"/>
+  </g>
+  <text x="480" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">/sys/fs/cgroup  (컨테이너의 맨 위)</text>
+  <text x="480" y="146" text-anchor="middle" font-size="12.5" fill="#5b6b8c">cgroup.subtree_control = cpu cpuset memory io pids</text>
+  <text x="480" y="166" text-anchor="middle" font-size="12.5" fill="#d9534f" font-weight="700">프로세스는 여기 두지 않는다 (규칙)</text>
+
+  <!-- init, lab -->
+  <g filter="url(#sh)">
+    <rect x="120" y="232" width="250" height="92" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="565" y="232" width="300" height="92" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <text x="245" y="258" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">init</text>
+  <text x="245" y="282" text-anchor="middle" font-size="12.5" fill="#5b6b8c">원래 있던 셸 · 프로세스를 옮겨 둔 곳</text>
+  <text x="245" y="304" text-anchor="middle" font-size="12.5" fill="#5b6b8c">cgroup.procs</text>
+  <text x="715" y="258" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">lab</text>
+  <text x="715" y="282" text-anchor="middle" font-size="12.5" fill="#5b6b8c">cpu.max = "200000 100000" (코어 2개 상한)</text>
+  <text x="715" y="304" text-anchor="middle" font-size="12.5" fill="#5b6b8c">subtree_control = cpu memory</text>
+
+  <!-- a, b -->
+  <g filter="url(#sh)">
+    <rect x="520" y="384" width="190" height="104" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+    <rect x="730" y="384" width="190" height="104" rx="14" fill="#fff" stroke="#c9d8ff" stroke-width="2"/>
+  </g>
+  <text x="615" y="410" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">lab/a</text>
+  <text x="825" y="410" text-anchor="middle" font-size="16" font-weight="800" fill="#0f1b3d">lab/b</text>
+  <text x="615" y="432" text-anchor="middle" font-size="12.5" fill="#5b6b8c">cpu.weight = 100</text>
+  <text x="825" y="432" text-anchor="middle" font-size="12.5" fill="#5b6b8c">cpu.weight = 300</text>
+  <g fill="#4fd1a5">
+    <rect x="560" y="446" width="26" height="24" rx="6"/>
+    <rect x="740" y="446" width="26" height="24" rx="6"/><rect x="772" y="446" width="26" height="24" rx="6"/><rect x="804" y="446" width="26" height="24" rx="6"/>
+  </g>
+  <text x="600" y="463" font-size="12" fill="#1f8a68" font-weight="700">1 몫</text>
+  <text x="838" y="463" font-size="12" fill="#1f8a68" font-weight="700">3 몫</text>
+
+  <!-- 선 -->
+  <g stroke="#326ce5" stroke-width="2.2" fill="none" marker-end="url(#arr)">
+    <path d="M420,184 L280,228"/>
+    <path d="M540,184 L680,228"/>
+    <path d="M690,326 L620,380"/>
+    <path d="M740,326 L815,380"/>
+  </g>
+
+  <!-- 왼쪽 아래 파일 설명 -->
+  <g font-size="13" fill="#0f1b3d">
+    <text x="60" y="380" font-weight="800" fill="#326ce5">그룹마다 있는 파일</text>
+    <text x="60" y="406">cgroup.procs · 여기 속한 프로세스</text>
+    <text x="60" y="430">cgroup.freeze · 1 이면 통째로 얼림</text>
+    <text x="60" y="454">cpu.stat · 쓴 CPU 시간 · 막힌 횟수</text>
+    <text x="60" y="478">memory.current · 쓰는 메모리(파일 캐시 포함)</text>
+  </g>
+</svg>
