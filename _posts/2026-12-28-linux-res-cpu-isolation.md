@@ -317,6 +317,6 @@ rm -f /tmp/i1 /tmp/i2
 | `isolcpus=` | `domain`(부하 분산에서 빼기, 되돌릴 수 없음) · `nohz` · `managed_irq`. 바꿀 수 있어야 하면 cpuset |
 | 인터럽트 | `/proc/interrupts` 로 코어별로 본다. 장치는 `smp_affinity_list` · `irqaffinity=`, managed 는 `isolcpus=managed_irq` |
 
-여기까지는 "실시간 작업이 늦지 않게 주변을 치우는" 이야기였다. 다음 편은 커널 자체를 바꾸는 **PREEMPT_RT** 다. 인터럽트 처리가 우선순위 50 짜리 스레드가 되고, 4편의 5% 안전장치를 끄면 무슨 일이 생기는지 본다.
+여기까지는 "실시간 작업이 늦지 않게 주변을 치우는" 이야기였다. [다음 편]({% post_url 2026-12-28-linux-res-preempt-rt %})은 커널 자체를 바꾸는 **PREEMPT_RT** 다. 인터럽트 처리가 우선순위 50 짜리 스레드가 되고, 4편의 5% 안전장치를 끄면 무슨 일이 생기는지 본다.
 
 {% include series.html %}

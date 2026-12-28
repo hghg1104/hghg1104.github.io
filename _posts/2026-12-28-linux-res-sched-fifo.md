@@ -428,6 +428,6 @@ max 100000
 | 권한 | `CAP_SYS_NICE` 또는 `ulimit -r`. 쿠버네티스는 `SYS_NICE` capability |
 | cgroup 상한 | `cpu.max`(= CPU limits)는 실시간 작업을 못 막는다 |
 
-실시간 작업이 늦지 않으려면 "높은 우선순위" 만으로는 부족하다. 같은 코어에서 커널 일이나 다른 프로그램이 끼어들 수 있기 때문이다. 다음 편에서는 **코어 자체를 떼어 주는 방법**(`isolcpus` · `nohz_full` · `taskset` 과 affinity mask)을 본다.
+실시간 작업이 늦지 않으려면 "높은 우선순위" 만으로는 부족하다. 같은 코어에서 커널 일이나 다른 프로그램이 끼어들 수 있기 때문이다. [다음 편]({% post_url 2026-12-28-linux-res-cpu-isolation %})에서는 **코어 자체를 떼어 주는 방법**(`isolcpus` · `nohz_full` · `taskset` 과 affinity mask)을 본다.
 
 {% include series.html %}

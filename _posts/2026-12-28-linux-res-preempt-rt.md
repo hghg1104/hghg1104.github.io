@@ -490,6 +490,6 @@ docker rm -f rtlab
 | RCU stall | FIFO 1 이라도 바쁜 루프로 21초 넘게 코어를 붙잡으면 `rcuc` 가 굶어 경고, 오래 가면 메모리 부족으로 멈춤 |
 | 피하기 | 주기마다 잠들기, 바쁜 루프 코어는 `nohz_full`, 또는 `rcutree.kthread_prio` 올리기 |
 
-다음 편은 지금까지 "늦는다"를 재던 두 가지 눈금, 스레드 하나의 **run_delay**(`/proc/<pid>/schedstat`)와 그룹의 **PSI**(1편)를 나란히 놓고 무엇이 다른지 본다.
+[다음 편]({% post_url 2026-12-28-linux-res-run-delay %})은 지금까지 "늦는다"를 재던 두 가지 눈금, 스레드 하나의 **run_delay**(`/proc/<pid>/schedstat`)와 그룹의 **PSI**(1편)를 나란히 놓고 무엇이 다른지 본다.
 
 {% include series.html %}
