@@ -1,19 +1,10 @@
 {%- comment -%}
-첫 화면 대시보드. 숫자 요약 → 시리즈 진행 카드(_data/series.yml 계획표 기준) → 최근 글 → 카테고리.
+첫 화면 대시보드. 시리즈 진행 카드(_data/series.yml 계획표 기준) → 최근 글 → 카테고리.
 {%- endcomment -%}
 {%- assign all_posts = site.posts | where_exp: 'item', 'item.hidden != true' -%}
 {%- assign trend_posts = all_posts | where: 'trend', true -%}
 {%- assign main_posts = all_posts | where_exp: 'item', 'item.trend != true' -%}
 <div id="dashboard">
-
-  <section class="dash-hero">
-    <div class="dash-stats">
-      <div class="dash-stat"><b>{{ all_posts.size }}</b><span>글</span></div>
-      <div class="dash-stat"><b>{{ site.data.series.size }}</b><span>시리즈</span></div>
-      <div class="dash-stat"><b>{{ site.data.category_plan.size }}</b><span>분야</span></div>
-      <div class="dash-stat"><b>{{ all_posts.first.date | date: '%m.%d' }}</b><span>최근 글</span></div>
-    </div>
-  </section>
 
   <h2 class="dash-title"><i class="fas fa-layer-group"></i> 시리즈</h2>
   <section class="dash-series">
