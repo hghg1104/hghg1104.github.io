@@ -49,12 +49,21 @@ docker run -it --name oslab --hostname oslab --privileged --cgroupns=private --c
 이제부터 명령은 전부 **컨테이너 안**(`root@oslab:/#`)에서 친다. 도구를 깐다.
 
 ```bash
-apt update && apt install -y procps stress-ng python3 gcc libc6-dev
+apt update && DEBIAN_FRONTEND=noninteractive apt install -y procps stress-ng python3 gcc libc6-dev
 ```
 
 - `procps`: `ps` · `top` · `free`
 - `stress-ng`: 일부러 CPU · 메모리를 바쁘게 만드는 도구
 - `python3` · `gcc`: 짧은 확인 프로그램을 돌릴 때 쓴다
+- `DEBIAN_FRONTEND=noninteractive`: `python3` 와 함께 시간대 꾸러미(`tzdata`)가 깔리는데, 이게 없으면 "Geographic area:" 를 물으며 멈춘다. 묻지 않고 기본값(UTC)으로 넘어가게 한다
+
+> `apt update` 가 `Hash Sum mismatch` 로 실패하면 내 쪽 문제가 아니다. 우분투 저장소가 목록 파일을 갱신하는 사이에 잠깐 옛 파일과 새 파일이 섞여 내려온 것이다. 몇 분 뒤 받아 둔 목록을 지우고 같은 줄을 다시 친다.
+>
+> ```bash
+> rm -rf /var/lib/apt/lists/*
+> apt update && DEBIAN_FRONTEND=noninteractive apt install -y procps stress-ng python3 gcc libc6-dev
+> ```
+{: .prompt-tip }
 
 코어가 4개로 보이는지 확인한다.
 
