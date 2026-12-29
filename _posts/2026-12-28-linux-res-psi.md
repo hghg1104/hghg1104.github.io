@@ -57,12 +57,17 @@ apt update && DEBIAN_FRONTEND=noninteractive apt install -y procps stress-ng pyt
 - `python3` · `gcc`: 짧은 확인 프로그램을 돌릴 때 쓴다
 - `DEBIAN_FRONTEND=noninteractive`: `python3` 와 함께 시간대 꾸러미(`tzdata`)가 깔리는데, 이게 없으면 "Geographic area:" 를 물으며 멈춘다. 묻지 않고 기본값(UTC)으로 넘어가게 한다
 
-> `apt update` 가 `Hash Sum mismatch` 로 실패하면 내 쪽 문제가 아니다. 우분투 저장소가 목록 파일을 갱신하는 사이에 잠깐 옛 파일과 새 파일이 섞여 내려온 것이다. 몇 분 뒤 받아 둔 목록을 지우고 같은 줄을 다시 친다.
+> **`Hash Sum mismatch` 로 실패하면.** 받은 파일이 저장소가 알려 준 내용과 다르다는 뜻이다. 우분투 기본 저장소(`archive.ubuntu.com`)는 영국 · 미국에 있고 암호화 없는 http 로 받아서, 오는 길에 가끔 파일이 깨지거나 저장소가 목록을 갱신하는 사이에 걸린다. 다시 쳐도 되지만, 가까운 국내 미러로 바꾸면 빠르고 잘 안 난다. 받아 둔 목록을 지우고 미러를 바꾼 뒤 같은 줄을 다시 친다.
 >
 > ```bash
 > rm -rf /var/lib/apt/lists/*
+> sed -i -e 's|http://archive.ubuntu.com/ubuntu|http://mirror.kakao.com/ubuntu|' \
+>        -e 's|http://security.ubuntu.com/ubuntu|http://mirror.kakao.com/ubuntu|' /etc/apt/sources.list.d/ubuntu.sources
+> grep ^URIs /etc/apt/sources.list.d/ubuntu.sources
 > apt update && DEBIAN_FRONTEND=noninteractive apt install -y procps stress-ng python3 gcc libc6-dev
 > ```
+>
+> `grep` 결과가 `URIs: http://mirror.kakao.com/ubuntu/` 두 줄이면 바뀐 것이다. 이 컨테이너 안에서만 바뀌므로 내 PC 의 설정과는 상관없다.
 {: .prompt-tip }
 
 코어가 4개로 보이는지 확인한다.
